@@ -5,7 +5,7 @@ import { Button, Container } from "@/site/components/ui";
 import { CONFIG, PROCESS, SERVICE_PAGES } from "@/site/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Aurum Bespoke | Bangalore Bespoke Tailoring Atelier",
+  title: "Bespoke Tailoring Atelier in Bangalore",
   description:
     "Meet Aurum Bespoke, an appointment-only Bangalore menswear atelier founded by Mohammed Ghouse with private fittings and handcrafted tailoring in Bengaluru.",
   alternates: { canonical: "/about" },
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="The house of Aurum Bespoke"
         title="A Bangalore tailoring atelier built around you"
-        intro={`An appointment-only house for bespoke menswear, founded by ${CONFIG.founder} with ${CONFIG.coFounder} and supported by master artisans.`}
+        intro={`An appointment-only house for bespoke menswear, founded by ${CONFIG.founder} with ${CONFIG.coFounder}, serving clients across Bengaluru.`}
         actions={
           <>
             <Button href="/booking">Book a consultation</Button>
@@ -37,17 +37,20 @@ export default function AboutPage() {
         }
       />
 
-      <section className="border-t border-line bg-ink py-16 sm:py-20 md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden border border-line">
             <img
               src="https://images.pexels.com/photos/15352659/pexels-photo-15352659.jpeg?auto=compress&cs=tinysrgb&w=900"
               width={900}
               height={1125}
-              alt="Tailor at work in a bespoke atelier"
+              alt="Illustrative tailoring image, not a photograph of the Aurum Bespoke atelier"
               className="h-full w-full object-cover"
               loading="lazy"
             />
+            <p className="border-t border-line bg-ink-2 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-mute">
+              Illustrative reference image
+            </p>
           </div>
           <div>
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">A private standard</p>
@@ -65,12 +68,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-ink-2 py-16 sm:py-20 md:py-28">
+      <section className="border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
         <Container>
           <p className="text-[11px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
           <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Five considered stages.</h2>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
-            Most pieces are completed in around one week. Wedding and heavily embroidered garments may take longer, and the real timeline is confirmed before work starts.
+            Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, allowing additional time for wedding and embroidered commissions.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {PROCESS.map((step) => (

@@ -140,7 +140,7 @@ export function Navbar() {
           </button>
         </div>
 
-        <nav className="no-scrollbar flex flex-1 flex-col justify-center gap-1 overflow-y-auto px-8 py-6" aria-label="Mobile">
+        <nav className="flex flex-1 flex-col justify-center gap-1 overflow-y-auto px-8 py-6" aria-label="Mobile">
           {NAV.map((item) => (
             <a
               key={item.href}

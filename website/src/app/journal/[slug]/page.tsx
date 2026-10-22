@@ -29,6 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.metaTitle,
       description: post.description,
       url: `${CONFIG.websiteUrl}/journal/${post.slug}`,
+      images: [
+        {
+          url: "/brand/aurum-mark-v2.png",
+          alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
+        },
+      ],
     },
   };
 }
@@ -65,7 +71,7 @@ export default async function JournalPage({ params }: Props) {
     <PageShell crumbs={[{ label: "Home", href: "/" }, { label: "Journal" }, { label: post.title }]}>
       <PageHero eyebrow="Aurum field notes · Bengaluru tailoring" title={post.title} intro={post.description} />
 
-      <section className="border-t border-line bg-ink py-16 sm:py-20 md:py-28">
+      <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.6fr)]">
           <article>
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">The short answer</p>
@@ -77,16 +83,11 @@ export default async function JournalPage({ params }: Props) {
               <section key={heading} className="mt-12">
                 <h2 className="font-display text-3xl text-bone sm:text-4xl">{heading}</h2>
                 <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">{text}</p>
-                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
-                  Context matters: the same recommendation is not right for every body, calendar or wardrobe. A private consultation lets the atelier examine the practical requirement, show relevant cloth and explain trade-offs before any commitment.
-                </p>
               </section>
             ))}
 
-            <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">What to ask your tailor</h2>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
-              Ask how the pattern is created, what construction is included, when fit is checked, how the cloth suits your intended use and what happens if adjustment is needed after delivery. Specific answers are more useful than labels such as “premium” or “luxury.”
-            </p>
+            <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">{post.takeawayTitle}</h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">{post.takeawayText}</p>
 
             <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">Speak to Aurum Bespoke</h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
@@ -125,7 +126,7 @@ export default async function JournalPage({ params }: Props) {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-ink-2 py-16 sm:py-20">
+      <section className="border-t border-line bg-ink-2 py-14 sm:py-16">
         <Container>
           <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Continue reading</p>
           <div className="mt-8 grid gap-px bg-line sm:grid-cols-2">

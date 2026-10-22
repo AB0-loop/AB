@@ -22,7 +22,7 @@ function graph() {
           width: 512,
           height: 512,
         },
-        image: `${CONFIG.websiteUrl}/brand/og-image.jpg`,
+        image: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
         telephone: CONFIG.phoneHref.replace("tel:", ""),
         email: CONFIG.email,
         priceRange: "₹₹₹",
@@ -111,7 +111,7 @@ function graph() {
         name: `${CONFIG.brand} — ${CONFIG.tagline}`,
         isPartOf: { "@id": SITE_ID },
         about: { "@id": ORG_ID },
-        primaryImageOfPage: `${CONFIG.websiteUrl}/brand/og-image.jpg`,
+        primaryImageOfPage: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
       },
       {
         "@type": "FAQPage",

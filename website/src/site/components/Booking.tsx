@@ -16,13 +16,13 @@ const REQUIREMENTS = [
 ];
 
 const REASSURANCE = [
-  "Same-day appointments, subject to availability",
+  "Appointment timing confirmed with the atelier",
   "We visit your home or office across Bangalore",
   "No obligation — simply a conversation about what you’d like made",
 ];
 
 const fieldCls =
-  "w-full border border-line bg-ink px-4 py-3.5 text-[15px] text-bone placeholder:text-mute/60 outline-none transition-colors focus:border-gold";
+  "w-full border border-line bg-ink px-4 py-3.5 text-base text-bone placeholder:text-mute/60 outline-none transition-colors focus:border-gold";
 const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-mute";
 
 type FormState = {
@@ -140,7 +140,7 @@ export function Booking() {
     ev.preventDefault();
     if (!validate()) return;
     window.open(whatsappLink(buildMessage()), "_blank", "noopener,noreferrer");
-    track("generate_lead", { method: "whatsapp", requirement: form.requirement });
+    track("whatsapp_click", { requirement: form.requirement });
     void record("whatsapp");
     setChannel("whatsapp");
   }
@@ -197,9 +197,9 @@ export function Booking() {
   const firstName = form.name.split(" ")[0];
 
   return (
-    <section id="booking" className="scroll-mt-24 border-t border-line bg-ink py-16 sm:py-20 md:py-28">
+    <section id="booking" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
       <Container>
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           {/* Left — persuasion */}
           <div>
             <Reveal>
@@ -413,7 +413,7 @@ export function Booking() {
                     </p>
                   )}
                   <p className="mt-4 text-center text-[12px] leading-relaxed text-mute">
-                    WhatsApp is fastest. Your details are not stored on this site.
+                    WhatsApp opens a draft for you to review and send. Enquiry details are sent to the atelier and may be recorded to manage your request.
                   </p>
                 </form>
               )}

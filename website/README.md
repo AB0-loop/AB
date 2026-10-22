@@ -76,9 +76,9 @@ the Worker redirect together if you ever want to.
 
 ## Architecture
 
-The site is a single pre-rendered page served as static files from Cloudflare's
+The site is pre-rendered and served as static files from Cloudflare's
 edge — no server, no cold start, no origin round-trip. `worker/index.ts` sits in
-front of the assets and does three things: redirects the apex to `www`, applies
+front of the assets and does three things: redirects `www` to the apex, applies
 security headers, and handles `POST /api/bookings`.
 
 Because the export is static, `src/app/api/*` (the Node + PostgreSQL path used in

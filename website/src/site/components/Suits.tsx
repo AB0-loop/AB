@@ -1,51 +1,19 @@
 import { SUITS } from "../lib/site";
 import { Container, Eyebrow, Reveal, SectionHeading } from "./ui";
 import { Check } from "./icons";
-import { CommissionLink } from "./CommissionLink";
 
 export function Suits() {
   return (
-    <section id="suits" className="scroll-mt-24 border-t border-line bg-ink py-16 sm:py-20 md:py-28">
+    <section id="suits" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
       <Container>
         <SectionHeading
+          align="center"
           eyebrow="The Flagship"
           title="The suit, perfected"
           intro={SUITS.intro}
         />
-
-        {/* Suit looks */}
-        <div className="mt-10 grid sm:mt-14 gap-6 sm:grid-cols-3">
-          {SUITS.looks.map((look, i) => (
-            <Reveal key={look.name}>
-              <CommissionLink
-                requirement={look.requirement}
-                className="group relative block overflow-hidden border border-line"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={look.image}
-                    alt={`${look.name} — ${look.cut}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-transparent" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                  <h3 className="font-display text-xl text-bone sm:text-2xl md:text-3xl">{look.name}</h3>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-gold sm:text-[11px] sm:tracking-[0.2em]">{look.cut}</p>
-                </div>
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 border border-transparent transition-colors group-hover:border-gold/40"
-                />
-              </CommissionLink>
-            </Reveal>
-          ))}
-        </div>
-
         {/* Construction details */}
-        <div className="mt-10 grid sm:mt-14 gap-x-12 gap-y-8 md:grid-cols-2">
+        <div className="mt-10 grid gap-x-12 gap-y-8 sm:mt-14 md:grid-cols-2">
           <Reveal>
             <div>
               <Eyebrow>What defines an Aurum Bespoke suit</Eyebrow>

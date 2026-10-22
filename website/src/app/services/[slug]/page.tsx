@@ -34,6 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: item.title,
       description: item.description,
       url: `${CONFIG.websiteUrl}/services/${item.slug}`,
+      images: [
+        {
+          url: "/brand/aurum-mark-v2.png",
+          alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
+        },
+      ],
     },
   };
 }
@@ -111,8 +117,8 @@ export default async function ServicePage({ params }: Props) {
         }
       />
 
-      <section className="border-t border-line bg-ink py-16 sm:py-20 md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)] lg:gap-16">
+      <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)] lg:gap-12">
           <article>
             <p className="max-w-2xl text-[15px] leading-relaxed text-mute">{item.short}</p>
             <ul className="mt-8 space-y-3 text-[15px] text-body">
@@ -180,7 +186,7 @@ export default async function ServicePage({ params }: Props) {
               <li>Bengaluru doorstep service</li>
               <li>Home or office consultation</li>
               <li>20+ point measurement study</li>
-              <li>Typical turnaround: around one week</li>
+              <li>Delivery schedule confirmed before work begins</li>
               <li>Quoted after cloth and construction selection</li>
             </ul>
             <p className="mt-6 text-[14px] text-body">

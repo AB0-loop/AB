@@ -1,58 +1,19 @@
-import { CONFIG, whatsappLink, SERVICE_AREAS, SOCIALS } from "../lib/site";
+import { whatsappLink, SERVICE_AREAS, SOCIALS } from "../lib/site";
 import { Container, Reveal, SectionHeading, Button } from "./ui";
-import { Brand, Phone, Mail, MapPin, Clock, Sparkles } from "./icons";
-
-const ROWS = [
-  { icon: Phone, label: "Call", value: CONFIG.phoneDisplay, href: CONFIG.phoneHref },
-  { icon: Brand.whatsapp, label: "WhatsApp", value: "Message the atelier", href: whatsappLink(), external: true },
-  { icon: Mail, label: "Email", value: CONFIG.email, href: CONFIG.emailHref },
-  { icon: Clock, label: "Hours", value: CONFIG.hours },
-];
+import { Brand, MapPin, Sparkles } from "./icons";
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-line bg-ink-2 py-16 sm:py-20 md:py-28">
+    <section id="contact" className="scroll-mt-24 border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
       <Container>
         <SectionHeading
           align="center"
-          eyebrow="Contact"
-          title="Begin the conversation"
-          intro="The quickest way to reach us is WhatsApp — or send your details through the booking form above."
+          eyebrow="Service area & partnerships"
+          title="Tailoring, arranged around you."
+          intro="Private appointments are available across Greater Bengaluru, with selected visits elsewhere by arrangement."
         />
 
-        {/* Direct channels */}
-        <div className="mt-10 grid sm:mt-14 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {ROWS.map((r) => {
-            const Icon = r.icon;
-            const inner = (
-              <div className="flex h-full items-start gap-4 bg-ink-2 p-6 transition-colors duration-300 hover:bg-ink-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center border border-gold/30 text-gold">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-[11px] uppercase tracking-[0.2em] text-gold/80">
-                    {r.label}
-                  </span>
-                  <span className="mt-1 block break-words text-[15px] text-bone">{r.value}</span>
-                </span>
-              </div>
-            );
-            return r.href ? (
-              <a
-                key={r.label}
-                href={r.href}
-                target={r.external ? "_blank" : undefined}
-                rel={r.external ? "noreferrer" : undefined}
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={r.label}>{inner}</div>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-2">
           {/* Service areas / coverage */}
           <Reveal>
             <div className="h-full border border-line bg-ink p-6 sm:p-8">

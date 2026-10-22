@@ -37,7 +37,7 @@ export const SOCIALS = [
   { key: "instagram", label: "Instagram", href: "https://www.instagram.com/aurum.bespoke" },
   { key: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61577099666419" },
   { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@aurumBespokeofficial" },
-  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/aurum-bespoke-undefined-b06369417" },
+  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/aurumbespokeofficial" },
   { key: "x", label: "X", href: "https://x.com/Aurum_Bespoke" },
   { key: "whatsapp", label: "WhatsApp", href: whatsappLink() },
 ] as const;
@@ -56,7 +56,7 @@ export const SITE_SECTIONS = [
   { label: "Home", href: "#home" },
   { label: "The Atelier", href: "#story" },
   { label: "The Suit", href: "#suits" },
-  { label: "Why Bespoke", href: "#why" },
+  { label: "Our Standards", href: "#why" },
   { label: "Collections", href: "#collections" },
   { label: "Portfolio", href: "#portfolio" },
   { label: "The Process", href: "#process" },
@@ -155,31 +155,8 @@ export const COLLECTIONS: Collection[] = [
 export const SUITS = {
   intro:
     "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built around a hand-structured canvas — the difference between a garment that fits today and one that fits for years.",
-  looks: [
-    {
-      name: "The Boardroom",
-      requirement: "Business Suits",
-      cut: "Two-piece · structured shoulder",
-      image:
-        "https://images.pexels.com/photos/37148349/pexels-photo-37148349.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
-    },
-    {
-      name: "The Evening",
-      requirement: "Tuxedos",
-      cut: "Tuxedo · satin peak lapel",
-      image:
-        "https://images.pexels.com/photos/13773240/pexels-photo-13773240.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
-    },
-    {
-      name: "The Groom",
-      requirement: "Wedding Suits",
-      cut: "Three-piece · ceremony cut",
-      image:
-        "https://images.pexels.com/photos/33049965/pexels-photo-33049965.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
-    },
-  ],
   details: [
-    { title: "Half & full-canvas build", desc: "A floating canvas moulds to your chest over time — the mark of a suit that lasts decades, not seasons." },
+    { title: "Half & full-canvas build", desc: "Canvas construction supports the jacket front and is selected according to the garment and intended use." },
     { title: "Lapel architecture", desc: "Notch, peak or shawl — cut and rolled by hand for the right line." },
     { title: "Hand-finished buttonholes", desc: "Working cuffs with hand-sewn buttonholes — the quiet signature of true bespoke." },
     { title: "Your cloth", desc: "Italian, English and Indian mill fabrics — worsteds, flannels, frescos and linens." },
@@ -234,32 +211,22 @@ export const FEATURES: Feature[] = [
   {
     icon: "home",
     title: "Doorstep Consultation",
-    desc: "Private appointments at your home or office across Bangalore — no travel, no waiting rooms.",
+    desc: "Private consultations and fittings can be arranged at your home or office across Bengaluru.",
   },
   {
     icon: "ruler",
     title: "20+ Point Measurements",
-    desc: "A precise body map of over twenty points ensures a fit that is unmistakably yours.",
+    desc: "Measurements account for body and posture, then guide the fit of your commission.",
   },
   {
     icon: "fabric",
-    title: "Premium Fabrics",
-    desc: "Curated cloths from renowned mills in Italy, the United Kingdom and India.",
-  },
-  {
-    icon: "scissors",
-    title: "Master Craftsmanship",
-    desc: "Each garment hand-finished by tailors with decades of experience.",
-  },
-  {
-    icon: "clock",
-    title: "Around-One-Week Turnaround",
-    desc: "A streamlined atelier workflow delivers your garment without the usual wait.",
+    title: "Considered Cloth Selection",
+    desc: "Explore cloth options from Italy, the United Kingdom and India for your garment and occasion.",
   },
   {
     icon: "refresh",
-    title: "Ongoing Alterations",
-    desc: "Refinements and alterations so your wardrobe always fits perfectly.",
+    title: "Fitting & Alteration Support",
+    desc: "A trial fitting refines the garment, with alteration support available after delivery.",
   },
 ];
 
@@ -286,21 +253,19 @@ export const PORTFOLIO: PortfolioItem[] = [
   { id: "p12", title: "Heritage Attire", category: "Ethnic", image: "https://images.pexels.com/photos/35542189/pexels-photo-35542189.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
 ];
 
-export const PORTFOLIO_FILTERS = ["All", "Business", "Evening", "Ethnic"] as const;
-
 export const PORTFOLIO_NOTES: Record<string, string> = {
-  p1: "A two-piece in fine Italian wool with a structured shoulder and a clean, uninterrupted drape.",
-  p2: "A relaxed Prince-of-Wales check, softened for day-long wear without ever losing its line.",
-  p3: "A charcoal two-piece, pressed sharp for the demands of a working day.",
-  p4: "A graphite suit with eased proportions — effortless from desk to dinner.",
-  p5: "A muted plaid with texture and no noise — tailored for the long wear.",
-  p6: "Satin-faced peak lapels and a suppressed waist, cut for black-tie occasions.",
-  p7: "An after-hours suit in midnight tones, lean through the chest and leg.",
-  p8: "A peak lapel with real presence, built around a hand-rolled canvas.",
-  p9: "A timeless drape in classic cloth, balanced for movement and poise.",
-  p10: "Hand-embroidered motifs across a regal silhouette, balanced for movement.",
-  p11: "A deep bandhgala with mandarin collar — heritage form, contemporary fit.",
-  p12: "Heritage ethnic tailoring with hand-detailing, fitted to a modern silhouette.",
+  p1: "Use a pinstripe as a reference for a formal business-suit brief; cloth and details can be selected for your commission.",
+  p2: "A checked pattern can bring visual texture to a business suit. Discuss scale and cloth options during consultation.",
+  p3: "A charcoal suit is a versatile reference for work and formal occasions; the final cloth and cut are chosen to suit you.",
+  p4: "A dark neutral suit can move between work and evening settings. Use this image as a silhouette reference.",
+  p5: "A subtle check is one option for adding pattern without a strong contrast. Ask to compare cloth samples in person.",
+  p6: "A peak-lapel tuxedo is a classic black-tie reference; select lapel, cloth and fit for your event.",
+  p7: "Midnight tones offer an alternative to black for eveningwear. The right choice depends on the dress code.",
+  p8: "A prominent lapel can shape the character of an evening suit. Review lapel proportions before commissioning.",
+  p9: "A classic silhouette is a useful starting point for a formal suit; fitting and cloth choices remain personal.",
+  p10: "Embellished occasionwear can be planned around the event, with decoration and silhouette discussed before work begins.",
+  p11: "A bandhgala is one option for formal Indian occasionwear. Discuss collar, length and cloth for the intended event.",
+  p12: "Traditional references can be adapted to the occasion and wearer; choose details with the garment maker.",
 };
 
 export const SERVICE_AREAS = [
@@ -330,7 +295,7 @@ export const FAQ = [
   },
   {
     q: "How long does a bespoke garment take?",
-    a: "Most pieces are completed in around one week. Wedding and heavily embroidered orders may take a little longer, which we’ll confirm up front so it’s timed to your dates.",
+    a: "Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, with additional time allowed for wedding and embroidered commissions.",
   },
   {
     q: "How many visits are needed?",
@@ -368,8 +333,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "bespoke-suits-bangalore",
     name: "Bespoke Suits",
     short: "Individual pattern development, hand-structured canvas options and fittings refined for posture and proportion.",
-    title: "Bespoke Suits in Bangalore | Aurum Bespoke Tailoring",
-    description: "Commission bespoke suits in Bangalore with private doorstep consultations, 20+ measurements, premium cloth and considered fittings by Aurum Bespoke today.",
+    title: "Bespoke Suits in Bangalore",
+    description: "Commission a bespoke suit in Bangalore with private home or office consultations, posture-led measurements, considered cloth selection and a trial fitting.",
     eyebrow: "The flagship discipline",
     lead: "A bespoke suit begins with your body rather than a stock block. We study stance, shoulder level, posture and proportion before cloth is cut, then refine the garment through a trial fitting.",
     includes: [
@@ -388,7 +353,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     faqs: [
       ["How much does a bespoke suit cost in Bangalore?", "Aurum Bespoke does not publish a fixed price because cloth, canvas construction and hand detailing change each commission. Clear options are quoted during the private consultation before you commit."],
-      ["How long does a bespoke suit take?", "Most Aurum Bespoke garments are completed in around one week. Complex wedding work may need longer; the delivery plan is agreed before cloth is cut."],
+      ["How long does a bespoke suit take?", "Timing depends on cloth, construction and the fitting schedule. Aurum Bespoke confirms a realistic delivery plan before work begins."],
       ["How many fittings are needed?", "Most commissions involve an initial consultation and measurements followed by a trial fitting. Additional refinement is arranged when the garment or posture requires it."],
     ],
   },
@@ -396,7 +361,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "made-to-measure-bangalore",
     name: "Made-to-Measure",
     short: "Personalised shirts and tailored garments adjusted to your measurements, preferences and intended use.",
-    title: "Made-to-Measure Tailoring Bangalore | Aurum Bespoke",
+    title: "Made-to-Measure Tailoring in Bangalore",
     description: "Explore made-to-measure tailoring in Bangalore with doorstep measurements, curated fabrics and a fit refined for your work, travel and daily wardrobe.",
     eyebrow: "Precision for daily wear",
     lead: "Made-to-measure adapts a proven base pattern using your measurements and fit preferences. It is an efficient route to consistent shirts, trousers and tailored staples without relying on retail sizing.",
@@ -452,7 +417,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "corporate-wardrobe-bangalore",
     name: "Corporate Wardrobe",
     short: "Consistent personal wardrobes and tailored team uniforms for leaders, hospitality teams and premium businesses.",
-    title: "Corporate Wardrobe Tailoring Bangalore | Aurum Bespoke",
+    title: "Corporate Wardrobe Tailoring in Bangalore",
     description: "Build a tailored corporate wardrobe in Bangalore, from executive suits and shirts to consistent uniforms for hospitality and premium service teams today.",
     eyebrow: "A considered house style",
     lead: "Corporate tailoring is not simply a logo on a garment. Fit, cloth durability, movement, care and repeatability have to work together for an individual executive or an entire client-facing team.",
@@ -490,22 +455,22 @@ export const LOCATION_PAGES: LocationPage[] = [
   {
     slug: "koramangala",
     name: "Koramangala",
-    title: "Bespoke Tailor in Koramangala, Bangalore | Aurum Bespoke",
+    title: "Bespoke Tailor in Koramangala, Bangalore",
     description: "Book a private bespoke tailor in Koramangala for suits, wedding wear and made-to-measure shirts, with consultation and fittings at your home or office.",
     intro: "For Koramangala clients, the atelier brings cloth, consultation and precise measuring to your residence or workplace, then returns for the fitting and final delivery.",
   },
   {
     slug: "indiranagar",
     name: "Indiranagar",
-    title: "Bespoke Suits in Indiranagar, Bangalore | Aurum Bespoke",
+    title: "Bespoke Suits in Indiranagar, Bangalore",
     description: "Commission bespoke suits in Indiranagar with private doorstep consultations, premium fabric selection, precise measurements and considered fitting support.",
     intro: "Aurum Bespoke serves Indiranagar through private doorstep appointments for business suits, wedding tailoring, tuxedos, shirts and coordinated wardrobes.",
   },
   {
     slug: "whitefield",
     name: "Whitefield",
-    title: "Custom Suits in Whitefield, Bangalore | Aurum Bespoke",
-    description: "Arrange custom suit tailoring in Whitefield at your home or office, from fabric selection and 20+ measurements through trial fitting and delivery today.",
+    title: "Custom Suits in Whitefield, Bangalore",
+    description: "Arrange custom suit tailoring in Whitefield at your home or office, from fabric selection and 20+ measurements through trial fitting and delivery.",
     intro: "Whitefield clients can arrange the full commission around home and office schedules, without travelling to a retail showroom or waiting for a walk-in fitting.",
   },
 ];
@@ -517,6 +482,8 @@ export type JournalPage = {
   description: string;
   answer: string;
   sections: [string, string][];
+  takeawayTitle: string;
+  takeawayText: string;
 };
 
 export const JOURNAL_PAGES: JournalPage[] = [
@@ -532,6 +499,8 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Choose around use, not status", "The right spend depends on frequency of wear, climate, occasion and how the suit complements your wardrobe. A dependable navy business suit may create more value than a fragile statement cloth. Consultation should narrow decisions rather than push the most expensive option."],
       ["How Aurum Bespoke quotes", "After discussing use and fit, the atelier shows suitable cloth and construction choices. You receive clear options before committing. For a current quote, book a private consultation at your home or office in Bengaluru."],
     ],
+    takeawayTitle: "Before comparing quotes",
+    takeawayText: "Ask each tailor to state what the price includes: cloth, construction, fittings, finishing and any alteration support. Compare like-for-like specifications, not just the headline amount.",
   },
   {
     slug: "bespoke-vs-made-to-measure",
@@ -545,6 +514,8 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Choice is not the only distinction", "Buttons and linings are visible choices, but pattern and construction matter more. A long menu of custom options does not by itself make a garment bespoke. Ask how the pattern is created and how fit is tested."],
       ["Which should you choose", "Choose bespoke when individual pattern control, tailoring structure and deep refinement matter most. Made-to-measure can be practical for repeat shirts and wardrobe staples. Aurum Bespoke explains the suitable route during consultation."],
     ],
+    takeawayTitle: "Questions to ask before choosing",
+    takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned, what construction is included, and what alteration support follows delivery.",
   },
   {
     slug: "best-suit-fabrics-bangalore-weather",
@@ -558,11 +529,13 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Linen and blends", "Linen breathes well and its natural creasing is part of its character. Wool-linen or linen-silk blends can soften that informality. These cloths work particularly well for daytime events and relaxed separate jackets."],
       ["Look beyond fabric weight", "A very light but tightly woven cloth may feel warmer than expected. Lining, canvas and trouser cut also affect airflow. Select the whole garment system with a tailor, not a swatch number in isolation."],
     ],
+    takeawayTitle: "Choose the cloth in context",
+    takeawayText: "Consider where and when you will wear the suit, how formal it should look, and whether you are comfortable with natural creasing. Compare actual swatches and discuss lining and construction as well as fibre.",
   },
   {
     slug: "wedding-suit-guide-indian-grooms",
     title: "Wedding Suit Guide for Indian Grooms",
-    metaTitle: "Wedding Suit Guide for Indian Grooms in Bangalore | Aurum",
+    metaTitle: "Wedding Suit Guide for Indian Grooms in Bangalore",
     description: "Plan an Indian groom’s wedding wardrobe across ceremonies, from bespoke suits and tuxedos to sherwanis, fitting timelines, cloth and coordination today.",
     answer: "Start with the calendar, venues and dress codes for every function. Decide where a suit, tuxedo, sherwani or kurta belongs, then coordinate colour and formality without making each outfit identical. Protect enough time for fittings.",
     sections: [
@@ -571,6 +544,8 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Fit for movement and photography", "A wedding outfit must allow sitting, greeting, dancing and long hours. During the trial, test normal movement. Clean shoulder and trouser lines also matter in photographs from angles you cannot control."],
       ["Build a realistic timeline", "Group orders and embroidery need additional planning. Begin early enough for cloth selection, measuring, trial and final adjustments. Aurum Bespoke confirms the schedule against actual event dates before work begins."],
     ],
+    takeawayTitle: "Set the schedule from the event date",
+    takeawayText: "Share every ceremony date, outfit and wearer at the first discussion. Agree on cloth selection, fittings and final delivery dates early, leaving time for any changes before the event.",
   },
 ];
 

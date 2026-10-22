@@ -19,14 +19,14 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "What we collect",
     p: [
-      "When you submit the consultation form we collect the name, phone number, city or area, preferred date and garment requirement you provide, and your email address if you choose to give one.",
+      "When you submit an enquiry, we receive the name, phone number, city or area, preferred date and garment requirement you provide, and your email address if you choose to give one. Email enquiries are delivered to the atelier. Depending on the website deployment, enquiry details may also be recorded in a database or forwarded to a configured business system.",
       "When you browse the site, our analytics providers collect standard technical information such as pages viewed, approximate location derived from your IP address, device and browser type, and how you interact with the page.",
     ],
   },
   {
     h: "Why we collect it",
     p: [
-      "Consultation details are used solely to contact you, arrange your appointment and fulfil your order. Analytics data is used to understand which parts of the site are useful and to improve them.",
+      "Enquiry details are used to respond to you, arrange your appointment and fulfil your order. Analytics data is used to understand which parts of the site are useful and to improve them.",
       "We do not sell your information, and we do not use it for advertising to third parties.",
     ],
   },
@@ -40,13 +40,13 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "WhatsApp and messaging",
     p: [
-      "If you continue an enquiry over WhatsApp, that conversation is carried out on Meta's platform and is subject to WhatsApp's own privacy terms in addition to this notice.",
+      "The WhatsApp option opens a pre-filled message for you to review and send. If you choose to send it, the conversation is carried out on Meta's platform and is subject to WhatsApp's own privacy terms in addition to this notice.",
     ],
   },
   {
     h: "How long we keep it",
     p: [
-      "Consultation enquiries are retained for as long as needed to serve you and to keep ordinary business records. Analytics data is retained according to each provider's default retention period.",
+      "Enquiry details are retained only as long as needed to respond, serve you and keep ordinary business records. Where details are stored in a database or business system, its applicable retention and access controls apply. Analytics data is retained according to each provider's default retention period.",
     ],
   },
   {

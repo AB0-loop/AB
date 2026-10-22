@@ -4,7 +4,7 @@ import { Container, Reveal, SectionHeading, Button } from "./ui";
 
 export function Process() {
   return (
-    <section id="process" className="scroll-mt-24 border-t border-line bg-ink-2 py-16 sm:py-20 md:py-28">
+    <section id="process" className="scroll-mt-24 border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
       <Container>
         <SectionHeading
           align="center"
@@ -25,8 +25,8 @@ export function Process() {
               const Icon = PROCESS_ICONS[step.icon];
               return (
                 <Reveal key={step.no}>
-                  <div className="relative flex gap-4 text-left sm:block sm:text-center lg:text-left">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-gold/30 bg-ink-2 text-gold sm:mx-auto sm:h-14 sm:w-14 lg:mx-0">
+                  <div className="relative flex gap-4 text-left sm:block sm:text-center">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-gold/30 bg-ink-2 text-gold sm:mx-auto sm:h-14 sm:w-14">
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
                     <div className="min-w-0">
@@ -34,7 +34,7 @@ export function Process() {
                         {step.no}
                       </span>
                       <h3 className="mt-1 font-display text-xl text-bone sm:text-2xl">{step.title}</h3>
-                      <p className="mt-2 text-[14px] leading-relaxed text-mute sm:mx-auto sm:mt-3 sm:max-w-[15rem] lg:mx-0">
+                      <p className="mt-2 text-[14px] leading-relaxed text-mute sm:mx-auto sm:mt-3 sm:max-w-[15rem]">
                         {step.desc}
                       </p>
                     </div>

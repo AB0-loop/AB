@@ -5,7 +5,7 @@ import { Button, Container } from "@/site/components/ui";
 import { CONFIG, LOCATION_PAGES, SERVICE_AREAS, whatsappLink } from "@/site/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Aurum Bespoke | Private Tailor in Bangalore",
+  title: "Contact a Private Tailor in Bangalore",
   description:
     "Contact Aurum Bespoke in Bangalore by phone, WhatsApp or email to arrange an appointment-only tailoring consultation at your home or office across Bengaluru.",
   alternates: { canonical: "/contact" },
@@ -37,8 +37,8 @@ export default function ContactPage() {
         }
       />
 
-      <section className="border-t border-line bg-ink py-16 sm:py-20 md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.7fr)]">
+      <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
+        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.7fr)] lg:gap-12">
           <article>
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Direct details</p>
             <h2 className="mt-4 font-display text-4xl text-bone">Aurum Bespoke</h2>

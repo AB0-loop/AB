@@ -39,7 +39,7 @@ export function GET() {
       "Italian, English and Indian cloth options",
       "Ongoing alteration support",
     ],
-    typicalTurnaround: "Around one week for most pieces; complex wedding work may take longer",
+    typicalTurnaround: "Confirmed for each commission before work begins",
     accuracyNotice:
       "No published street address, awards, ratings, client count, founding year or fixed prices.",
   });

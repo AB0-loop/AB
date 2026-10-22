@@ -17,7 +17,7 @@ ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${
 
 ## Process
 - Consultation, fabric selection, 20+ measurements, trial fitting, final delivery and ongoing alteration support.
-- Most garments are completed in around one week; complex wedding or embroidered work may take longer.
+- Delivery timing depends on the garment and detailing; the atelier confirms the schedule before work begins.
 
 ## Pricing
 - Prices are quoted individually after cloth, construction and detailing are selected. No fixed public price range is claimed.

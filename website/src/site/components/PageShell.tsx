@@ -64,14 +64,14 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="border-b border-line bg-ink-2 pb-14 pt-10 sm:pb-16 sm:pt-12">
-      <Container>
+    <section className="border-b border-line bg-ink-2 py-10 sm:py-12">
+      <Container className="text-center">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-5 max-w-4xl font-display text-[2.4rem] leading-[1.05] text-bone sm:text-5xl md:text-6xl">
+        <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.4rem] leading-[1.05] text-bone sm:text-5xl md:text-6xl">
           {title}
         </h1>
-        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-mute sm:text-base">{intro}</p>
-        {actions && <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{actions}</div>}
+        <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-mute sm:text-base">{intro}</p>
+        {actions && <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">{actions}</div>}
       </Container>
     </section>
   );

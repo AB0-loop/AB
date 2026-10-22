@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PORTFOLIO, PORTFOLIO_FILTERS, PORTFOLIO_NOTES, type PortfolioItem } from "../lib/site";
-import { cn } from "../utils/cn";
+import { PORTFOLIO, PORTFOLIO_NOTES, type PortfolioItem } from "../lib/site";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { ArrowUpRight, Close } from "./icons";
 import { setRequirement } from "../lib/requirement";
+
+const FEATURED_REFERENCE_IDS = new Set(["p1", "p6", "p10"]);
 
 const CATEGORY_REQUIREMENT: Record<string, string> = {
   Business: "Business Suits",
@@ -14,10 +15,9 @@ const CATEGORY_REQUIREMENT: Record<string, string> = {
 };
 
 export function Portfolio() {
-  const [filter, setFilter] = useState<(typeof PORTFOLIO_FILTERS)[number]>("All");
   const [active, setActive] = useState<PortfolioItem | null>(null);
 
-  const items = filter === "All" ? PORTFOLIO : PORTFOLIO.filter((p) => p.category === filter);
+  const items = PORTFOLIO.filter((item) => FEATURED_REFERENCE_IDS.has(item.id));
 
   useEffect(() => {
     document.body.style.overflow = active ? "hidden" : "";
@@ -35,50 +35,29 @@ export function Portfolio() {
   }, []);
 
   return (
-    <section id="portfolio" className="scroll-mt-24 border-t border-line bg-ink py-16 sm:py-20 md:py-28">
+    <section id="portfolio" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
       <Container>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-8">
+        <div className="flex flex-col items-center gap-4 text-center">
           <SectionHeading
-            eyebrow="Portfolio"
-            title="Selected work"
-            intro="Selected pieces from the atelier, grouped by the occasion they were made for."
+            align="center"
+            eyebrow="Style references"
+            title="Ideas for your commission"
+            intro="Three illustrative references—one business, evening and ethnic style. These are not photographs of Aurum Bespoke commissions."
           />
-
-          {/* Filters */}
-          <Reveal>
-            <div className="no-scrollbar -mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-              {PORTFOLIO_FILTERS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFilter(f)}
-                  className={cn(
-                    "shrink-0 snap-start border px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300",
-                    filter === f
-                      ? "border-gold bg-gold text-ink"
-                      : "border-line text-mute hover:border-gold/50 hover:text-bone"
-                  )}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-          </Reveal>
         </div>
 
-        {/* Masonry */}
-        <div className="mt-10 columns-2 gap-3 sm:mt-14 sm:gap-5 lg:columns-3">
-          {items.map((item, i) => (
-            <Reveal key={item.id} className="mb-3 break-inside-avoid sm:mb-5">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5">
+          {items.map((item) => (
+            <Reveal key={item.id}>
               <button
                 type="button"
                 onClick={() => setActive(item)}
                 className="group relative block w-full overflow-hidden border border-line text-left"
-                aria-label={`View project: ${item.title}`}
+                aria-label={`View style reference: ${item.title}`}
               >
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={`Illustrative style reference: ${item.title}`}
                   loading="lazy"
                   decoding="async"
                   className="w-full object-cover"
@@ -97,6 +76,7 @@ export function Portfolio() {
             </Reveal>
           ))}
         </div>
+
       </Container>
 
       {/* Project modal */}
@@ -105,7 +85,7 @@ export function Portfolio() {
           className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-ink/95 p-3 backdrop-blur-sm sm:p-4 md:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label={`${active.title} — project view`}
+          aria-label={`${active.title} — style reference`}
           onClick={() => setActive(null)}
         >
           <div
@@ -116,7 +96,7 @@ export function Portfolio() {
               type="button"
               onClick={() => setActive(null)}
               className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center border border-gold/30 bg-ink/70 text-gold backdrop-blur transition-colors hover:border-gold hover:bg-gold hover:text-ink"
-              aria-label="Close project view"
+              aria-label="Close style reference"
             >
               <Close className="h-5 w-5" />
             </button>
@@ -124,7 +104,7 @@ export function Portfolio() {
             <div className="bg-ink">
               <img
                 src={active.image}
-                alt={active.title}
+                alt={`Illustrative style reference: ${active.title}`}
                 className="h-full max-h-[42vh] w-full object-cover sm:max-h-[50vh] md:max-h-[86vh]"
               />
             </div>
@@ -143,7 +123,7 @@ export function Portfolio() {
                 }}
                 className="mt-8 inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-gold-2"
               >
-                Commission something similar
+                Use as a style reference
               </a>
             </div>
           </div>

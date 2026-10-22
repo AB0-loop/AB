@@ -23,7 +23,7 @@ export function FAQSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 border-t border-line bg-ink-2 py-16 sm:py-20 md:py-28">
+    <section id="faq" className="scroll-mt-24 border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
       <Container>
         <SectionHeading
           align="center"

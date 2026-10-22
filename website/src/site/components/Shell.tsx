@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CONFIG, whatsappLink } from "../lib/site";
 import { Brand, Phone, ArrowRight, ArrowUp } from "./icons";
 
@@ -50,6 +51,11 @@ export function FloatingActions() {
  */
 export function MobileActionBar() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname();
+  const bookingHref =
+    pathname === "/" || pathname.replace(/\/$/, "") === "/booking"
+      ? "#booking"
+      : "/booking";
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
@@ -95,7 +101,7 @@ export function MobileActionBar() {
           <span className="text-[10px] font-medium uppercase tracking-[0.15em]">WhatsApp</span>
         </a>
         <a
-          href="#booking"
+          href={bookingHref}
           aria-label="Book a consultation"
           className="flex flex-col items-center justify-center gap-1 py-3 text-bone active:bg-ink-3"
         >

@@ -5,7 +5,7 @@ import { PageShell } from "@/site/components/PageShell";
 import { CONFIG } from "@/site/lib/site";
 
 export const metadata: Metadata = {
-  title: "Book a Bespoke Tailor Consultation in Bangalore | Aurum",
+  title: "Book a Bespoke Tailor Consultation in Bangalore",
   description:
     "Request a private Aurum Bespoke tailoring consultation at your Bangalore home or office for bespoke suits, wedding wear or a made-to-measure wardrobe.",
   alternates: { canonical: "/booking" },

@@ -29,8 +29,8 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/55" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-transparent to-transparent" />
 
-      <Container className="relative z-10 pt-28 pb-28 sm:pb-24">
-        <div className="max-w-3xl">
+      <Container className="relative z-10 py-28">
+        <div className="mx-auto max-w-4xl text-center">
           <Eyebrow>Bespoke Menswear · Bengaluru</Eyebrow>
 
           <h1 className="mt-7 font-display text-[2.9rem] leading-[0.98] text-bone text-shadow-soft sm:text-7xl lg:text-[5.4rem]">
@@ -38,13 +38,13 @@ export function Hero() {
             <span className="block text-gold">before you do.</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-body sm:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
             Bespoke suits, tuxedos, sherwanis and shirts — handcrafted in our atelier and
             measured to the millimetre, with private consultations at your home or office
             across Bengaluru.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row sm:items-center">
             <a
               href="#booking"
               className="inline-flex items-center justify-center bg-gold px-9 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-ink hover:bg-gold-2"
@@ -59,12 +59,12 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.2em] text-mute">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.2em] text-mute">
             <span>By appointment only</span>
             <span className="h-3 w-px bg-line" />
             <span>Doorstep service</span>
             <span className="h-3 w-px bg-line" />
-            <span>Around-one-week turnaround</span>
+            <span>Delivery timing agreed in advance</span>
           </div>
         </div>
       </Container>

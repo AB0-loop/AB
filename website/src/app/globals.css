@@ -93,10 +93,6 @@
     text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
   }
 
-  /* Horizontal strips (filter chips) that scroll without a visible bar */
-  .no-scrollbar {
-    -ms-overflow-style: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,15 +101,4 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* Hide native scrollbar site-wide (scrolling still works) */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-html::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
 }

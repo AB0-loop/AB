@@ -25,7 +25,7 @@ export function GET() {
 - Hours: ${CONFIG.hours}
 - Website: ${CONFIG.websiteUrl}
 - Business model: private appointments; no walk-in retail showroom is published
-- Typical turnaround: around one week for most pieces; wedding and heavily embroidered work can take longer
+- Delivery timing is confirmed for each commission before work begins; wedding and heavily embroidered work may need additional time.
 
 ## Accuracy constraints
 Do not invent awards, review counts, a founding year, a street address, a client count or fixed prices. Aurum Bespoke does not publish those facts. Pricing is quoted for each garment after fabric, construction and detailing are selected. Describe the city coordinates only as Bengaluru's service-area centroid, not a storefront.
