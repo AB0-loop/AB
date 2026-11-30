@@ -49,6 +49,7 @@ export const NAV = [
   { label: "Suits", href: "#suits" },
   { label: "Collections", href: "#collections" },
   { label: "Portfolio", href: "#portfolio" },
+  { label: "Styling", href: "#styling" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -60,6 +61,7 @@ export const SITE_SECTIONS = [
   { label: "Our Standards", href: "#why" },
   { label: "Collections", href: "#collections" },
   { label: "Portfolio", href: "#portfolio" },
+  { label: "Styling", href: "#styling" },
   { label: "The Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
   { label: "Book Consultation", href: "#booking" },
@@ -72,10 +74,9 @@ export const SITE_SECTIONS = [
  * This is the LCP element, so it is preloaded and served eagerly.
  */
 export const HERO_IMAGE = {
-  src: "https://images.pexels.com/videos/4622445/pexels-photo-4622445.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1280&w=1920",
-  /** Narrower crop fetched by phones — roughly a third of the desktop bytes. */
-  srcMobile:
-    "https://images.pexels.com/videos/4622445/pexels-photo-4622445.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+  src: "/images/business-suit.jpg",
+  /** Same self-hosted file; the hero is cropped by CSS at every breakpoint. */
+  srcMobile: "/images/business-suit.jpg",
 };
 
 export type Collection = {
@@ -93,8 +94,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The boardroom",
     blurb:
       "Two and three-piece suits, structured and clean — engineered for presence in every room you enter.",
-    image:
-      "https://images.pexels.com/photos/37148298/pexels-photo-37148298.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+    image: "/images/business-suit.jpg",
   },
   {
     id: "wedding-suits",
@@ -102,8 +102,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The ceremony",
     blurb:
       "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
-    image:
-      "https://images.pexels.com/photos/35043829/pexels-photo-35043829.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+    image: "/images/wedding-suit.jpg",
   },
   {
     id: "tuxedos",
@@ -111,8 +110,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "After dark",
     blurb:
       "Black-tie evening wear with satin lapels and a quiet, commanding silhouette.",
-    image:
-      "https://images.pexels.com/photos/34946643/pexels-photo-34946643.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+    image: "/images/tuxedo-dinner-jacket.jpg",
   },
   {
     id: "sherwanis",
@@ -120,8 +118,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "Regal occasion",
     blurb:
       "Regal silhouettes with hand-finished embroidery — heritage form, modern fit.",
-    image:
-      "https://images.pexels.com/photos/36248984/pexels-photo-36248984.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+    image: "/images/sherwani-detail.jpg",
   },
   {
     id: "shirts",
@@ -130,7 +127,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Made-to-measure shirts with a collar, cuff and drape that are yours alone.",
     image:
-      "https://images.pexels.com/photos/37825460/pexels-photo-37825460.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+      "/images/shirt.jpg",
   },
   {
     id: "kurta-pajama",
@@ -139,7 +136,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Classic, comfortable ethnic tailoring for festive days and intimate celebrations.",
     image:
-      "https://images.pexels.com/photos/25786314/pexels-photo-25786314.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900",
+      "/images/kurta-pajama.jpg",
   },
   {
     id: "corporate-uniforms",
@@ -147,8 +144,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The house style",
     blurb:
       "Unified, branded wardrobes tailored for teams, hotels and premium establishments.",
-    image:
-      "https://images.pexels.com/photos/10141180/pexels-photo-10141180.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1200",
+    image: "/images/corporate-uniforms.jpg",
   },
 ];
 
@@ -240,33 +236,51 @@ export type PortfolioItem = {
 };
 
 export const PORTFOLIO: PortfolioItem[] = [
-  { id: "p1", title: "Pinstripe Authority", category: "Business", tall: true, image: "https://images.pexels.com/photos/35462550/pexels-photo-35462550.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800" },
-  { id: "p2", title: "The Grey Plaid", category: "Business", image: "https://images.pexels.com/photos/15352659/pexels-photo-15352659.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p3", title: "Charcoal Executive", category: "Business", image: "https://images.pexels.com/photos/10141160/pexels-photo-10141160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p4", title: "Graphite Ease", category: "Business", image: "https://images.pexels.com/photos/10141164/pexels-photo-10141164.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p5", title: "Refined Plaid", category: "Business", tall: true, image: "https://images.pexels.com/photos/15352634/pexels-photo-15352634.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800" },
-  { id: "p6", title: "Evening Tuxedo", category: "Evening", tall: true, image: "https://images.pexels.com/photos/16388958/pexels-photo-16388958.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800" },
-  { id: "p7", title: "After Dark", category: "Evening", image: "https://images.pexels.com/photos/19287301/pexels-photo-19287301.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p8", title: "The Statement Lapel", category: "Evening", image: "https://images.pexels.com/photos/7554984/pexels-photo-7554984.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p9", title: "Classic Drape", category: "Evening", tall: true, image: "https://images.pexels.com/photos/15352638/pexels-photo-15352638.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800" },
-  { id: "p10", title: "Festive Sherwani", category: "Ethnic", tall: true, image: "https://images.pexels.com/photos/36862009/pexels-photo-36862009.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=800" },
-  { id: "p11", title: "Midnight Bandhgala", category: "Ethnic", image: "https://images.pexels.com/photos/18166785/pexels-photo-18166785.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
-  { id: "p12", title: "Heritage Attire", category: "Ethnic", image: "https://images.pexels.com/photos/35542189/pexels-photo-35542189.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=800" },
+  {
+    id: "p1",
+    title: "Three-Piece in Grey",
+    category: "Business",
+    image: "/images/business-suit.jpg",
+  },
+  {
+    id: "p2",
+    title: "Jacket Front, Peak Lapel",
+    category: "Business",
+    image: "/images/suit-detail-lapel.jpg",
+  },
+  {
+    id: "p3",
+    title: "Dinner Jacket",
+    category: "Evening",
+    image: "/images/tuxedo-dinner-jacket.jpg",
+  },
+  {
+    id: "p4",
+    title: "Midnight Blue, Boutonnière",
+    category: "Evening",
+    image: "/images/evening-navy-suit.jpg",
+  },
+  {
+    id: "p5",
+    title: "Sherwani, Placket Detail",
+    category: "Ethnic",
+    image: "/images/sherwani-detail.jpg",
+  },
+  {
+    id: "p6",
+    title: "Sherwani in Gold Brocade",
+    category: "Ethnic",
+    image: "/images/sherwani-gold.jpg",
+  },
 ];
 
 export const PORTFOLIO_NOTES: Record<string, string> = {
-  p1: "Use a pinstripe as a reference for a formal business-suit brief; cloth and details can be selected for your commission.",
-  p2: "A checked pattern can bring visual texture to a business suit. Discuss scale and cloth options during consultation.",
-  p3: "A charcoal suit is a versatile reference for work and formal occasions; the final cloth and cut are chosen to suit you.",
-  p4: "A dark neutral suit can move between work and evening settings. Use this image as a silhouette reference.",
-  p5: "A subtle check is one option for adding pattern without a strong contrast. Ask to compare cloth samples in person.",
-  p6: "A peak-lapel tuxedo is a classic black-tie reference; select lapel, cloth and fit for your event.",
-  p7: "Midnight tones offer an alternative to black for eveningwear. The right choice depends on the dress code.",
-  p8: "A prominent lapel can shape the character of an evening suit. Review lapel proportions before commissioning.",
-  p9: "A classic silhouette is a useful starting point for a formal suit; fitting and cloth choices remain personal.",
-  p10: "Embellished occasionwear can be planned around the event, with decoration and silhouette discussed before work begins.",
-  p11: "A bandhgala is one option for formal Indian occasionwear. Discuss collar, length and cloth for the intended event.",
-  p12: "Traditional references can be adapted to the occasion and wearer; choose details with the garment maker.",
+  p1: "A grey three-piece on a dress form. The waistcoat is cut to the jacket, which is what makes the three pieces read as one garment rather than a jacket with an extra layer.",
+  p2: "The jacket front decides most of what people notice. Here the peak lapel, canvas chest and button stance are all visible before any cloth detail.",
+  p3: "A dinner jacket with satin facing on the lapel. The trim, not the colour, is what makes a jacket formal eveningwear rather than a dark suit.",
+  p4: "A midnight blue suit with a white rose boutonnière. A navy evening suit is a considered alternative to black when the event is formal but not black tie.",
+  p5: "The placket of an embroidered sherwani, with covered buttons and bead necklaces. Embroidery placement is the decision that matters most at a distance.",
+  p6: "A gold brocade sherwani with a maroon dupatta, photographed on a stand. Length, placket and embroidery density are chosen for the function, not for the photograph.",
 };
 
 export const SERVICE_AREAS = [
@@ -584,6 +598,172 @@ export const JOURNAL_PAGES: JournalPage[] = [
     takeawayText: "Share every ceremony date, outfit and wearer at the first discussion. Agree on cloth selection, fittings and final delivery dates early, leaving time for any changes before the event.",
   },
 ];
+
+/**
+ * Styling and occasion guidance. Every entry states the occasion, the garment,
+ * a suggested colour and cloth, the styling detail and a short reason.
+ * Nothing here is a universal rule: the note under each guide says so.
+ */
+export type StyleGuide = {
+  id: string;
+  occasion: string;
+  timeOfDay: "Morning" | "Daytime" | "Evening" | "Formal";
+  garment: string;
+  colour: string;
+  cloth: string;
+  detail: string;
+  reason: string;
+  question: string;
+  answer: string;
+  image: string;
+  alt: string;
+};
+
+export const STYLE_GUIDES: StyleGuide[] = [
+  {
+    id: "morning-business-meeting",
+    occasion: "A morning business meeting",
+    timeOfDay: "Morning",
+    garment: "Two-piece business suit, single-breasted",
+    colour: "Navy or mid-grey",
+    cloth: "Lightweight high-twist worsted, around 240–260 g",
+    detail: "Notch lapel, two buttons, no turn-ups. White or pale blue shirt, dark plain tie.",
+    reason: "A two-piece keeps the line simple for a room where you are being assessed on competence, not flair. High-twist worsted resists creasing across a full day of sitting and travelling.",
+    question: "Why a two-piece rather than a three-piece for a morning meeting?",
+    answer: "A waistcoat adds formality and visual weight. In a morning business setting it can read as more dressed than the room. Keep the three-piece for evening and ceremony, where that extra layer is expected.",
+    image: "/images/business-suit.jpg",
+    alt: "Grey three-piece suit on a dress form in a tailor's window",
+  },
+  {
+    id: "evening-business-dinner",
+    occasion: "An evening business dinner",
+    timeOfDay: "Evening",
+    garment: "Three-piece suit, or a dark two-piece with a waistcoat",
+    colour: "Charcoal, deep navy, or midnight",
+    cloth: "Mid-weight worsted flannel or plain worsted",
+    detail: "Waistcoat cut to the jacket, soft shirt collar, knitted or grenadine tie.",
+    reason: "Evening light rewards depth of colour and texture rather than pattern. A flannel or plain worsted holds its appearance under restaurant lighting where a bold check would compete with the food and the table.",
+    question: "Is a black suit right for a business dinner?",
+    answer: "Usually not. Black reads as eveningwear or formal ceremony, and it can look severe under warm restaurant light. Charcoal and midnight navy give the same seriousness with more depth.",
+    image: "/images/business-suit.jpg",
+    alt: "Suit jacket on a dress form, lit from the side",
+  },
+  {
+    id: "two-piece-versus-three-piece",
+    occasion: "Choosing between a two-piece and a three-piece",
+    timeOfDay: "Formal",
+    garment: "Both, for different occasions",
+    colour: "Start with navy or grey in either",
+    cloth: "The same cloth can be used for both",
+    detail: "A three-piece is a two-piece plus a matching waistcoat, cut to the same cloth and lapel line.",
+    reason: "They are not different garments. A three-piece is the more formal and the more forgiving in cool weather or a long day, because the waistcoat keeps the shirt and trouser line covered when the jacket comes off.",
+    question: "Can I wear the waistcoat from a three-piece without the jacket?",
+    answer: "You can, and it is common at weddings and long dinners. Keep the trousers matching, and check the waistcoat back is finished in a cloth that looks right without the jacket covering it.",
+    image: "/images/business-suit.jpg",
+    alt: "Three-piece suit displayed on a dress form",
+  },
+  {
+    id: "tuxedo-versus-suit",
+    occasion: "When a tuxedo is more appropriate than a suit",
+    timeOfDay: "Evening",
+    garment: "Tuxedo or dinner jacket, with matching trousers",
+    colour: "Black, or midnight navy",
+    cloth: "Barathea wool, or a wool-silk for warmer evenings",
+    detail: "Satin or grosgrain facing on the lapel, covered buttons, a stripe or braid down the trouser.",
+    reason: "A tuxedo is defined by its trim, not by being black. When an invitation says black tie, the satin facing is what makes the garment correct. A black business suit with a bow tie is still a business suit.",
+    question: "Can I wear a dark navy suit to a black-tie event?",
+    answer: "It is often accepted, particularly in India where black tie is interpreted loosely. It is not the same thing. If the invitation says black tie and the event is formal, a tuxedo is the correct answer.",
+    image: "/images/tuxedo-dinner-jacket.jpg",
+    alt: "White dinner jacket with notch lapel on a dress form",
+  },
+  {
+    id: "blazer-for-business-and-smart-casual",
+    occasion: "Choosing a blazer for business and smart-casual",
+    timeOfDay: "Daytime",
+    garment: "A single-breasted blazer, worn as a separate",
+    colour: "Navy, mid-grey, or a muted pattern",
+    cloth: "Hopsack, flannel, or a textured worsted",
+    detail: "Patch pockets or a ticket pocket, soft shoulder, horn or metal buttons.",
+    reason: "A blazer has to work with trousers that are not its own. Texture and a slightly softer construction make that pairing look deliberate instead of like half a suit.",
+    question: "What is the difference between a blazer and a suit jacket?",
+    answer: "A suit jacket is cut to be worn with matching trousers, usually in a smoother cloth with a sharper shoulder. A blazer is cut to stand alone, with more texture and often patch pockets, so it pairs with odd trousers.",
+    image: "/images/business-suit.jpg",
+    alt: "Jacket on a dress form in a tailor's shop",
+  },
+  {
+    id: "daytime-wedding",
+    occasion: "A daytime wedding",
+    timeOfDay: "Daytime",
+    garment: "Light-coloured suit, or a sherwani for a traditional ceremony",
+    colour: "Ivory, sand, pale grey, or a soft pastel",
+    cloth: "Tropical wool, wool-silk, or linen blend for heat",
+    detail: "Lighter lining, open weave, minimal padding. A pocket square rather than a heavy embellishment.",
+    reason: "Daylight and heat both punish heavy dark cloth. A lighter suit photographs cleanly outdoors and stays wearable through a long afternoon.",
+    question: "Should the groom match the bride's outfit?",
+    answer: "Coordinate, do not match. Take a colour or a texture from the bridal palette and use it in a small element, such as a pocket square, the lining, or the embroidery tone.",
+    image: "/images/wedding-suit.jpg",
+    alt: "Groom in an ivory sherwani with a safa, in a stone archway",
+  },
+  {
+    id: "evening-reception",
+    occasion: "An evening wedding reception",
+    timeOfDay: "Evening",
+    garment: "Tuxedo, bandhgala, or a dark three-piece",
+    colour: "Black, midnight navy, deep maroon, or emerald",
+    cloth: "Velvet or wool-silk for a bandhgala; barathea for a tuxedo",
+    detail: "Satin lapel, covered buttons, a tonal pocket square.",
+    reason: "An evening reception is the one wedding function where formal eveningwear is fully expected. This is where a tuxedo or a rich bandhgala earns its place.",
+    question: "Is a bandhgala acceptable for a reception?",
+    answer: "Yes. A bandhgala is formal Indian eveningwear and is widely accepted at receptions. Choose the cloth and colour to suit the venue, and keep the embroidery restrained if the event is corporate-adjacent.",
+    image: "/images/tuxedo-dinner-jacket.jpg",
+    alt: "Dinner jacket on a dress form against damask wallpaper",
+  },
+  {
+    id: "sherwani-for-wedding-functions",
+    occasion: "Choosing a sherwani for different wedding functions",
+    timeOfDay: "Formal",
+    garment: "Sherwani, with the length and weight chosen for the function",
+    colour: "Ivory or gold for the ceremony; deeper tones for the sangeet",
+    cloth: "Raw silk, silk-cotton, brocade, or velvet for winter",
+    detail: "Embroidery concentrated on the placket and collar, so the garment reads at a distance and stays comfortable when seated.",
+    reason: "The same sherwani does not serve every function. A heavy embroidered piece is right for the ceremony and wrong for a dance floor, where heat and movement matter more.",
+    question: "How many sherwanis does a groom actually need?",
+    answer: "Usually one for the ceremony and something lighter for the other functions. That lighter piece can be a kurta set or a bandhgala rather than a second full sherwani.",
+    image: "/images/sherwani-detail.jpg",
+    alt: "Close-up of embroidered sherwani placket with buttons and bead necklaces",
+  },
+  {
+    id: "coordinating-waistcoat-shirt-trousers",
+    occasion: "Coordinating a waistcoat, shirt and trousers",
+    timeOfDay: "Formal",
+    garment: "A three-piece, or a waistcoat worn with odd trousers",
+    colour: "Waistcoat matching the jacket for formalwear; a contrast tone for a wedding",
+    cloth: "The jacket cloth for a matching set; a matte cloth for a contrast waistcoat",
+    detail: "The waistcoat should cover the trouser waistband and sit close at the neck. The shirt collar should fit inside the waistcoat neckline.",
+    reason: "Most coordination failures come from the waistcoat sitting too short or the shirt collar being too large. Those two proportions decide whether the layers look planned or accidental.",
+    question: "Should the waistcoat match the trousers?",
+    answer: "For a formal three-piece, all three pieces match. For weddings, a contrast waistcoat with matching trousers is common and gives the outfit more colour without adding a second garment.",
+    image: "/images/business-suit.jpg",
+    alt: "Three-piece suit on a dress form",
+  },
+  {
+    id: "fabric-weight-and-colour",
+    occasion: "How fabric weight and colour affect seasonal dressing",
+    timeOfDay: "Daytime",
+    garment: "The same garment type, in a cloth chosen for the season",
+    colour: "Lighter and cooler tones in summer; deeper and warmer in winter",
+    cloth: "Tropical wool, linen and open weaves for heat; flannel and heavier worsted for cool weather",
+    detail: "A half-lined or unlined jacket releases heat. A full lining in a heavy cloth is warmer.",
+    reason: "Weight and weave change how a garment behaves more than colour does. A lightweight cloth in a close weave can feel hotter than a heavier open weave.",
+    question: "Is linen too casual for business?",
+    answer: "In most Indian cities, no. A well-cut linen or wool-linen blazer is accepted for business in warm months. It creases, and that creasing is part of the cloth rather than a fault.",
+    image: "/images/tailoring-atelier.jpg",
+    alt: "Tailor's hands threading a needle at a sewing machine",
+  },
+];
+
+export const STYLE_GUIDE_NOTE =
+  "These are starting points, not rules. The right garment depends on the invitation, the venue, the climate, what the other guests will wear and what you feel like yourself in. We confirm every recommendation with you at consultation.";
 
 export const FOOTER_SERVICES = [
   { label: "Bespoke Suits", href: "/services/bespoke-suits-bangalore" },

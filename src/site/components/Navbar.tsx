@@ -8,10 +8,14 @@ import { Logo } from "./Logo";
 import { Button } from "./ui";
 import { Brand, Close, Menu, Phone } from "./icons";
 
+/**
+ * Desktop links beyond the homepage sections.
+ *
+ * "Contact" appears once only. It was previously listed here as well as in NAV,
+ * which put nine items in the nav bar and made it collide with the CTA button.
+ */
 const EXTRA_LINKS = [
-  { label: "Services", href: "/#collections" },
-  { label: "Journal", href: "/journal/bespoke-vs-made-to-measure" },
-  { label: "Contact", href: "/contact" },
+  { label: "Journal", href: "/journal/bespoke-vs-made-to-measure/" },
 ] as const;
 
 export function Navbar() {
@@ -74,11 +78,11 @@ export function Navbar() {
             : "border-b border-transparent bg-gradient-to-b from-black/60 to-transparent"
         )}
       >
-        <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
           <Logo />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-9" aria-label="Primary">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
             {NAV.map((item) => {
               const isActive = active === item.href;
               return (
@@ -109,14 +113,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex xl:gap-5">
-            <a
-              href={CONFIG.phoneHref}
-              className="hidden items-center gap-2 text-[12px] tracking-wide text-body transition-colors hover:text-gold xl:flex"
-            >
-              <Phone className="h-4 w-4 text-gold" />
-              {CONFIG.phoneDisplay}
-            </a>
-            <Button href="/booking" className="px-5 py-3 xl:px-6">
+            <Button href="/booking/" className="px-5 py-3 xl:px-6">
               Book Consultation
             </Button>
           </div>

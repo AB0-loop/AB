@@ -5,6 +5,7 @@ import { Suits } from "@/site/components/Suits";
 import { WhyBespoke } from "@/site/components/WhyBespoke";
 import { Collections } from "@/site/components/Collections";
 import { Portfolio } from "@/site/components/Portfolio";
+import { StyleGuide } from "@/site/components/StyleGuide";
 import { Process } from "@/site/components/Process";
 import { FAQSection } from "@/site/components/FAQ";
 import { Booking } from "@/site/components/Booking";
@@ -30,8 +31,9 @@ export default function HomePage() {
         <Suits />
         <WhyBespoke />
         <Collections />
-        <Portfolio />
-        <Process />
+      <Portfolio />
+      <StyleGuide />
+      <Process />
         <FAQSection />
         <Booking />
         <Contact />

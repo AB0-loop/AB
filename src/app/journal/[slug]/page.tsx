@@ -74,7 +74,7 @@ export default async function JournalPage({ params }: Props) {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.6fr)]">
           <article>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">The short answer</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">The short answer</p>
             <p className="mt-4 max-w-2xl border-l-2 border-gold pl-5 font-display text-2xl leading-snug text-bone">
               {post.answer}
             </p>
@@ -108,7 +108,7 @@ export default async function JournalPage({ params }: Props) {
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7 lg:sticky lg:top-28">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Related services</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">Related services</p>
             <h2 className="mt-4 font-display text-3xl text-bone">Explore commissions</h2>
             <div className="mt-6 space-y-4">
               {SERVICE_PAGES.map((service) => (
@@ -128,7 +128,7 @@ export default async function JournalPage({ params }: Props) {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Continue reading</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-gold">Continue reading</p>
           <div className="mt-8 grid gap-px bg-line sm:grid-cols-2">
             {JOURNAL_PAGES.filter((item) => item.slug !== post.slug)
               .slice(0, 2)

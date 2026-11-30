@@ -41,7 +41,7 @@ type FieldKey = keyof typeof FIELD_IDS;
 
 const fieldCls =
   "w-full border border-line bg-ink px-4 py-3.5 text-base text-bone placeholder:text-mute/70 outline-none transition-colors focus:border-gold";
-const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-body";
+const labelCls = "mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-body";
 const errorCls = "mt-1.5 text-[13px] leading-snug text-gold";
 
 type FormState = {
@@ -129,6 +129,8 @@ export function Booking() {
     const params = new URLSearchParams(window.location.search);
     const city = params.get("city") || params.get("area") || "";
     const requirement = params.get("requirement") || params.get("service") || "";
+    // Restoring a client-only sessionStorage draft must happen after hydration, so this one-time mount sync is intentional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm((current) => ({
       ...current,
       name: draft.name ?? current.name,

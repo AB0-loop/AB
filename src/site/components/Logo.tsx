@@ -43,7 +43,7 @@ export function Logo({ className, markOnly = false }: LogoProps) {
           </span>
           <span className="mt-2 flex items-center gap-2">
             <span aria-hidden className="h-px w-3 bg-gold/50" />
-            <span className="text-[8px] font-medium uppercase tracking-[0.4em] text-gold/70">
+            <span className="text-xs font-medium uppercase tracking-[0.4em] text-gold/70">
               {CONFIG.shortTagline}
             </span>
           </span>

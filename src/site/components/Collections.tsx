@@ -62,12 +62,12 @@ export function Collections() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-gold sm:text-[11px]">
+                  <span className="text-xs uppercase tracking-[0.25em] text-gold ">
                     {collection.tagline}
                   </span>
                   <h3 className="mt-1.5 font-display text-2xl text-bone">{collection.name}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-body/90">{collection.blurb}</p>
-                  <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-gold">{priceLine(collection.id)}</p>
+                  <p className="mt-3 text-xs uppercase tracking-[0.16em] text-gold">{priceLine(collection.id)}</p>
                 </div>
                 <span
                   aria-hidden
@@ -85,14 +85,14 @@ export function Collections() {
                 requirement={collection.name}
                 className="group flex h-full min-h-24 flex-col justify-center border border-line bg-ink px-4 py-4 transition-colors hover:border-gold/50 sm:px-5"
               >
-                <span className="text-[9px] uppercase tracking-[0.18em] text-gold sm:text-[10px]">
+                <span className="text-xs uppercase tracking-[0.18em] text-gold">
                   {collection.tagline}
                 </span>
                 <span className="mt-1 font-display text-lg leading-tight text-bone group-hover:text-gold sm:text-xl">
                   {collection.name}
                 </span>
                 <span className="mt-1 text-[12px] leading-snug text-mute">{collection.blurb}</span>
-                <span className="mt-2 text-[10px] uppercase tracking-[0.14em] text-gold">{priceLine(collection.id)}</span>
+                <span className="mt-2 text-xs uppercase tracking-[0.14em] text-gold">{priceLine(collection.id)}</span>
               </CommissionLink>
             </Reveal>
           ))}
@@ -112,13 +112,13 @@ export function Collections() {
               />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-gold sm:text-[11px]">For women</span>
+              <span className="text-xs uppercase tracking-[0.25em] text-gold ">For women</span>
               <h3 className="mt-2 font-display text-3xl text-bone sm:text-4xl">Women&rsquo;s Formal Wear</h3>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-mute">
                 Tailored formal jackets, trousers and coordinated separates for work, occasions and ceremonies, cut to
                 your measurements after a private consultation.
               </p>
-              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-gold">Quoted after consultation</p>
+              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-gold">Quoted after consultation</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   href={WOMENS_SERVICE_PATH}

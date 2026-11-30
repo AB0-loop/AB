@@ -41,19 +41,19 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden border border-line">
             <img
-              src="https://images.pexels.com/photos/15352659/pexels-photo-15352659.jpeg?auto=compress&cs=tinysrgb&w=900"
+              src="/images/tailor-hand-finishing.jpg"
               width={900}
               height={1125}
               alt="Illustrative tailoring image, not a photograph of the Aurum Bespoke atelier"
               className="h-full w-full object-cover"
               loading="lazy"
             />
-            <p className="border-t border-line bg-ink-2 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-mute">
+            <p className="border-t border-line bg-ink-2 px-4 py-2 text-xs uppercase tracking-[0.18em] text-mute">
               Illustrative reference image
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">A private standard</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">A private standard</p>
             <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">The garment starts with the person.</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-mute">
               Aurum Bespoke began with a clear conviction: a well-fitted garment changes how a man carries himself. The atelier does not operate as a walk-in retail showroom. Instead, consultations and fittings are arranged at a client’s home or office across Bengaluru.
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-gold">How a commission moves</p>
           <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Five considered stages.</h2>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
             Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, allowing additional time for wedding and embroidered commissions.
@@ -89,7 +89,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-ink py-16 sm:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Explore the work</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-gold">Explore the work</p>
           <div className="mt-8 grid gap-px bg-line sm:grid-cols-2">
             {SERVICE_PAGES.map((service) => (
               <article key={service.slug} className="bg-ink-2 p-8">

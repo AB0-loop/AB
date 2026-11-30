@@ -17,7 +17,7 @@ export function Contact() {
           {/* Service areas / coverage */}
           <Reveal>
             <div className="h-full border border-line bg-ink p-6 sm:p-8">
-              <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold">
+              <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">
                 <MapPin className="h-4 w-4" /> Where we serve
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-mute">
@@ -64,7 +64,7 @@ export function Contact() {
         {/* Socials */}
         <Reveal>
           <div className="mt-12 flex flex-col items-center gap-5 border-t border-line pt-10">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-mute">Follow the atelier</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-mute">Follow the atelier</p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {SOCIALS.map((s) => {
                 const Icon = Brand[s.key];

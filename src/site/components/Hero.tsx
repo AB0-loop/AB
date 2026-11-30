@@ -59,7 +59,7 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.2em] text-mute">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.2em] text-mute">
             <span>By appointment only</span>
             <span className="h-3 w-px bg-line" />
             <span>Doorstep service</span>

@@ -23,6 +23,13 @@ if (existsSync(".env")) {
   }
 }
 
+// Production safety lock: this script changes production DNS, deletes legacy DNS records and
+// attaches the live domains. It runs only when the operator explicitly confirms it.
+if (process.env.CONFIRM_PRODUCTION_LAUNCH !== "yes") {
+  console.error("Production launch is locked. Re-run with CONFIRM_PRODUCTION_LAUNCH=yes after approving the release.");
+  process.exit(1);
+}
+
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const ZONE_NAME = process.env.CLOUDFLARE_ZONE_NAME || "aurumbespoke.com";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || `https://${ZONE_NAME}`;
