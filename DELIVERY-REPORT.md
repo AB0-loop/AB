@@ -4,32 +4,72 @@ Branch `aurum/bespoke-upgrade` · upgrade commit `e043494` · production baselin
 
 ---
 
-## A. Preview and source
+## A. Preview and source — RELEASE STATE (read this first)
 
 | Item | Value |
 |---|---|
-| Working preview | `https://3000-ieqjal4q9efaq21edbncw.e2b.app` (platform preview, sandbox-gated) |
 | Repository | `https://github.com/AB0-loop/AB` |
-| Branch | `aurum/bespoke-upgrade` (single controlled branch; `main` untouched) |
-| Upgrade commit | `e043494` |
-| Baseline commit | `0b3c735` — *"Improve mobile-first tailoring site"*, the commit that is live |
-| Recoverable backup | `git diff 0b3c735` · `/tmp/aurum-app-backup` |
-| Production | **NOT deployed.** No DNS change, no Worker overwrite, `aurumbespoke.com` untouched. |
+| Production-connected branch | `main` |
+| **Release commit** | **`df2fef4a7854ba0ebf79ca1c8d5e2fce8956c6d0`** |
+| Previous production commit | `0b3c735` — *"Improve mobile-first tailoring site"* |
+| Commit scope | 58 files changed, 2413 insertions(+), 376 deletions(-) |
+| Working preview | `https://3000-ieqjal4q9efaq21edbncw.e2b.app` (sandbox-gated: answers 403 to external fetchers) |
+| **Live site `aurumbespoke.com`** | **STILL SERVING `0b3c735` — NOT YET DEPLOYED.** See "Deployment status" below. |
 
-**Source of truth established.** The GitHub repo *is* the live site: `main` @ `0b3c735`
-reproduces production exactly — identical `robots.txt`, identical 16-URL sitemap, identical
-Worker routing and legacy-redirect table. There was no competing "unpublished local candidate"
-in the workspace; the workspace was a bare starter, so the repo was imported as the foundation.
+### Deployment status — NOT DEPLOYED (blocker, stated plainly)
 
-**Inspecting it:** desktop — open the preview URL; mobile — Chrome DevTools device toolbar at
-320/360/375/390/414/430 px, or the platform's mobile preview toggle.
+The verified commit is pushed to `main`, but **`aurumbespoke.com` is unchanged**. Verified
+against the live site after the push:
 
-**⚠ Layout note for release.** Upstream keeps the app under `website/` so `wrangler.jsonc`
-and `scripts/build-static.mjs` resolve. This preview workspace is the same app flattened to the
-repo root because the preview platform requires `package.json`/`src/` at the root. **Restore the
-`website/` prefix before deploying.** File contents are identical; only the path prefix differs.
+| Check | Live result | Expected if deployed |
+|---|---|---|
+| `/services/womens-bespoke-formalwear-bangalore/` | **404** | 200 |
+| `id="pricing"` / `id="fabric"` on homepage | **0 occurrences** | present |
+| Hero copy | still says *"handcrafted in our atelier"* | removed |
+| Published prices on homepage | none | ₹15,000 / ₹13,500 / ₹1,200 / ₹1,500 |
+| Sitemap URL count | **16** | 17 |
+| `/images/hero-bespoke-suit.jpg` | **404** | 200 |
+| Pexels hotlinks | **still present** | 0 |
 
----
+**Why:** this repository has **no CI/CD** — zero GitHub Actions workflow files are tracked, so
+pushing to `main` publishes code but does not deploy it. Deployment is the manual script
+`website/package.json` → `"deploy": "node scripts/build-static.mjs && wrangler deploy"`, which
+needs a Cloudflare API token that is not available in this environment.
+
+**To complete the release, run:**
+
+```
+cd website
+npm ci
+npm run deploy        # static export + wrangler deploy to aurumbespoke.com
+```
+
+Then re-verify the seven checks above. **Do not treat the release as complete until they pass.**
+
+### Source of truth established
+
+The workspace was a bare starter, not the Aurum repo. I cloned `AB0-loop/AB` and confirmed
+**the repository *is* the live site**: `main` @ `0b3c735` reproduced production exactly —
+identical `robots.txt`, identical 16-URL sitemap, identical Worker routing and legacy-redirect
+table.
+
+### A vs B — honest finding
+
+**No "Option B" exists.** The repository contains exactly one branch (`main`) and no pull
+requests, open or closed. There was no second candidate implementation to compare against, in
+the repository, the workspace, or any other accessible location. Rather than invent a
+comparison, this release is a single audited implementation built directly on the verified
+production baseline. Every component below was compared against **production `0b3c735`**, which
+is the only real alternative that exists.
+
+### Layout note (resolved)
+
+The release tree correctly restores the upstream `website/` prefix: `wrangler.jsonc`
+(`"main": "worker/index.ts"`, `"directory": "./out"`) and `scripts/build-static.mjs` resolve as
+intended. `website/package.json`, `website/package-lock.json` and `website/wrangler.jsonc` are
+**byte-identical to production** — no dependency or deployment-configuration change was made.
+The flattened copy used for the preview platform was a local convenience only and is not part
+of this commit.
 
 ## B. Before / after deep scores
 
