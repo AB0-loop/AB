@@ -159,6 +159,14 @@ P1:
 - Mill-origin claims ("Italian, English and Indian mills") unverified.
 - Real-device and Lighthouse testing outstanding.
 
+Resolved late in the pass:
+- Fonts: the build previously fetched Cormorant Garamond, Jost and Cinzel from Google at build time. The platform build could not reach the font host and failed. The three families are now self-hosted as latin WOFF2 variable fonts in `src/app/fonts/`, declared with weight ranges. The generated HTML makes no Google Fonts requests.
+
+Open technical debt:
+- ESLint reports one error: `react-hooks` "setState synchronously within an effect" in `Booking.tsx` (draft restore on mount). It does not affect the build or type safety. Fix by moving the draft read into a lazy initialiser or a `useSyncExternalStore` source.
+- `tsconfig.tsbuildinfo` is tracked in the repository (it was tracked upstream). Remove it from the index and add it to `.gitignore`.
+- Seven advisory `<img>` warnings remain on existing pages (`next/image` migration).
+
 P2:
 - `drizzle.config.json` still contains a local development database URL (not a secret for production, but should move to `.env`).
 - `package.json` scripts (for example a `deploy:preview` script) could not be added because direct edits to `package.json` are not permitted here. Use `npx wrangler deploy --env preview`.
