@@ -1,7 +1,7 @@
 import { Container, Eyebrow, Reveal, Button } from "./ui";
 
-const ATELIER_IMG =
-  "https://images.pexels.com/photos/37251960/pexels-photo-37251960.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=820";
+/** Self-hosted reference photograph — not a photograph of the Aurum atelier. */
+const ATELIER_IMG = "/images/consultation-fitting.jpg";
 export function Story() {
   return (
       <section id="story" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
@@ -22,7 +22,7 @@ export function Story() {
                 <span aria-hidden className="pointer-events-none absolute -inset-3 border border-gold/20" />
                 <div className="absolute bottom-4 left-4 right-4 border border-gold/30 bg-ink/85 px-4 py-3 backdrop-blur-sm sm:bottom-5 sm:left-5 sm:right-5 sm:px-5">
                   <p className="font-display text-base text-bone sm:text-lg">Illustrative tailoring reference</p>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-gold/80">Private appointments · Bengaluru</p>
+                  <p className="text-[12px] uppercase tracking-[0.2em] text-gold/80">Private appointments · Bengaluru</p>
                 </div>
               </div>
             </Reveal>
@@ -50,14 +50,14 @@ export function Story() {
                     “True luxury isn’t about the price tag — it’s about the precision in
                     every stitch, and the confidence you feel in something made just for you.”
                   </blockquote>
-                  <figcaption className="mt-4 text-[11px] uppercase tracking-[0.2em] text-gold">
+                  <figcaption className="mt-4 text-[12px] uppercase tracking-[0.2em] text-gold">
                     Mohammed Ghouse — Founder
                   </figcaption>
                 </figure>
               </Reveal>
 
               <Reveal>
-                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[11px] uppercase tracking-[0.18em] text-body">
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[12px] uppercase tracking-[0.18em] text-body">
                   <span>Private appointments</span>
                   <span className="h-3 w-px bg-line" />
                   <span>Home or office visits</span>

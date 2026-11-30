@@ -25,7 +25,7 @@ export default function BookingPage() {
     <PageShell crumbs={[{ label: "Home", href: "/" }, { label: "Booking" }]}>
       <div className="border-b border-line bg-ink-2 pt-10">
         <div className="mx-auto w-full max-w-[1240px] px-6 pb-8 sm:px-8 lg:px-12">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Private consultation · Bengaluru</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Private consultation · Bengaluru</p>
           <h1 className="mt-4 max-w-4xl font-display text-[2.4rem] leading-[1.05] text-bone sm:text-5xl md:text-6xl">
             Book a bespoke tailoring consultation
           </h1>

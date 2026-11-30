@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Cinzel, Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import { CONFIG } from "@/site/lib/site";
 import { JsonLd } from "@/site/lib/jsonld";
 import { Analytics, GtmNoScript } from "@/site/components/Analytics";
@@ -8,30 +8,39 @@ import { HERO_IMAGE } from "@/site/lib/site";
 import { GSC_VERIFICATION } from "@/site/lib/public-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+/**
+ * Brand typefaces are self-hosted variable fonts (Cormorant Garamond for
+ * display, Jost for body, Cinzel for the wordmark). Self-hosting removes the
+ * render-blocking request to fonts.googleapis.com and the third-party
+ * connection setup, which is both faster and independent of Google's CDN.
+ */
+const cormorant = localFont({
+  src: "../fonts/CormorantGaramond-Variable.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const jost = localFont({
+  src: "../fonts/Jost-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-jost",
   display: "swap",
 });
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const cinzel = localFont({
+  src: "../fonts/Cinzel-Variable.woff2",
+  weight: "400 900",
+  style: "normal",
   variable: "--font-cinzel",
   display: "swap",
 });
 
 const TITLE = `${CONFIG.brand} — Bespoke Suits & Tailored Menswear in Bengaluru`;
 const DESCRIPTION =
-  "Aurum Bespoke is an appointment-only bespoke menswear atelier in Bengaluru. Handcrafted suits, tuxedos, sherwanis, shirts and ethnic wear, measured and fitted at your home or office. Fit that speaks before you do.";
+  "Aurum Bespoke is an appointment-only bespoke tailoring atelier in Bengaluru. Suits, tuxedos, sherwanis, shirts, ethnic wear and women's formalwear, measured and fitted at your home or office. Business suits from ₹15,000. Fit that speaks before you do.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(CONFIG.websiteUrl),
@@ -54,6 +63,9 @@ export const metadata: Metadata = {
     "made to measure menswear India",
     "home tailoring service Bangalore",
     "corporate uniforms Bangalore",
+    "women's bespoke suits Bangalore",
+    "ladies tailoring Bengaluru",
+    "bandhgala jodhpuri Bangalore",
     "Aurum Bespoke",
   ],
   alternates: {
@@ -81,7 +93,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/brand/icon-32.png", type: "image/png", sizes: "32x32" },
     ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [{ rel: "icon", url: "/favicon.ico", sizes: "any" }],
   },
   manifest: "/manifest.webmanifest",
   robots: {
@@ -122,7 +140,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorant.variable} ${jost.variable} ${cinzel.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://images.pexels.com" />
+        {/* Imagery is self-hosted, so there is no third-party image origin to
+            preconnect to. Analytics origins below are the only external hosts. */}
         <link
           rel="preload"
           as="image"

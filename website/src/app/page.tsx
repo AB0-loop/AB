@@ -4,7 +4,10 @@ import { Story } from "@/site/components/Story";
 import { Suits } from "@/site/components/Suits";
 import { WhyBespoke } from "@/site/components/WhyBespoke";
 import { Collections } from "@/site/components/Collections";
+import { Pricing } from "@/site/components/Pricing";
+import { FabricPolicy } from "@/site/components/FabricPolicy";
 import { Portfolio } from "@/site/components/Portfolio";
+import { Reviews } from "@/site/components/Reviews";
 import { Process } from "@/site/components/Process";
 import { FAQSection } from "@/site/components/FAQ";
 import { Booking } from "@/site/components/Booking";
@@ -12,6 +15,12 @@ import { Contact } from "@/site/components/Contact";
 import { Footer } from "@/site/components/Footer";
 import { FloatingActions, MobileActionBar } from "@/site/components/Shell";
 
+/**
+ * Section order is deliberate: commercial-intent content (services, pricing)
+ * sits above the fold-adjacent areas so a phone visitor reaches a decision
+ * point without scrolling through a long promotional run. Consultation access
+ * is persistent via the mobile action bar and floating WhatsApp control.
+ */
 export default function HomePage() {
   return (
     <>
@@ -27,11 +36,14 @@ export default function HomePage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Story />
+        <Collections />
+        <Pricing />
         <Suits />
         <WhyBespoke />
-        <Collections />
+        <FabricPolicy />
         <Portfolio />
         <Process />
+        <Reviews />
         <FAQSection />
         <Booking />
         <Contact />

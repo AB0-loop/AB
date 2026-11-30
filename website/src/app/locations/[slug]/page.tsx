@@ -65,14 +65,17 @@ export default async function LocationPage({ params }: Props) {
     },
     {
       "@context": "https://schema.org",
-      "@type": ["ClothingStore", "ProfessionalService"],
+      // No ClothingStore: this is an appointment-only service area, not a shop.
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": `${url}/#localbusiness`,
       name: `${CONFIG.brand} — ${place.name} service area`,
       url,
       image: `${CONFIG.websiteUrl}/brand/icon-512.png`,
       telephone: CONFIG.phoneHref.replace("tel:", ""),
       email: CONFIG.email,
-      priceRange: "₹₹₹",
+      // Consistent with entity.json and the root JSON-LD: the lowest approved
+      // starting price, not a currency-symbol band.
+      priceRange: "₹1,200+",
       address: {
         "@type": "PostalAddress",
         addressLocality: place.name,
@@ -195,7 +198,7 @@ export default async function LocationPage({ params }: Props) {
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7 lg:sticky lg:top-28">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Service-area facts</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Service-area facts</p>
             <h2 className="mt-4 font-display text-3xl text-bone">{place.name}, Bengaluru</h2>
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
               <li>At-home consultations</li>
@@ -216,7 +219,7 @@ export default async function LocationPage({ params }: Props) {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Greater Bengaluru service area</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Greater Bengaluru service area</p>
           <h2 className="mt-4 font-display text-3xl text-bone sm:text-5xl">Doorstep appointments across the city.</h2>
           <iframe
             className="mt-8 h-[360px] w-full border border-line grayscale contrast-125"

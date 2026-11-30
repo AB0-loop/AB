@@ -15,7 +15,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-6 max-w-xs text-[14px] leading-relaxed text-mute">
-              Appointment-only bespoke menswear — handcrafted in our atelier and delivered
+              Appointment-only bespoke tailoring — cut to your measurements and delivered
               with the discretion of a private consultation, across Bangalore.
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -39,7 +39,7 @@ export function Footer() {
 
           {/* Explore */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Explore</h3>
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.25em] text-gold">Explore</h3>
             <ul className="mt-5 space-y-3">
               {SITE_SECTIONS.map((n) => (
                 <li key={n.href}>
@@ -63,7 +63,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Services</h3>
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.25em] text-gold">Services</h3>
             <ul className="mt-5 space-y-3">
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.href}>
@@ -77,7 +77,7 @@ export function Footer() {
 
           {/* Areas & guides */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Areas & guides</h3>
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.25em] text-gold">Areas & guides</h3>
             <ul className="mt-5 space-y-3">
               {FOOTER_AREAS.map((item) => (
                 <li key={item.href}>
@@ -98,7 +98,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Contact</h3>
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.25em] text-gold">Contact</h3>
             <ul className="mt-5 space-y-4 text-[14px]">
               <li>
                 <a href={CONFIG.phoneHref} className="flex items-center gap-3 text-body transition-colors hover:text-gold">

@@ -63,7 +63,7 @@ export default function PrivacyPage() {
       <article className="mx-auto w-full max-w-2xl">
         <Link
           href="/"
-          className="text-[11px] uppercase tracking-[0.25em] text-gold transition-colors hover:text-gold-2"
+          className="text-[12px] uppercase tracking-[0.25em] text-gold transition-colors hover:text-gold-2"
         >
           ← {CONFIG.brand}
         </Link>
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-mute">
+          <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-mute">
             <Link href="/" className="transition-colors hover:text-gold">
               Home
             </Link>

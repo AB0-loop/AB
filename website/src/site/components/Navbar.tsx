@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import Link from "next/link";
 import { NAV, SOCIALS, CONFIG } from "../lib/site";
@@ -9,6 +9,10 @@ import { Button } from "./ui";
 import { Brand, Close, Menu, Phone } from "./icons";
 
 const EXTRA_LINKS = [
+  {
+    label: "Women's Formalwear",
+    href: "/services/womens-bespoke-formalwear-bangalore",
+  },
   { label: "Services", href: "/services/bespoke-suits-bangalore" },
   { label: "Journal", href: "/journal/bespoke-vs-made-to-measure" },
   { label: "Contact", href: "/contact" },
@@ -18,6 +22,10 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
+
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -45,11 +53,54 @@ export function Navbar() {
     };
   }, []);
 
+  // Lock page scroll behind the open menu.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  // Move focus into the menu when it opens, and back to the toggle when it closes.
+  useEffect(() => {
+    if (open) {
+      const t = window.setTimeout(() => closeRef.current?.focus(), 0);
+      return () => window.clearTimeout(t);
+    }
+    toggleRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  // Escape dismisses the menu, and Tab is trapped inside it while it is open.
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !overlayRef.current) return;
+
+      const focusables = overlayRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -73,6 +124,7 @@ export function Navbar() {
                 <a
                   key={item.href}
                   href={item.href.startsWith("#") ? `/${item.href}` : item.href}
+                  aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "relative text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
                     "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300",
@@ -109,12 +161,15 @@ export function Navbar() {
             </Button>
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile toggle — 44px minimum tap target */}
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold lg:hidden"
             aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -123,6 +178,11 @@ export function Navbar() {
 
       {/* Mobile overlay */}
       <div
+        id="mobile-menu"
+        ref={overlayRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
         className={cn(
           "fixed inset-0 z-50 flex-col bg-ink lg:hidden",
           open ? "flex" : "hidden"
@@ -131,10 +191,11 @@ export function Navbar() {
         <div className="flex h-20 items-center justify-between border-b border-line px-6">
           <Logo />
           <button
+            ref={closeRef}
             type="button"
             onClick={() => setOpen(false)}
-            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold"
             aria-label="Close menu"
+            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <Close className="h-5 w-5" />
           </button>
@@ -146,7 +207,7 @@ export function Navbar() {
               key={item.href}
               href={item.href.startsWith("#") ? `/${item.href}` : item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-line/60 py-3 font-display text-2xl text-bone transition-colors hover:text-gold sm:py-4 sm:text-3xl"
+              className="border-b border-line/60 py-4 font-display text-2xl text-bone transition-colors hover:text-gold sm:text-3xl"
             >
               {item.label}
             </a>
@@ -156,7 +217,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-line/60 py-3 font-display text-2xl text-bone transition-colors hover:text-gold sm:py-4 sm:text-3xl"
+              className="border-b border-line/60 py-4 font-display text-2xl text-bone transition-colors hover:text-gold sm:text-3xl"
             >
               {item.label}
             </Link>
@@ -164,17 +225,17 @@ export function Navbar() {
           <Link
             href="/booking"
             onClick={() => setOpen(false)}
-            className="mt-4 font-display text-2xl text-gold sm:text-3xl"
+            className="mt-4 inline-flex min-h-[52px] items-center justify-center border border-gold px-6 font-display text-2xl text-gold transition-colors hover:bg-gold hover:text-ink sm:text-3xl"
           >
             Book Consultation
           </Link>
         </nav>
 
         <div className="flex flex-col gap-4 border-t border-line px-8 py-6" style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}>
-          <a href={CONFIG.phoneHref} className="flex items-center gap-2 text-body">
+          <a href={CONFIG.phoneHref} className="flex min-h-[44px] items-center gap-2 text-[15px] text-body">
             <Phone className="h-4 w-4 text-gold" /> {CONFIG.phoneDisplay}
           </a>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {SOCIALS.map((s) => {
               const Icon = Brand[s.key];
               return (
@@ -184,7 +245,7 @@ export function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center border border-gold/25 text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
+                  className="grid h-11 w-11 place-items-center border border-gold/25 text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
                 >
                   <Icon className="h-4 w-4" />
                 </a>

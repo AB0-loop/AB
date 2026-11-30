@@ -7,7 +7,7 @@ import { CONFIG, PROCESS, SERVICE_PAGES } from "@/site/lib/site";
 export const metadata: Metadata = {
   title: "Bespoke Tailoring Atelier in Bangalore",
   description:
-    "Meet Aurum Bespoke, an appointment-only Bangalore menswear atelier founded by Mohammed Ghouse with private fittings and handcrafted tailoring in Bengaluru.",
+    "Meet Aurum Bespoke, an appointment-only Bangalore tailoring atelier founded by Mohammed Ghouse, with private fittings at your home or office across Bengaluru.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,19 +41,19 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden border border-line">
             <img
-              src="https://images.pexels.com/photos/15352659/pexels-photo-15352659.jpeg?auto=compress&cs=tinysrgb&w=900"
+              src="/images/tailoring-atelier.jpg"
               width={900}
               height={1125}
               alt="Illustrative tailoring image, not a photograph of the Aurum Bespoke atelier"
               className="h-full w-full object-cover"
               loading="lazy"
             />
-            <p className="border-t border-line bg-ink-2 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-mute">
+            <p className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
               Illustrative reference image
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">A private standard</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-gold">A private standard</p>
             <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">The garment starts with the person.</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-mute">
               Aurum Bespoke began with a clear conviction: a well-fitted garment changes how a man carries himself. The atelier does not operate as a walk-in retail showroom. Instead, consultations and fittings are arranged at a client’s home or office across Bengaluru.
@@ -62,7 +62,7 @@ export default function AboutPage() {
               That setting makes the first conversation more useful. The tailor can understand work, occasion, personal taste and the wardrobe the new piece has to join. Cloth and construction can then be selected for a purpose rather than a sales display.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-mute">
-              The published service is deliberately specific: handcrafted suits, tuxedos, sherwanis, shirts and coordinated wardrobes; more than twenty measurements; a trial fitting; and ongoing alteration support.
+              The published service is deliberately specific: bespoke suits, tuxedos, sherwanis, shirts, ethnic wear, women&apos;s formalwear and coordinated wardrobes; more than twenty measurements; a trial fitting; and ongoing alteration support.
             </p>
           </div>
         </Container>
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
           <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Five considered stages.</h2>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
             Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, allowing additional time for wedding and embroidered commissions.
@@ -89,7 +89,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-ink py-16 sm:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Explore the work</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Explore the work</p>
           <div className="mt-8 grid gap-px bg-line sm:grid-cols-2">
             {SERVICE_PAGES.map((service) => (
               <article key={service.slug} className="bg-ink-2 p-8">

@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PORTFOLIO, PORTFOLIO_NOTES, type PortfolioItem } from "../lib/site";
+import { PORTFOLIO, PORTFOLIO_DISCLAIMER, PORTFOLIO_NOTES, type PortfolioItem } from "../lib/site";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { ArrowUpRight, Close } from "./icons";
 import { setRequirement } from "../lib/requirement";
 
-const FEATURED_REFERENCE_IDS = new Set(["p1", "p6", "p10"]);
+// One business, one evening and one ethnic reference — each with its own
+// correctly-subject photograph. No image is reused across unrelated garments.
+const FEATURED_REFERENCE_IDS = new Set(["p1", "p3", "p4"]);
 
 const CATEGORY_REQUIREMENT: Record<string, string> = {
   Business: "Business Suits",
@@ -42,7 +44,7 @@ export function Portfolio() {
             align="center"
             eyebrow="Style references"
             title="Ideas for your commission"
-            intro="Three illustrative references—one business, evening and ethnic style. These are not photographs of Aurum Bespoke commissions."
+            intro={`Three licensed style references — one business, evening and ethnic. ${PORTFOLIO_DISCLAIMER}`}
           />
         </div>
 
@@ -57,7 +59,7 @@ export function Portfolio() {
               >
                 <img
                   src={item.image}
-                  alt={`Illustrative style reference: ${item.title}`}
+                  alt={item.alt}
                   loading="lazy"
                   decoding="async"
                   className="w-full object-cover"
@@ -65,7 +67,7 @@ export function Portfolio() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent opacity-80 group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-6">
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.2em] text-gold sm:text-[10px] sm:tracking-[0.25em]">{item.category}</p>
+                    <p className="text-[12px] uppercase tracking-[0.2em] text-gold sm:text-[12px] sm:tracking-[0.25em]">{item.category}</p>
                     <h3 className="mt-1 font-display text-base leading-tight text-bone sm:text-2xl">{item.title}</h3>
                   </div>
                   <span className="hidden h-9 w-9 shrink-0 place-items-center border border-gold/40 text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-ink sm:grid">
@@ -110,7 +112,7 @@ export function Portfolio() {
             </div>
 
             <div className="flex flex-col justify-center p-6 sm:p-8 md:p-10">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-gold">{active.category}</p>
+              <p className="text-[12px] uppercase tracking-[0.25em] text-gold">{active.category}</p>
               <h3 className="mt-3 font-display text-3xl leading-tight text-bone sm:text-4xl">{active.title}</h3>
               <div className="mt-5 h-px w-12 bg-gold/50" />
               <p className="mt-5 text-[15px] leading-relaxed text-mute">{PORTFOLIO_NOTES[active.id]}</p>
@@ -121,7 +123,7 @@ export function Portfolio() {
                   setRequirement(CATEGORY_REQUIREMENT[active.category]);
                   setActive(null);
                 }}
-                className="mt-8 inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-gold-2"
+                className="mt-8 inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 text-[12px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-gold-2"
               >
                 Use as a style reference
               </a>

@@ -2,8 +2,23 @@
  * Aurum Bespoke — Cloudflare Worker.
  *
  * Serves the statically exported site straight from Cloudflare's edge and
- * handles the two API endpoints. Secrets live in Worker secrets, never in the
+ * handles the API endpoints. Secrets live in Worker secrets, never in the
  * bundle or the repository.
+ *
+ * ENQUIRY RELIABILITY (P0 fix)
+ * ---------------------------
+ * The previous version returned `200 { ok: true }` even when no delivery
+ * webhook was configured, and swallowed webhook failures with
+ * `.catch(() => undefined)`. A customer could therefore see a success
+ * message for an enquiry that was neither stored nor delivered.
+ *
+ * This version distinguishes the four real outcomes:
+ *   received       -> the request reached the Worker and passed validation
+ *   delivered      -> the delivery sink accepted it (only path to success)
+ *   not_configured -> no delivery sink is configured; the form is told so
+ *   failed         -> the sink rejected or could not be reached
+ *
+ * `ok: true` is only ever returned when delivery actually succeeded.
  */
 
 interface Env {
@@ -18,6 +33,8 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
 };
+
+const SITE_ORIGIN = "https://aurumbespoke.com";
 
 const ROBOTS = `User-agent: Googlebot
 User-agent: Googlebot-Image
@@ -59,8 +76,43 @@ function json(data: unknown, status = 200) {
   });
 }
 
+/**
+ * Best-effort flood protection.
+ *
+ * Workers are stateless, so without a KV namespace or Durable Object binding
+ * this cannot be a hard, cross-isolate limit — it is deliberately labelled as
+ * such rather than presented as atomic. A binding is the correct production
+ * answer and is called out in the delivery report.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(key: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (v.length === 0) hits.delete(k);
+  }
+  return false;
+}
+
 async function handleBooking(request: Request, env: Env): Promise<Response> {
-  if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  if (request.method !== "POST") {
+    return json({ ok: false, error: "Method not allowed" }, 405);
+  }
+
+  // Origin validation — the form is only ever submitted from our own site.
+  const origin = request.headers.get("origin");
+  if (origin && origin !== SITE_ORIGIN) {
+    return json({ ok: false, error: "Request not accepted from this origin." }, 403);
+  }
 
   let body: Record<string, unknown>;
   try {
@@ -69,6 +121,7 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
     return json({ ok: false, error: "Invalid request" }, 400);
   }
 
+  // Honeypot: silently accept and discard bot submissions.
   if (clean(body.company, 80)) return json({ ok: true, id: null }, 201);
 
   const name = clean(body.name, 120);
@@ -83,34 +136,88 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
   if (phone.replace(/\D/g, "").length < 7) {
     return json({ ok: false, error: "Invalid phone number." }, 422);
   }
-
-  const sink = env.BOOKING_WEBHOOK_URL;
-  if (sink) {
-    await fetch(sink, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        phone,
-        email: email || null,
-        city,
-        preferredDate: clean(body.preferredDate, 40) || null,
-        requirement,
-        source: clean(body.source, 40) || "website",
-        receivedAt: new Date().toISOString(),
-      }),
-    }).catch(() => undefined);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ ok: false, error: "Invalid email address." }, 422);
   }
 
-  return json({ ok: true }, 201);
+  if (rateLimited(phone.replace(/\D/g, ""))) {
+    return json(
+      { ok: false, error: "Too many requests. Please try again in a few minutes." },
+      429,
+    );
+  }
+
+  const sink = env.BOOKING_WEBHOOK_URL;
+  if (!sink) {
+    // No delivery route exists. Reporting success here would be a lie.
+    return json(
+      {
+        ok: false,
+        status: "not_configured",
+        error:
+          "This form is not currently connected to our atelier. Please contact us on WhatsApp or by email instead.",
+      },
+      503,
+    );
+  }
+
+  let delivered = false;
+  let lastError = "";
+  for (let attempt = 1; attempt <= 3 && !delivered; attempt++) {
+    try {
+      const res = await fetch(sink, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email: email || null,
+          city,
+          preferredDate: clean(body.preferredDate, 40) || null,
+          requirement,
+          source: clean(body.source, 40) || "website",
+          receivedAt: new Date().toISOString(),
+        }),
+      });
+      delivered = res.ok;
+      if (!delivered) lastError = `delivery sink responded ${res.status}`;
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : "network error";
+    }
+    if (!delivered && attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+    }
+  }
+
+  if (!delivered) {
+    return json(
+      {
+        ok: false,
+        status: "failed",
+        error:
+          "We could not send your request right now. Please message us on WhatsApp or email hello@aurumbespoke.com and we will pick it up personally.",
+        detail: lastError,
+      },
+      502,
+    );
+  }
+
+  return json({ ok: true, status: "delivered", delivered: true }, 201);
 }
 
+/**
+ * Legacy routes. Every entry is a single 301 to a canonical destination —
+ * never a chain. The four routes the brief calls out individually
+ * (/gallery/, /book/, /collections/, /process/) are all covered here.
+ */
 const LEGACY: Record<string, string> = {
   "/collections": "/services/bespoke-suits-bangalore/",
   "/portfolio": "/#portfolio",
   "/gallery": "/#portfolio",
+  // Destination unchanged from production: this redirect is already crawled and
+  // processed by Google, so altering it buys nothing and risks re-processing.
   "/process": "/about/",
-  "/faq": "/contact/",
+  "/faq": "/#faq",
   "/book": "/booking/",
   "/index.html": "/",
 };
@@ -119,6 +226,7 @@ const handler = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    // Canonicalise to the apex over HTTPS with a single hop.
     if (url.protocol === "http:" || url.hostname === "www.aurumbespoke.com") {
       url.protocol = "https:";
       if (url.hostname === "www.aurumbespoke.com") url.hostname = "aurumbespoke.com";
@@ -154,11 +262,38 @@ const handler = {
       return json({ ok: true, runtime: "cloudflare-workers" });
     }
 
+    /**
+     * Public review feed on the edge runtime.
+     *
+     * `scripts/build-static.mjs` parks `src/app/api` during the static export,
+     * so the Node route that mirrors Google reviews is not present in
+     * production and the Worker has no database binding to read from. Rather
+     * than answering with the 404 page (which the client would have to parse
+     * and reject), we return the exact shape the client expects with an empty
+     * list and `synced: false` — the honest state on this runtime. The UI then
+     * shows its "read reviews on Google" fallback instead of inventing content.
+     */
+    if (url.pathname === "/api/reviews" || url.pathname === "/api/reviews/") {
+      return json({
+        ok: false,
+        synced: false,
+        lastSyncAt: null,
+        lastSyncStatus: null,
+        reviews: [],
+        googleProfileUrl: "https://share.google/v4mBSOxk5qlljYpMV",
+        error: "Review mirror is not available on the edge runtime.",
+      });
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
 
     if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/")) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
+    // Self-hosted imagery: long-lived cache, immutable filenames.
+    if (url.pathname.startsWith("/images/")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }
 

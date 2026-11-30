@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, PageShell } from "@/site/components/PageShell";
 import { Button, Container } from "@/site/components/ui";
-import { CONFIG, LOCATION_PAGES, SERVICE_AREAS, whatsappLink } from "@/site/lib/site";
+import { CONFIG, KAKETSUGI, LOCATION_PAGES, SERVICE_AREAS, whatsappLink } from "@/site/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact a Private Tailor in Bangalore",
@@ -40,7 +40,7 @@ export default function ContactPage() {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.7fr)] lg:gap-12">
           <article>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Direct details</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Direct details</p>
             <h2 className="mt-4 font-display text-4xl text-bone">Aurum Bespoke</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-mute">
               <strong className="text-bone">Phone / WhatsApp:</strong>{" "}
@@ -85,10 +85,40 @@ export default function ContactPage() {
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
               It helps to share the garment, occasion, preferred date and your Bengaluru area. For weddings, include all ceremony dates and an approximate number of people if family or party coordination is needed.
             </p>
+
+            {/* Kaketsugi: investigated, deliberately NOT advertised as available */}
+            <h2 className="mt-12 font-display text-3xl text-bone">
+              {KAKETSUGI.name} — invisible fabric reweaving
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
+              {KAKETSUGI.summary}
+            </p>
+            <div
+              role="note"
+              className="mt-6 max-w-2xl border border-gold/30 bg-gold/5 p-5 sm:p-6"
+            >
+              <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
+                Not currently offered
+              </p>
+              <p className="mt-3 text-[14px] leading-relaxed text-body sm:text-[15px]">
+                {KAKETSUGI.status}
+              </p>
+              <ul className="mt-4 space-y-2">
+                {KAKETSUGI.limitations.map((line) => (
+                  <li key={line} className="flex gap-2.5 text-[13px] leading-relaxed text-mute">
+                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 bg-gold" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-mute">
+              {KAKETSUGI.enquiry}
+            </p>
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Verified profile</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Verified profile</p>
             <h2 className="mt-4 font-display text-3xl text-bone">Local business details</h2>
             <p className="mt-4 text-[14px] leading-relaxed text-mute">
               View Aurum Bespoke’s published Google Business Profile for the current listing and directions context.
@@ -97,7 +127,7 @@ export default function ContactPage() {
               href={CONFIG.googleBusinessProfile}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex border border-gold/30 px-5 py-3 text-[11px] uppercase tracking-[0.18em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
+              className="mt-6 inline-flex border border-gold/30 px-5 py-3 text-[12px] uppercase tracking-[0.18em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
             >
               Google profile ↗
             </a>

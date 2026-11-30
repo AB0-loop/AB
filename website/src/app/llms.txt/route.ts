@@ -1,8 +1,11 @@
 import {
   CONFIG,
   JOURNAL_PAGES,
+  PRICES,
   SERVICE_AREAS,
   SERVICE_PAGES,
+  TIMELINES,
+  formatINR,
 } from "@/site/lib/site";
 
 export const dynamic = "force-static";
@@ -10,25 +13,33 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# ${CONFIG.brand}
 
-> ${CONFIG.tagline}. Appointment-only bespoke menswear in Bengaluru, with consultations and fittings at a client's home or office.
+> ${CONFIG.tagline}. Appointment-only bespoke tailoring in Bengaluru, with consultations and fittings at a client's home or office.
 
 ## Services
 ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${item.slug}/): ${item.short}`).join("\n")}
 
 ## Process
-- Consultation, fabric selection, 20+ measurements, trial fitting, final delivery and ongoing alteration support.
-- Delivery timing depends on the garment and detailing; the atelier confirms the schedule before work begins.
+- Consultation, fabric assessment, 20+ measurements, trial fitting, final delivery and ongoing alteration support.
+- Clients bring or share their own fabric. It is assessed for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
+- Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside Aurum Bespoke's control.
 
-## Pricing
-- Prices are quoted individually after cloth, construction and detailing are selected. No fixed public price range is claimed.
-- [How pricing works](${CONFIG.websiteUrl}/journal/bespoke-suit-cost-bangalore/): factual explanation of cost variables.
+## Approved starting prices
+${PRICES.map((p) => `- ${p.label}: from ${formatINR(p.from)}`).join("\n")}
+- All other garments are quoted individually after consultation. No other figure is published.
+
+## Approved indicative timelines
+${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}
+- Timelines are agreed at consultation and are not unconditional guarantees.
+
+## Not currently offered
+- Kaketsugi (Japanese invisible fabric reweaving): not offered. No verified in-house capability or specialist partner, so no price, timeline or result is claimed.
 
 ## Service areas
 - Bengaluru, Karnataka, including ${SERVICE_AREAS.join(", ")}.
 - There is no walk-in retail showroom; the service is private and appointment-only.
 
 ## Contact
-- [Book a consultation](${CONFIG.websiteUrl}/booking/): request a home or office appointment.
+- [Book a consultation](${CONFIG.websiteUrl}/booking/): request a home or office appointment. Aurum Bespoke confirms appointments personally.
 - [Contact Aurum Bespoke](${CONFIG.websiteUrl}/contact/): WhatsApp/phone ${CONFIG.phoneDisplay}; email ${CONFIG.email}.
 
 ## Guides

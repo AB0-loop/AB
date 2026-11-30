@@ -1,20 +1,37 @@
-import { CONFIG, SOCIALS } from "@/site/lib/site";
+import { CONFIG, PRICES, SOCIALS } from "@/site/lib/site";
 
 export const dynamic = "force-static";
 
+/**
+ * Machine-readable brand/entity reference.
+ *
+ * Accuracy constraints applied here:
+ *  - No `ClothingStore` type: Aurum Bespoke is appointment-only and has no
+ *    walk-in premises, so a retail-store type would misrepresent the business.
+ *  - No street address, for the same reason.
+ *  - No aggregate rating or review count: no verified review feed exists.
+ *  - Only business-approved starting prices are published.
+ */
 export function GET() {
   return Response.json({
     "@context": "https://schema.org",
-    "@type": ["Organization", "ClothingStore", "ProfessionalService"],
+    "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
     "@id": `${CONFIG.websiteUrl}/#organisation`,
     name: CONFIG.brand,
+    alternateName: "Aurum Bespoke Tailoring",
     url: CONFIG.websiteUrl,
+    slogan: CONFIG.tagline,
+    description:
+      "Appointment-only bespoke tailoring atelier in Bengaluru. Suits, tuxedos, sherwanis, bandhgala, shirts, ethnic wear and women's bespoke formalwear, with private home and office consultations and fittings.",
     founder: [
       { "@type": "Person", name: CONFIG.founder },
       { "@type": "Person", name: CONFIG.coFounder },
     ],
     telephone: CONFIG.phoneDisplay,
     email: CONFIG.email,
+    // Lowest approved starting price — matches the figures visible on the site.
+    priceRange: "₹1,200+",
+    currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bengaluru",
@@ -22,6 +39,20 @@ export function GET() {
       addressCountry: "IN",
     },
     areaServed: { "@type": "City", name: "Bengaluru" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Bespoke Commissions",
+      itemListElement: PRICES.map((p) => ({
+        "@type": "Offer",
+        priceCurrency: "INR",
+        price: p.from,
+        itemOffered: {
+          "@type": "Service",
+          name: p.label,
+          description: p.note,
+        },
+      })),
+    },
     sameAs: [
       CONFIG.googleBusinessProfile,
       ...SOCIALS.filter((item) => item.key !== "whatsapp").map((item) => item.href),

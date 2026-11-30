@@ -12,15 +12,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   ...(isStatic ? { output: "export" as const, trailingSlash: true } : {}),
-  images: {
-    formats: ["image/avif", "image/webp"],
-    // Cloudflare serves the export as plain files; Next's optimiser is not present.
-    unoptimized: isStatic,
-    remotePatterns: [
-      { protocol: "https", hostname: "images.pexels.com" },
-      { protocol: "https", hostname: "videos.pexels.com" },
-    ],
-  },
+    images: {
+      formats: ["image/avif", "image/webp"],
+      // Cloudflare serves the export as plain files; Next's optimiser is not present.
+      unoptimized: isStatic,
+      // All imagery is self-hosted under /public/images, so no remote image
+      // origins are permitted. The previous Pexels entries were dead config
+      // once hotlinking was removed.
+    },
   async headers() {
     return [
       {

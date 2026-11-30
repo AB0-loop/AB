@@ -26,13 +26,13 @@ export default function GlobalError({
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center justify-center bg-gold px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink hover:bg-gold-2"
+          className="inline-flex items-center justify-center bg-gold px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-ink hover:bg-gold-2"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center justify-center border border-gold/30 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-bone hover:border-gold hover:bg-gold hover:text-ink"
+          className="inline-flex items-center justify-center border border-gold/30 px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-bone hover:border-gold hover:bg-gold hover:text-ink"
         >
           Return home
         </Link>

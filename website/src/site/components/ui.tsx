@@ -51,7 +51,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-luxe text-gold",
+        "inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-luxe text-gold",
         className
       )}
     >
@@ -118,7 +118,7 @@ type ButtonProps = {
   };
 
 const BTN_BASE =
-  "group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.22em]";
+  "group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-[12px] font-medium uppercase tracking-[0.22em]";
 
 const BTN_VARIANT: Record<Variant, string> = {
   gold: "bg-gold text-ink hover:bg-gold-2",

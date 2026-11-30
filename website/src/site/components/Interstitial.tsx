@@ -47,7 +47,7 @@ export function Interstitial({
           />
         </Link>
 
-        <p className="mt-9 text-[11px] font-medium uppercase tracking-luxe text-gold">
+        <p className="mt-9 text-[12px] font-medium uppercase tracking-luxe text-gold">
           {eyebrow}
         </p>
         <h1 className="mt-5 font-display text-[2.4rem] leading-[1.05] text-bone sm:text-5xl">
@@ -63,7 +63,7 @@ export function Interstitial({
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={links[0].href}
-                className="inline-flex items-center justify-center bg-gold px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink hover:bg-gold-2"
+                className="inline-flex items-center justify-center bg-gold px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-ink hover:bg-gold-2"
               >
                 {links[0].label}
               </a>
@@ -71,7 +71,7 @@ export function Interstitial({
                 <a
                   key={l.href + l.label}
                   href={l.href}
-                  className="inline-flex items-center justify-center border border-gold/30 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-bone hover:border-gold hover:bg-gold hover:text-ink"
+                  className="inline-flex items-center justify-center border border-gold/30 px-8 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-bone hover:border-gold hover:bg-gold hover:text-ink"
                 >
                   {l.label}
                 </a>
@@ -82,7 +82,7 @@ export function Interstitial({
 
         <nav
           aria-label="Site sections"
-          className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line pt-8 text-[11px] uppercase tracking-[0.18em] text-mute"
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line pt-8 text-[12px] uppercase tracking-[0.18em] text-mute"
         >
           {[
             { label: "Atelier", href: "/#story" },

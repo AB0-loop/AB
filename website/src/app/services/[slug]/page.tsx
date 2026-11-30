@@ -5,11 +5,35 @@ import { PageHero, PageShell } from "@/site/components/PageShell";
 import { Button, Container } from "@/site/components/ui";
 import {
   CONFIG,
+  PRICE_DISCLAIMER,
   PROCESS,
   SERVICE_AREAS,
   SERVICE_PAGES,
+  SERVICE_STARTING_PRICE,
+  TIMELINES,
   whatsappLink,
+  formatINR,
 } from "@/site/lib/site";
+
+/** Approved starting price for this service page, if one exists. */
+const startingPriceFor = (slug: string): number | undefined => SERVICE_STARTING_PRICE[slug];
+
+/** Approved indicative timeline label for this service page, if one exists. */
+function timelineFor(slug: string): string | undefined {
+  const map: Record<string, string[]> = {
+    "bespoke-suits-bangalore": ["Standard suit", "Full-canvas suit"],
+    "made-to-measure-bangalore": ["Shirt"],
+    "wedding-suits-bangalore": ["Tuxedo", "Sherwani", "Wedding group orders"],
+    "corporate-wardrobe-bangalore": ["Standard suit"],
+  };
+  const labels = map[slug];
+  if (!labels) return undefined;
+  return labels
+    .map((label) => TIMELINES.find((t) => t.label === label))
+    .filter((t): t is { label: string; days: number } => Boolean(t))
+    .map((t) => `${t.label.toLowerCase()} ${t.days} days`)
+    .join(" · ");
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -81,7 +105,12 @@ export default async function ServicePage({ params }: Props) {
       offers: {
         "@type": "Offer",
         priceCurrency: "INR",
-        description: "Individually quoted according to fabric, construction and detailing",
+        // Price is emitted only where the business has approved a starting
+        // figure. Services without one carry no price at all.
+        ...(startingPriceFor(item.slug) ? { price: startingPriceFor(item.slug) } : {}),
+        description: startingPriceFor(item.slug)
+          ? PRICE_DISCLAIMER
+          : "Quoted individually after consultation",
       },
     },
     {
@@ -180,14 +209,22 @@ export default async function ServicePage({ params }: Props) {
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7 lg:sticky lg:top-28">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">At a glance</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-gold">At a glance</p>
             <h2 className="mt-4 font-display text-3xl text-bone">{item.name}</h2>
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
               <li>Bengaluru doorstep service</li>
               <li>Home or office consultation</li>
               <li>20+ point measurement study</li>
+              <li>Your fabric assessed before cutting</li>
+              {startingPriceFor(item.slug) ? (
+                <li className="text-gold">
+                  From {formatINR(startingPriceFor(item.slug) as number)}
+                </li>
+              ) : (
+                <li>Quoted at consultation</li>
+              )}
+              {timelineFor(item.slug) && <li>{timelineFor(item.slug)}</li>}
               <li>Delivery schedule confirmed before work begins</li>
-              <li>Quoted after cloth and construction selection</li>
             </ul>
             <p className="mt-6 text-[14px] text-body">
               <a href={CONFIG.phoneHref} className="text-gold hover:text-gold-2">
@@ -205,7 +242,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="border-t border-line bg-ink-2 py-16 sm:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Related services</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Related services</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {SERVICE_PAGES.filter((service) => service.slug !== item.slug).map((service) => (
               <Link

@@ -1,20 +1,42 @@
-import { CONFIG, COLLECTIONS, FAQ, SOCIALS, SERVICE_AREAS } from "./site";
+import {
+  COLLECTIONS,
+  CONFIG,
+  FAQ,
+  PRICES,
+  SERVICE_AREAS,
+  SOCIALS,
+  TIMELINES,
+} from "./site";
 
 const ORG_ID = `${CONFIG.websiteUrl}/#organisation`;
 const SITE_ID = `${CONFIG.websiteUrl}/#website`;
 
+/**
+ * Structured data.
+ *
+ * Accuracy rules:
+ *  - No AggregateRating is emitted anywhere. Google only permits it for
+ *    reviews that are genuinely on the page and that meet its eligibility
+ *    rules; our review mirror is empty until the Business Profile API is
+ *    authorised, so claiming a rating would be fabricated data.
+ *  - Prices appear only where the business has approved a starting figure.
+ *  - No address is published because there is no walk-in premises.
+ *  - No half-canvas or handmade claims appear.
+ */
 function graph() {
+  const pricedCollections = COLLECTIONS.filter((c) => typeof c.priceFrom === "number");
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ClothingStore", "LocalBusiness", "Organization"],
+        "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
         "@id": ORG_ID,
         name: CONFIG.brand,
         alternateName: "Aurum Bespoke Tailoring",
         slogan: CONFIG.tagline,
         description:
-          "Appointment-only bespoke menswear atelier in Bengaluru offering handcrafted suits, tuxedos, sherwanis, shirts and ethnic wear, with private home and office consultations.",
+          "Appointment-only bespoke tailoring atelier in Bengaluru offering suits, tuxedos, sherwanis, bandhgala, shirts, ethnic wear and women's bespoke formalwear, with private home and office consultations and fittings.",
         url: CONFIG.websiteUrl,
         logo: {
           "@type": "ImageObject",
@@ -25,7 +47,8 @@ function graph() {
         image: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
         telephone: CONFIG.phoneHref.replace("tel:", ""),
         email: CONFIG.email,
-        priceRange: "₹₹₹",
+        // Lowest approved starting price, matching the figures visible on site.
+        priceRange: "₹1,200+",
         currenciesAccepted: "INR",
         founder: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
         employee: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
@@ -48,30 +71,34 @@ function graph() {
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             opens: "10:00",
             closes: "20:00",
           },
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Bespoke Collections",
-          itemListElement: COLLECTIONS.map((c) => ({
+          name: "Bespoke Commissions",
+          itemListElement: pricedCollections.map((c) => ({
             "@type": "Offer",
+            priceCurrency: "INR",
+            // A starting price, expressed as the approved lower bound.
+            price: c.priceFrom,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "INR",
+              minPrice: c.priceFrom,
+              description: `Starting price for ${c.name.toLowerCase()}. Final quotation follows consultation.`,
+            },
             itemOffered: {
-              "@type": "Product",
+              "@type": "Service",
               name: c.name,
               description: c.blurb,
+              provider: { "@id": ORG_ID },
             },
           })),
         },
+        hasOfferCatalogNote: undefined,
         sameAs: [
           CONFIG.googleBusinessProfile,
           ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href),
@@ -79,6 +106,15 @@ function graph() {
         hasMap: CONFIG.googleBusinessProfile,
         paymentAccepted: "Cash, UPI, Bank Transfer, Card",
         knowsLanguage: ["en-IN", "hi", "ur", "kn"],
+        knowsAbout: [
+          "Bespoke tailoring",
+          "Made-to-measure tailoring",
+          "Menswear",
+          "Women's bespoke formalwear",
+          "Suit construction",
+          "Wedding tailoring",
+          "Corporate wardrobe programmes",
+        ],
       },
       {
         "@type": "Person",
@@ -111,11 +147,12 @@ function graph() {
         name: `${CONFIG.brand} — ${CONFIG.tagline}`,
         isPartOf: { "@id": SITE_ID },
         about: { "@id": ORG_ID },
-        primaryImageOfPage: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
+        primaryImageOfPage: `${CONFIG.websiteUrl}/images/hero-bespoke-suit.jpg`,
       },
       {
         "@type": "FAQPage",
         "@id": `${CONFIG.websiteUrl}/#faq`,
+        // Only questions that are visibly answered in the on-page FAQ accordion.
         mainEntity: FAQ.map((f) => ({
           "@type": "Question",
           name: f.q,
@@ -138,12 +175,7 @@ function graph() {
         "@type": "BreadcrumbList",
         "@id": `${CONFIG.websiteUrl}/#breadcrumb`,
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: CONFIG.websiteUrl,
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: CONFIG.websiteUrl },
         ],
       },
     ],
@@ -159,3 +191,9 @@ export function JsonLd() {
     />
   );
 }
+
+/** Approved starting prices, exported for machine-readable endpoints. */
+export const APPROVED_PRICES = PRICES;
+
+/** Approved indicative timelines, exported for machine-readable endpoints. */
+export const APPROVED_TIMELINES = TIMELINES;

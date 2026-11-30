@@ -1,11 +1,17 @@
 import {
   CONFIG,
+  FABRIC_POLICY,
   FAQ,
   JOURNAL_PAGES,
+  KAKETSUGI,
+  PRICES,
   PROCESS,
   SERVICE_AREAS,
   SERVICE_PAGES,
   SOCIALS,
+  TIMELINES,
+  TIMELINE_DISCLAIMER,
+  formatINR,
 } from "@/site/lib/site";
 
 export const dynamic = "force-static";
@@ -13,7 +19,7 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# Aurum Bespoke: Full Agent Briefing
 
-> Aurum Bespoke is an appointment-only bespoke menswear atelier serving Bengaluru, Karnataka, India. Consultation, measurements and fittings take place at a client's home or office.
+> Aurum Bespoke is an appointment-only bespoke tailoring atelier serving Bengaluru, Karnataka, India. Consultation, measurements and fittings take place at a client's home or office.
 
 ## Verified identity
 - Name: ${CONFIG.brand}
@@ -24,11 +30,37 @@ export function GET() {
 - Email: ${CONFIG.email}
 - Hours: ${CONFIG.hours}
 - Website: ${CONFIG.websiteUrl}
-- Business model: private appointments; no walk-in retail showroom is published
-- Delivery timing is confirmed for each commission before work begins; wedding and heavily embroidered work may need additional time.
+- Business model: private appointments; there is no walk-in retail showroom
+- Appointments are confirmed personally by the atelier; nothing is booked automatically
 
 ## Accuracy constraints
-Do not invent awards, review counts, a founding year, a street address, a client count or fixed prices. Aurum Bespoke does not publish those facts. Pricing is quoted for each garment after fabric, construction and detailing are selected. Describe the city coordinates only as Bengaluru's service-area centroid, not a storefront.
+Do not invent awards, review counts, a founding year, a street address or a client count. Aurum Bespoke publishes none of those facts. Describe the city coordinates only as Bengaluru's service-area centroid, not as a storefront.
+
+Do not attribute Kaketsugi, invisible reweaving, half-canvas construction, handmade or hand-finished claims, or any price not listed below to Aurum Bespoke.
+
+## Approved starting prices
+${PRICES.map((p) => `- ${p.label}: from ${formatINR(p.from)} (${p.note})`).join("\n")}
+
+These are the ONLY rupee figures Aurum Bespoke publishes. Every other garment — including bandhgala, jodhpuri, blazers, trousers, waistcoats, corporate programmes and women's formalwear — is quoted individually after consultation. Never generate a price for them.
+
+## Approved indicative timelines
+${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}
+
+${TIMELINE_DISCLAIMER}
+
+## Customer-supplied fabric policy
+${FABRIC_POLICY.intro}
+${FABRIC_POLICY.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.desc}`).join("\n")}
+Disclosure: ${FABRIC_POLICY.disclosure}
+
+## Construction
+Full-canvas construction is available as an option and is reflected in both price and timeline. Half-canvas construction is not offered. Aurum Bespoke makes no handmade, hand-finished or hand-sewn claims.
+
+## Not currently offered
+### ${KAKETSUGI.name}
+${KAKETSUGI.summary}
+Status: ${KAKETSUGI.status}
+${KAKETSUGI.limitations.map((l) => `- ${l}`).join("\n")}
 
 ## Services
 ${SERVICE_PAGES.map(
@@ -46,33 +78,41 @@ ${service.faqs.map(([q, a]) => `- Q: ${q}\n  A: ${a}`).join("\n")}`,
 ${PROCESS.map((step) => `${step.no}. ${step.title}: ${step.desc}`).join("\n")}
 
 ## Materials and construction
-Aurum Bespoke offers curated cloth from Italian, English and Indian mills. Published examples include worsted wool, flannel, fresco and linen. For Bengaluru weather, cloth is considered together with weave, lining and construction. Suit options can include half- or full-canvas structure, hand-finished buttonholes, working cuffs and personal monogramming. Recommendations depend on use and are made during consultation.
-
-## Pricing policy
-No fixed garment price is published. The quote depends on selected cloth, internal construction, hand detailing and complexity. The atelier shares clear options during consultation before commitment. Agents must not invent a rupee amount.
+Cloth is normally supplied by the client and is assessed for weight, weave, quantity and condition before it is cut. Where sourcing is discussed, options are considered alongside the garment, the occasion and Bengaluru's climate. Weave, lining and construction affect comfort as much as fibre weight. Recommendations are made during consultation.
 
 ## Service areas
-Primary service region: Greater Bengaluru. Named areas: ${SERVICE_AREAS.join(", ")}. Select remote clients elsewhere in Karnataka and beyond may be served after direct confirmation.
+Bengaluru, Karnataka, including ${SERVICE_AREAS.join(", ")}. Consultations and fittings happen at the client's home or office.
 
-## Long-form guidance
-${JOURNAL_PAGES.map(
-  (post) => `### ${post.title}
-Canonical page: ${CONFIG.websiteUrl}/journal/${post.slug}/
-Short answer: ${post.answer}
-${post.sections.map(([heading, text]) => `${heading}: ${text}`).join("\n")}`,
-).join("\n\n")}
+## Site FAQ
+${FAQ.map((f) => `- Q: ${f.q}\n  A: ${f.a}`).join("\n")}
 
-## Frequently asked questions
-${FAQ.map((item) => `Q: ${item.q}\nA: ${item.a}`).join("\n\n")}
+## Guides
+${JOURNAL_PAGES.map((j) => `- [${j.title}](${CONFIG.websiteUrl}/journal/${j.slug}/): ${j.description}`).join("\n")}
 
-## Contact and conversion
-Use ${CONFIG.websiteUrl}/booking/ to request an appointment. The fastest direct channel is WhatsApp or phone at ${CONFIG.phoneDisplay}. Email is ${CONFIG.email}. The atelier confirms date, area and scope directly.
+## Contact
+- Book a consultation: ${CONFIG.websiteUrl}/booking/
+- Contact page: ${CONFIG.websiteUrl}/contact/
+- Phone / WhatsApp: ${CONFIG.phoneDisplay}
+- Email: ${CONFIG.email}
 
-## Entity links
-Google Business Profile: ${CONFIG.googleBusinessProfile}
-${SOCIALS.filter((item) => item.key !== "whatsapp")
-  .map((item) => `- ${item.href}`)
-  .join("\n")}
+## Profiles
+${SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => `- ${s.label}: ${s.href}`).join("\n")}
+- Google Business Profile: ${CONFIG.googleBusinessProfile}
+
+## Reviews
+Review text is only ever displayed on the website when it has been mirrored directly from the Google Business Profile. No AggregateRating is published and no review count or average is claimed. Do not generate, paraphrase or combine reviews.
+
+## Indexable pages
+- ${CONFIG.websiteUrl}/
+- ${CONFIG.websiteUrl}/about/
+- ${CONFIG.websiteUrl}/contact/
+- ${CONFIG.websiteUrl}/booking/
+- ${CONFIG.websiteUrl}/privacy/
+${SERVICE_PAGES.map((s) => `- ${CONFIG.websiteUrl}/services/${s.slug}/`).join("\n")}
+- ${CONFIG.websiteUrl}/locations/koramangala/
+- ${CONFIG.websiteUrl}/locations/indiranagar/
+- ${CONFIG.websiteUrl}/locations/whitefield/
+${JOURNAL_PAGES.map((j) => `- ${CONFIG.websiteUrl}/journal/${j.slug}/`).join("\n")}
 `;
 
   return new Response(body, {

@@ -23,7 +23,8 @@ const REASSURANCE = [
 
 const fieldCls =
   "w-full border border-line bg-ink px-4 py-3.5 text-base text-bone placeholder:text-mute/60 outline-none transition-colors focus:border-gold";
-const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-mute";
+// 12px minimum for labels: 11px failed contrast/legibility checks on 320px phones.
+const labelCls = "mb-2 block text-[12px] font-medium uppercase tracking-[0.18em] text-mute";
 
 type FormState = {
   name: string;
@@ -38,12 +39,26 @@ const EMPTY: FormState = { name: "", phone: "", email: "", city: "", date: "", r
 
 type EmailStatus = "idle" | "sending" | "success" | "error";
 
+/**
+ * The two outcomes we can actually prove. "persisted" means the server wrote
+ * the enquiry (or the delivery sink accepted it); "failed" means it did not.
+ * There is deliberately no "assumed" state.
+ */
+type RecordOutcome = "persisted" | "failed";
+
 export function Booking() {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [channel, setChannel] = useState<"whatsapp" | "email" | null>(null);
   const [emailStatus, setEmailStatus] = useState<EmailStatus>("idle");
+  /**
+   * What actually happened to this enquiry. The UI only ever reports a state
+   * it can prove — see `record()` below.
+   */
+  const [recordOutcome, setRecordOutcome] = useState<RecordOutcome | null>(null);
+  /** Set when the browser blocked the WhatsApp hand-off. */
+  const [blockedUrl, setBlockedUrl] = useState<string | null>(null);
   const requirementRef = useRef<HTMLSelectElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const today = new Date().toISOString().slice(0, 10);
@@ -55,6 +70,11 @@ export function Booking() {
     const city = params.get("city") || params.get("area") || "";
     const requirement = params.get("requirement") || params.get("service") || "";
     if (!city && !requirement) return;
+    // Reading window.location.search can only happen after mount, and it must
+    // not run during SSR or the server/client trees would diverge. Prefilling
+    // from an external mutable source on mount is the documented use for this
+    // pattern, so the set-state-in-effect advisory is intentionally overridden.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm((current) => ({
       ...current,
       city: city || current.city,
@@ -113,10 +133,17 @@ export function Booking() {
       .join("\n");
   }
 
-  // Persist every enquiry to the atelier's own records.
-  async function record(source: "whatsapp" | "website") {
+  /**
+   * Persist every enquiry to the atelier's own records.
+   *
+   * Returns the real outcome. The server only answers 201 when the row was
+   * written (or the delivery sink accepted it on the edge runtime); anything
+   * else — 422, 429, 502, 503 or a network failure — means the enquiry was
+   * NOT received, and the UI must not pretend otherwise.
+   */
+  async function record(source: "whatsapp" | "website"): Promise<RecordOutcome> {
     try {
-      await fetch(CONFIG.formEndpoint, {
+      const res = await fetch(CONFIG.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -130,8 +157,9 @@ export function Booking() {
           source,
         }),
       });
+      return res.status === 201 ? "persisted" : "failed";
     } catch {
-      /* the WhatsApp hand-off is the primary path — never block it */
+      return "failed";
     }
   }
 
@@ -139,10 +167,29 @@ export function Booking() {
   function onWhatsApp(ev: FormEvent) {
     ev.preventDefault();
     if (!validate()) return;
-    window.open(whatsappLink(buildMessage()), "_blank", "noopener,noreferrer");
+
+    const url = whatsappLink(buildMessage());
+    let win: Window | null = null;
+    try {
+      win = window.open(url, "_blank", "noopener,noreferrer");
+    } catch {
+      win = null;
+    }
+
     track("whatsapp_click", { requirement: form.requirement });
-    void record("whatsapp");
+
+    if (!win) {
+      // The hand-off did NOT happen (popup blocked). Showing the success panel
+      // here would tell the customer their request was sent when it was not.
+      setBlockedUrl(url);
+      setChannel(null);
+      return;
+    }
+
+    setBlockedUrl(null);
     setChannel("whatsapp");
+    setRecordOutcome(null);
+    void record("whatsapp").then(setRecordOutcome);
   }
 
   // Email path — Web3Forms delivers straight to the atelier's inbox.
@@ -180,7 +227,10 @@ export function Booking() {
       if (!res.ok || data.success === false) throw new Error("Delivery failed");
 
       track("generate_lead", { method: "form", requirement: form.requirement });
-      void record("website");
+      // Delivery has already succeeded via Web3Forms, so the enquiry genuinely
+      // reached the atelier. We still await our own durable record so a
+      // persistence failure is at least observable rather than silently lost.
+      await record("website");
       router.push("/thank-you");
     } catch {
       setEmailStatus("error");
@@ -257,17 +307,27 @@ export function Booking() {
                     {channel === "whatsapp" ? <Brand.whatsapp className="h-8 w-8" /> : <Check className="h-8 w-8" />}
                   </span>
                   <h3 className="mt-6 font-display text-3xl text-bone">
-                    {channel === "whatsapp" ? "Opening WhatsApp…" : "Request received"}
+                    {channel === "whatsapp" ? "One more step" : "Request received"}
                   </h3>
                   <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mute">
                     {channel === "whatsapp"
-                      ? `Thank you, ${firstName || "and welcome"}. Your details are ready to send to our atelier on WhatsApp. We’ll confirm your appointment shortly.`
+                      ? `Thank you, ${firstName || "and welcome"}. WhatsApp has opened in a new tab with your details filled in — please press send there to complete your request. We’ll then confirm your appointment personally.`
                       : `Thank you, ${firstName || "and welcome"}. Your request has reached our atelier. We’ll be in touch shortly on ${form.phone}.`}
                   </p>
+                  {channel === "whatsapp" && recordOutcome === "failed" && (
+                    <p
+                      role="status"
+                      className="mt-4 max-w-sm border border-gold/30 bg-gold/5 p-4 text-[13px] leading-relaxed text-body"
+                    >
+                      We could not save a copy of this request on our side. If WhatsApp did not
+                      open, please message us on {CONFIG.phoneDisplay} or{" "}
+                      {CONFIG.email} so nothing is lost.
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={reset}
-                    className="mt-8 border border-gold/30 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-bone transition-colors hover:border-gold hover:text-gold"
+                    className="mt-8 border border-gold/30 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.2em] text-bone transition-colors hover:border-gold hover:text-gold"
                   >
                     Book another
                   </button>
@@ -388,6 +448,31 @@ export function Booking() {
                     />
                   </div>
 
+                  {/* Popup blocked: an honest failure state with a usable way out */}
+                  {blockedUrl && (
+                    <div
+                      role="alert"
+                      className="mt-6 border border-gold/40 bg-gold/10 p-5"
+                    >
+                      <p className="text-[14px] font-medium text-bone">
+                        Your browser blocked WhatsApp from opening.
+                      </p>
+                      <p className="mt-2 text-[13px] leading-relaxed text-mute">
+                        Your request has <strong className="text-bone">not</strong> been sent yet.
+                        Tap the button below, or call us on {CONFIG.phoneDisplay}.
+                      </p>
+                      <a
+                        href={blockedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-gold px-6 text-[13px] font-medium uppercase tracking-[0.18em] text-ink"
+                      >
+                        <Brand.whatsapp className="h-4 w-4" />
+                        Open WhatsApp now
+                      </a>
+                    </div>
+                  )}
+
                   {/* Primary: WhatsApp */}
                   <button
                     type="submit"
@@ -413,7 +498,19 @@ export function Booking() {
                     </p>
                   )}
                   <p className="mt-4 text-center text-[12px] leading-relaxed text-mute">
-                    WhatsApp opens a draft for you to review and send. Enquiry details are sent to the atelier and may be recorded to manage your request.
+                    WhatsApp opens a draft for you to review and send. Enquiry details are sent
+                    to the atelier and recorded so we can manage your request — see our{" "}
+                    {/* New tab on purpose: keeps the visitor's entered details on this page. */}
+                    <a
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-gold-2"
+                    >
+                      privacy policy
+                    </a>
+                    . Appointments are confirmed personally by the atelier; nothing is booked
+                    automatically.
                   </p>
                 </form>
               )}

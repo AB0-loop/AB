@@ -88,7 +88,7 @@ export function MobileActionBar() {
           className="flex flex-col items-center justify-center gap-1 py-3 text-bone active:bg-ink-3"
         >
           <Phone className="h-5 w-5 text-gold" />
-          <span className="text-[10px] uppercase tracking-[0.15em]">Call</span>
+          <span className="text-[12px] uppercase tracking-[0.15em]">Call</span>
         </a>
         <a
           href={whatsappLink()}
@@ -98,7 +98,7 @@ export function MobileActionBar() {
           className="flex flex-col items-center justify-center gap-1 border-x border-line bg-gold py-3 text-ink"
         >
           <Brand.whatsapp className="h-5 w-5" />
-          <span className="text-[10px] font-medium uppercase tracking-[0.15em]">WhatsApp</span>
+          <span className="text-[12px] font-medium uppercase tracking-[0.15em]">WhatsApp</span>
         </a>
         <a
           href={bookingHref}
@@ -106,7 +106,7 @@ export function MobileActionBar() {
           className="flex flex-col items-center justify-center gap-1 py-3 text-bone active:bg-ink-3"
         >
           <ArrowRight className="h-5 w-5 text-gold" />
-          <span className="text-[10px] uppercase tracking-[0.15em]">Book</span>
+          <span className="text-[12px] uppercase tracking-[0.15em]">Book</span>
         </a>
       </div>
     </>
