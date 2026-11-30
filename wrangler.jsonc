@@ -16,8 +16,19 @@
     "run_worker_first": true
   },
   "observability": { "enabled": true },
+  // Production: the top-level config owns aurumbespoke.com and www.
+  // Preview: `wrangler deploy --env preview` creates a separate Worker on
+  // workers.dev with no custom domains, so production is never overwritten.
   "routes": [
     { "pattern": "aurumbespoke.com", "custom_domain": true },
     { "pattern": "www.aurumbespoke.com", "custom_domain": true }
-  ]
+  ],
+  "env": {
+    "preview": {
+      "name": "aurum-bespoke-preview",
+      "routes": [],
+      "workers_dev": true,
+      "vars": { "SITE_ENV": "preview" }
+    }
+  }
 }

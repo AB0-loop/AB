@@ -53,7 +53,7 @@ export default function ContactPage() {
                 {CONFIG.email}
               </a>
               <br />
-              <strong className="text-bone">Hours:</strong> Monday–Saturday, 10:00–20:00
+              <strong className="text-bone">Appointments:</strong> by arrangement, Monday–Saturday, 10:00–20:00
               <br />
               <strong className="text-bone">Model:</strong> By appointment only; private visits across Bengaluru
             </p>

@@ -85,10 +85,10 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   robots: {
-    index: true,
-    follow: true,
+    index: process.env.SITE_ENV !== "preview",
+    follow: process.env.SITE_ENV !== "preview",
     googleBot: {
-      index: true,
+      index: process.env.SITE_ENV !== "preview",
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,

@@ -1,10 +1,16 @@
 /**
  * Aurum Bespoke — Cloudflare Worker.
  *
- * Serves the statically exported site straight from Cloudflare's edge and
- * handles the two API endpoints. Secrets live in Worker secrets, never in the
- * bundle or the repository.
+ * Serves the statically exported site from Cloudflare's edge and handles the
+ * enquiry endpoint. Secrets live in Worker secrets, never in the bundle.
+ *
+ * Enquiry storage: the Worker forwards each validated enquiry to
+ * BOOKING_WEBHOOK_URL (set as a Worker secret). If that secret is missing, or
+ * the forward fails, the Worker answers 503/502 with stored:false, so the
+ * browser never reports a saved enquiry that was not stored.
  */
+
+import { clean, parseEnquiry } from "../src/site/lib/enquiry";
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
@@ -43,9 +49,7 @@ Host: https://aurumbespoke.com
 Sitemap: https://aurumbespoke.com/sitemap.xml
 `;
 
-function clean(value: unknown, max: number) {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
+const SAVE_FAILED = "We could not save your enquiry. Please use WhatsApp or email.";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -60,49 +64,49 @@ function json(data: unknown, status = 200) {
 }
 
 async function handleBooking(request: Request, env: Env): Promise<Response> {
-  if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  if (request.method !== "POST") return json({ ok: false, stored: false, error: "Method not allowed" }, 405);
 
-  let body: Record<string, unknown>;
+  let body: unknown;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await request.json();
   } catch {
-    return json({ ok: false, error: "Invalid request" }, 400);
+    return json({ ok: false, stored: false, error: "Invalid request" }, 400);
   }
 
-  if (clean(body.company, 80)) return json({ ok: true, id: null }, 201);
+  // Honeypot: bots receive a neutral reply and nothing is forwarded.
+  const honeypot =
+    typeof body === "object" && body !== null ? clean((body as Record<string, unknown>).company, 80) : "";
+  if (honeypot) return json({ ok: true, stored: false, id: null }, 201);
 
-  const name = clean(body.name, 120);
-  const phone = clean(body.phone, 40);
-  const city = clean(body.city, 160) || clean(body.area, 160);
-  const requirement = clean(body.requirement, 160) || clean(body.service, 160);
-  const email = clean(body.email, 160);
-
-  if (!name || !phone || !city || !requirement) {
-    return json({ ok: false, error: "Please complete the required fields." }, 422);
-  }
-  if (phone.replace(/\D/g, "").length < 7) {
-    return json({ ok: false, error: "Invalid phone number." }, 422);
+  const parsed = parseEnquiry(body);
+  if (!parsed.ok) {
+    return json({ ok: false, stored: false, error: parsed.error, field: parsed.field }, 422);
   }
 
   const sink = env.BOOKING_WEBHOOK_URL;
-  if (sink) {
-    await fetch(sink, {
+  if (!sink) {
+    return json(
+      { ok: false, stored: false, error: "Enquiry storage is not configured. Please use WhatsApp or email." },
+      503,
+    );
+  }
+
+  try {
+    const res = await fetch(sink, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name,
-        phone,
-        email: email || null,
-        city,
-        preferredDate: clean(body.preferredDate, 40) || null,
-        requirement,
-        source: clean(body.source, 40) || "website",
+        ...parsed.enquiry,
         receivedAt: new Date().toISOString(),
+        site: "aurumbespoke.com",
       }),
-    }).catch(() => undefined);
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return json({ ok: false, stored: false, error: SAVE_FAILED }, 502);
+    return json({ ok: true, stored: true, id: null }, 201);
+  } catch {
+    return json({ ok: false, stored: false, error: SAVE_FAILED }, 502);
   }
-
-  return json({ ok: true }, 201);
 }
 
 const LEGACY: Record<string, string> = {
@@ -158,7 +162,7 @@ const handler = {
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
 
-    if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/")) {
+    if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/") || url.pathname.startsWith("/images/")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }
 

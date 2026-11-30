@@ -1,6 +1,7 @@
 // Single source of truth for all site content & configuration.
 
 import { SITE_URL } from "./public-config";
+import { WOMENS_IMAGE } from "./commercial";
 
 export { SITE_URL };
 
@@ -154,9 +155,9 @@ export const COLLECTIONS: Collection[] = [
 /* Suits promoted as the flagship category */
 export const SUITS = {
   intro:
-    "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built around a hand-structured canvas — the difference between a garment that fits today and one that fits for years.",
+    "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built around a construction specification agreed with you at consultation — the difference between a garment that fits today and one that fits for years.",
   details: [
-    { title: "Half & full-canvas build", desc: "Canvas construction supports the jacket front and is selected according to the garment and intended use." },
+    { title: "Standard or full-canvas build", desc: "Canvas supports the jacket front. Standard or full-canvas construction is agreed with you at consultation; full-canvas suits carry a typical 30-day timeline." },
     { title: "Lapel architecture", desc: "Notch, peak or shawl — cut and rolled by hand for the right line." },
     { title: "Hand-finished buttonholes", desc: "Working cuffs with hand-sewn buttonholes — the quiet signature of true bespoke." },
     { title: "Your cloth", desc: "Italian, English and Indian mill fabrics — worsteds, flannels, frescos and linens." },
@@ -291,11 +292,11 @@ export const FAQ = [
   },
   {
     q: "Where do you offer consultations?",
-    a: "We visit you across Bangalore at your home or office. We also serve select remote clients across Karnataka and beyond — just ask and we’ll let you know what’s possible.",
+    a: "We visit you across Bengaluru at your home or office, by private appointment. If you are unsure whether your area is covered, message us on WhatsApp.",
   },
   {
     q: "How long does a bespoke garment take?",
-    a: "Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, with additional time allowed for wedding and embroidered commissions.",
+    a: "Typical timelines are 15 days for a standard suit, 30 days for a full-canvas suit, 15 days for a tuxedo or sherwani, 10 days for a shirt and 30 days for wedding group orders. These are estimates confirmed at consultation, not guarantees.",
   },
   {
     q: "How many visits are needed?",
@@ -311,7 +312,11 @@ export const FAQ = [
   },
   {
     q: "How is pricing decided?",
-    a: "Each garment is quoted individually based on your chosen fabric, construction and detailing. We share clear options at your consultation — no obligation.",
+    a: "Bespoke business suits start from ₹15,000, tuxedos and classic sherwanis from ₹13,500, shirts from ₹1,200 and kurtas from ₹1,500. Your final quotation follows consultation and depends on cloth, construction, detailing and handwork. Options are shared at consultation with no obligation.",
+  },
+  {
+    q: "Can I bring my own cloth?",
+    a: "Yes, subject to assessment. Aurum Bespoke assesses the suitability, quantity and condition of cloth you share or bring. Design and charges are discussed, and acceptance depends on that assessment. Customer-supplied cloth can have defects, shrinkage and colour variation inherent to the cloth, which we disclose before work begins.",
   },
 ];
 
@@ -326,6 +331,8 @@ export type ServicePage = {
   includes: string[];
   sections: [string, string][];
   faqs: [string, string][];
+  /** Optional illustrative photograph. Its caption must state it is not an Aurum commission. */
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -341,19 +348,19 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Private style consultation",
       "20+ point body and posture study",
       "Italian, English and Indian cloth options",
-      "Half or full-canvas construction options",
+      "Standard or full-canvas construction, agreed at consultation",
       "Trial fitting and final refinement",
       "Working cuffs and personal monogramming",
     ],
     sections: [
       ["Cut for the individual", "The pattern is developed for the wearer and adjusted for real posture. This gives the coat a cleaner chest, more natural collar and balanced skirt while allowing comfortable movement."],
-      ["Construction that settles with wear", "Canvas supports the front of a tailored jacket. We explain half- and full-canvas choices in plain terms so you can select the structure that suits your use, climate and expectations."],
+      ["Construction that settles with wear", "Canvas supports the front of a tailored jacket. We explain standard and full-canvas construction in plain terms, so you can select the structure that suits your use, climate and expectations. Full-canvas suits carry a typical 30-day timeline."],
       ["Cloth chosen for Bengaluru", "Weight, weave and breathability matter in a warm city. Fresco, high-twist wool, lightweight worsted, linen blends and seasonally appropriate Indian cloth are considered alongside colour."],
       ["A useful long-term wardrobe", "A commission should work with the shirts, shoes and occasions already in your life. We help decide whether a navy two-piece, charcoal business suit or separate jacket creates the most value."],
     ],
     faqs: [
-      ["How much does a bespoke suit cost in Bangalore?", "Aurum Bespoke does not publish a fixed price because cloth, canvas construction and hand detailing change each commission. Clear options are quoted during the private consultation before you commit."],
-      ["How long does a bespoke suit take?", "Timing depends on cloth, construction and the fitting schedule. Aurum Bespoke confirms a realistic delivery plan before work begins."],
+      ["How much does a bespoke suit cost in Bangalore?", "Bespoke business suits start from ₹15,000. The final quotation depends on cloth, canvas construction and hand detailing, and is confirmed during the private consultation before you commit."],
+      ["How long does a bespoke suit take?", "Typical timelines are 15 days for a standard suit and 30 days for a full-canvas suit. These are estimates confirmed at consultation, not guarantees."],
       ["How many fittings are needed?", "Most commissions involve an initial consultation and measurements followed by a trial fitting. Additional refinement is arranged when the garment or posture requires it."],
     ],
   },
@@ -441,6 +448,35 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["Is there a minimum order?", "Order scope depends on the garment and programme. Contact the atelier with your team size, roles and timeline for a specific proposal."],
     ],
   },
+  {
+    slug: "womens-bespoke-formal-wear-bangalore",
+    name: "Women's Formal Wear",
+    short: "Tailored formal jackets, trousers and coordinated separates, cut to your measurements for work, occasions and ceremonies.",
+    title: "Women's Bespoke Formal Wear in Bangalore",
+    description: "Commission women's bespoke formal wear in Bangalore: tailored jackets, trousers and coordinated separates, with private home or office consultations and a trial fitting.",
+    eyebrow: "Tailored for her",
+    lead: "Women's bespoke formal wear begins with how you stand, move and plan to wear the garment. We take measurements, discuss the occasion and cloth, and refine the fit at a trial before final finishing.",
+    includes: [
+      "Private consultation at your home or office",
+      "Tailored formal jackets and blazers",
+      "Tailored trousers and formal separates",
+      "Coordinated ensembles for occasions",
+      "Corporate and professional wardrobes",
+      "Trial fitting and final refinement",
+    ],
+    sections: [
+      ["Garments we discuss at consultation", "Women's bespoke suits, tailored blazers, trousers, formal separates, corporate and professional wear, and occasion-specific ensembles. We confirm at consultation whether a particular garment can be made to the standard described here."],
+      ["Fit measured for you", "Shoulder, bust, waist, hip, sleeve and garment length are measured and discussed with you, then checked at a trial fitting. Posture and the way you plan to wear the garment shape the pattern."],
+      ["Cloth and construction", "Cloth options are discussed at consultation for the garment and its use. You may also share or bring your own cloth. It is assessed for suitability, quantity and condition before work begins, and any defects, shrinkage or colour variation inherent to the cloth are disclosed."],
+      ["Quotations and timelines", "Each garment is quoted individually after consultation, and prices are not published in advance. Delivery timelines are confirmed for each garment at consultation. They are estimates, not guarantees."],
+    ],
+    faqs: [
+      ["Do you make bespoke suits for women?", "Women's bespoke suits and formal separates can be discussed at consultation. We confirm the garment type, cloth and construction before you commit."],
+      ["How much does women's bespoke formal wear cost?", "We do not publish women's prices in advance. Each garment is quoted after your consultation, based on cloth, construction and detailing."],
+      ["Can you tailor a corporate or professional wardrobe for women?", "Scope is agreed after a requirements discussion. Send your role, number of garments and timeline through the booking form or on WhatsApp."],
+    ],
+    image: WOMENS_IMAGE,
+  },
 ];
 
 export type LocationPage = {
@@ -492,7 +528,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
     title: "How Much Does a Bespoke Suit Cost in Bangalore?",
     metaTitle: "How Much Does a Bespoke Suit Cost in Bangalore? | Guide",
     description: "Understand what shapes bespoke suit pricing in Bangalore, including cloth, canvas construction, fittings and hand finishing—without misleading fixed quotes.",
-    answer: "There is no honest universal price for a bespoke suit. Cloth origin and weight, half- or full-canvas construction, handwork, complexity and the fitting programme all affect the commission. Aurum Bespoke presents clear options at consultation and does not publish a made-up starting figure.",
+    answer: "Bespoke business suits start from ₹15,000. The final quotation depends on cloth origin and weight, standard or full-canvas construction, handwork, complexity and the fitting programme. Aurum Bespoke confirms the quotation with clear options at consultation.",
     sections: [
       ["What changes the price", "The largest variables are cloth, internal construction and labour. A lightweight worsted and a rare luxury fibre do not carry the same material cost. Full-canvas work takes more structure and time than simpler construction. Functional buttonholes, hand finishing and unusual design requests also affect the brief."],
       ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, alteration support, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
@@ -554,6 +590,7 @@ export const FOOTER_SERVICES = [
   { label: "Made-to-Measure", href: "/services/made-to-measure-bangalore" },
   { label: "Wedding Suiting", href: "/services/wedding-suits-bangalore" },
   { label: "Corporate Wardrobe", href: "/services/corporate-wardrobe-bangalore" },
+  { label: "Women's Formal Wear", href: "/services/womens-bespoke-formal-wear-bangalore" },
 ] as const;
 
 export const FOOTER_AREAS = [

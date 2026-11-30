@@ -65,36 +65,15 @@ export default async function LocationPage({ params }: Props) {
     },
     {
       "@context": "https://schema.org",
-      "@type": ["ClothingStore", "ProfessionalService"],
+      "@type": "ProfessionalService",
       "@id": `${url}/#localbusiness`,
       name: `${CONFIG.brand} — ${place.name} service area`,
       url,
       image: `${CONFIG.websiteUrl}/brand/icon-512.png`,
       telephone: CONFIG.phoneHref.replace("tel:", ""),
       email: CONFIG.email,
-      priceRange: "₹₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: place.name,
-        addressRegion: "Karnataka",
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: CONFIG.geo.lat,
-        longitude: CONFIG.geo.lng,
-      },
       areaServed: { "@type": "Place", name: place.name },
       parentOrganization: { "@id": `${CONFIG.websiteUrl}/#organisation` },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "10:00",
-          closes: "20:00",
-          description: "By appointment only",
-        },
-      ],
     },
     {
       "@context": "https://schema.org",

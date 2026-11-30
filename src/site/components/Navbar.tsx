@@ -9,7 +9,7 @@ import { Button } from "./ui";
 import { Brand, Close, Menu, Phone } from "./icons";
 
 const EXTRA_LINKS = [
-  { label: "Services", href: "/services/bespoke-suits-bangalore" },
+  { label: "Services", href: "/#collections" },
   { label: "Journal", href: "/journal/bespoke-vs-made-to-measure" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -18,6 +18,18 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
+
+  // Escape closes the mobile menu and returns focus to its toggle button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      document.getElementById("mobile-menu-toggle")?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => {
     let raf = 0;
@@ -112,6 +124,9 @@ export function Navbar() {
           {/* Mobile toggle */}
           <button
             type="button"
+            id="mobile-menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
             className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold lg:hidden"
             aria-label="Open menu"
@@ -123,6 +138,10 @@ export function Navbar() {
 
       {/* Mobile overlay */}
       <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal={open || undefined}
+        aria-label="Site menu"
         className={cn(
           "fixed inset-0 z-50 flex-col bg-ink lg:hidden",
           open ? "flex" : "hidden"

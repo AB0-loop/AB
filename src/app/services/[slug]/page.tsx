@@ -3,13 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero, PageShell } from "@/site/components/PageShell";
 import { Button, Container } from "@/site/components/ui";
-import {
-  CONFIG,
-  PROCESS,
-  SERVICE_AREAS,
-  SERVICE_PAGES,
-  whatsappLink,
-} from "@/site/lib/site";
+import { CONFIG, PROCESS, SERVICE_AREAS, SERVICE_PAGES, whatsappLink } from "@/site/lib/site";
+import { getServiceFacts } from "@/site/lib/commercial";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,20 +21,18 @@ function getService(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getService((await params).slug);
   if (!item) return {};
+  // Trailing slash matches the sitemap and the URL the static host serves, so the canonical is never a redirect.
+  const path = `/services/${item.slug}/`;
+  const image = item.image ?? { src: "/brand/aurum-mark-v2.png", alt: `${CONFIG.brand} — ${CONFIG.tagline}`, width: 512, height: 512 };
   return {
     title: item.title,
     description: item.description,
-    alternates: { canonical: `/services/${item.slug}` },
+    alternates: { canonical: path },
     openGraph: {
       title: item.title,
       description: item.description,
-      url: `${CONFIG.websiteUrl}/services/${item.slug}`,
-      images: [
-        {
-          url: "/brand/aurum-mark-v2.png",
-          alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
-        },
-      ],
+      url: `${CONFIG.websiteUrl}${path}`,
+      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }],
     },
   };
 }
@@ -48,7 +41,8 @@ export default async function ServicePage({ params }: Props) {
   const item = getService((await params).slug);
   if (!item) notFound();
 
-  const url = `${CONFIG.websiteUrl}/services/${item.slug}`;
+  const facts = getServiceFacts(item.slug);
+  const url = `${CONFIG.websiteUrl}/services/${item.slug}/`;
   const schema = [
     {
       "@context": "https://schema.org",
@@ -62,26 +56,23 @@ export default async function ServicePage({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": `${url}/#service`,
+      "@id": `${url}#service`,
       name: `${item.name} in Bangalore`,
       description: item.description,
       url,
       provider: { "@id": `${CONFIG.websiteUrl}/#organisation` },
       serviceType: item.name,
-      areaServed: SERVICE_AREAS.map((name) => ({
-        "@type": "Place",
-        name,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: name,
-          addressRegion: "Karnataka",
-          addressCountry: "IN",
-        },
-      })),
+      areaServed: [
+        { "@type": "City", name: "Bengaluru" },
+        ...SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
+      ],
       offers: {
         "@type": "Offer",
         priceCurrency: "INR",
-        description: "Individually quoted according to fabric, construction and detailing",
+        description: facts.price,
+        ...(facts.minPrice
+          ? { priceSpecification: { "@type": "PriceSpecification", minPrice: facts.minPrice, priceCurrency: "INR" } }
+          : {}),
       },
     },
     {
@@ -97,11 +88,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <PageShell
-      crumbs={[
-        { label: "Home", href: "/" },
-        { label: "Services" },
-        { label: item.name },
-      ]}
+      crumbs={[{ label: "Home", href: "/" }, { label: "Services" }, { label: item.name }]}
     >
       <PageHero
         eyebrow={`${item.eyebrow} · Bengaluru`}
@@ -109,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
         intro={item.lead}
         actions={
           <>
-            <Button href={`/booking?requirement=${encodeURIComponent(item.name)}`}>Book consultation</Button>
+            <Button href={`/booking?requirement=${encodeURIComponent(facts.requirement)}`}>Book consultation</Button>
             <Button href={whatsappLink(`Hello Aurum Bespoke, I'd like to discuss ${item.name}.`)} variant="ghost">
               Ask on WhatsApp
             </Button>
@@ -164,15 +151,15 @@ export default async function ServicePage({ params }: Props) {
 
             <p className="mt-10 text-[15px] leading-relaxed text-mute">
               Continue with{" "}
-              <Link href="/journal/bespoke-vs-made-to-measure" className="text-gold hover:text-gold-2">
+              <Link href="/journal/bespoke-vs-made-to-measure/" className="text-gold hover:text-gold-2">
                 bespoke vs made-to-measure
               </Link>
               , the{" "}
-              <Link href="/journal/best-suit-fabrics-bangalore-weather" className="text-gold hover:text-gold-2">
+              <Link href="/journal/best-suit-fabrics-bangalore-weather/" className="text-gold hover:text-gold-2">
                 Bangalore fabric guide
               </Link>
               , or{" "}
-              <Link href="/about" className="text-gold hover:text-gold-2">
+              <Link href="/about/" className="text-gold hover:text-gold-2">
                 the atelier story
               </Link>
               .
@@ -180,6 +167,20 @@ export default async function ServicePage({ params }: Props) {
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7 lg:sticky lg:top-28">
+            {item.image ? (
+              <figure className="mb-7">
+                <img
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="mt-3 text-[12px] leading-relaxed text-mute">{item.image.caption}</figcaption>
+              </figure>
+            ) : null}
             <p className="text-[11px] uppercase tracking-[0.25em] text-gold">At a glance</p>
             <h2 className="mt-4 font-display text-3xl text-bone">{item.name}</h2>
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
@@ -187,8 +188,21 @@ export default async function ServicePage({ params }: Props) {
               <li>Home or office consultation</li>
               <li>20+ point measurement study</li>
               <li>Delivery schedule confirmed before work begins</li>
-              <li>Quoted after cloth and construction selection</li>
             </ul>
+            <dl className="mt-6 space-y-5 border-t border-line pt-6 text-[14px]">
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">Investment</dt>
+                <dd className="mt-1.5 leading-relaxed text-body">{facts.price}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">Typical timeline</dt>
+                <dd className="mt-1.5 leading-relaxed text-body">{facts.timeline}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-[12px] leading-relaxed text-mute">
+              The final quotation follows your consultation and garment specification. Timelines are estimates, not
+              guarantees.
+            </p>
             <p className="mt-6 text-[14px] text-body">
               <a href={CONFIG.phoneHref} className="text-gold hover:text-gold-2">
                 {CONFIG.phoneDisplay}
@@ -196,7 +210,7 @@ export default async function ServicePage({ params }: Props) {
               <br />
               {CONFIG.email}
             </p>
-            <Button href="/booking" className="mt-8 w-full">
+            <Button href={`/booking?requirement=${encodeURIComponent(facts.requirement)}`} className="mt-8 w-full">
               Request appointment
             </Button>
           </aside>
@@ -210,7 +224,7 @@ export default async function ServicePage({ params }: Props) {
             {SERVICE_PAGES.filter((service) => service.slug !== item.slug).map((service) => (
               <Link
                 key={service.slug}
-                href={`/services/${service.slug}`}
+                href={`/services/${service.slug}/`}
                 className="border border-line px-4 py-3 text-[12px] uppercase tracking-[0.16em] text-body transition-colors hover:border-gold hover:text-gold"
               >
                 {service.name}

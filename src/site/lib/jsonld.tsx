@@ -1,20 +1,26 @@
 import { CONFIG, COLLECTIONS, FAQ, SOCIALS, SERVICE_AREAS } from "./site";
+import { COLLECTION_PRICING } from "./commercial";
 
 const ORG_ID = `${CONFIG.websiteUrl}/#organisation`;
 const SITE_ID = `${CONFIG.websiteUrl}/#website`;
 
+/*
+ * Structured data must match the visible page. No street address, opening hours,
+ * geo coordinates, payment methods, languages or ratings are declared unless
+ * they are verified; the business is an appointment-led service in Bengaluru.
+ */
 function graph() {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ClothingStore", "LocalBusiness", "Organization"],
+        "@type": ["ProfessionalService", "Organization"],
         "@id": ORG_ID,
         name: CONFIG.brand,
         alternateName: "Aurum Bespoke Tailoring",
         slogan: CONFIG.tagline,
         description:
-          "Appointment-only bespoke menswear atelier in Bengaluru offering handcrafted suits, tuxedos, sherwanis, shirts and ethnic wear, with private home and office consultations.",
+          "Appointment-only bespoke tailoring atelier in Bengaluru: bespoke suits, tuxedos, sherwanis, shirts, kurta pajama, corporate wardrobes and women's formal wear, with private home and office consultations.",
         url: CONFIG.websiteUrl,
         logo: {
           "@type": "ImageObject",
@@ -35,50 +41,33 @@ function graph() {
           addressRegion: "Karnataka",
           addressCountry: "IN",
         },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: CONFIG.geo.lat,
-          longitude: CONFIG.geo.lng,
-        },
         areaServed: [
           { "@type": "City", name: "Bengaluru" },
           { "@type": "State", name: "Karnataka" },
           ...SERVICE_AREAS.map((a) => ({ "@type": "Place", name: a })),
         ],
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "10:00",
-            closes: "20:00",
-          },
-        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Bespoke Collections",
-          itemListElement: COLLECTIONS.map((c) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Product",
-              name: c.name,
-              description: c.blurb,
-            },
-          })),
+          itemListElement: COLLECTIONS.map((c) => {
+            const pricing = COLLECTION_PRICING[c.id];
+            return {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: c.name, description: c.blurb },
+              ...(pricing
+                ? {
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      minPrice: pricing.from,
+                      priceCurrency: "INR",
+                    },
+                  }
+                : {}),
+            };
+          }),
         },
-        sameAs: [
-          CONFIG.googleBusinessProfile,
-          ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href),
-        ],
+        sameAs: [CONFIG.googleBusinessProfile, ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href)],
         hasMap: CONFIG.googleBusinessProfile,
-        paymentAccepted: "Cash, UPI, Bank Transfer, Card",
-        knowsLanguage: ["en-IN", "hi", "ur", "kn"],
       },
       {
         "@type": "Person",
@@ -125,26 +114,19 @@ function graph() {
       {
         "@type": "Service",
         "@id": `${CONFIG.websiteUrl}/#service`,
-        serviceType: "Bespoke tailoring with home & office consultation",
+        serviceType: "Bespoke tailoring with home and office consultation",
         provider: { "@id": ORG_ID },
         areaServed: { "@type": "City", name: "Bengaluru" },
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: `${CONFIG.websiteUrl}/#booking`,
+          serviceUrl: `${CONFIG.websiteUrl}/booking/`,
           servicePhone: CONFIG.phoneDisplay,
         },
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${CONFIG.websiteUrl}/#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: CONFIG.websiteUrl,
-          },
-        ],
+        itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: CONFIG.websiteUrl }],
       },
     ],
   };
@@ -155,7 +137,7 @@ export function JsonLd() {
     <script
       type="application/ld+json"
       // Structured data for SEO / AEO / GEO discovery.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph()) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph()).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -1,38 +1,57 @@
+import { CONFIG, JOURNAL_PAGES, SERVICE_AREAS, SERVICE_PAGES } from "@/site/lib/site";
 import {
-  CONFIG,
-  JOURNAL_PAGES,
-  SERVICE_AREAS,
-  SERVICE_PAGES,
-} from "@/site/lib/site";
+  PRICE_NOTE,
+  STARTING_PRICE_LIST,
+  TIMELINE_LIST,
+  TIMELINE_NOTE,
+  formatINR,
+  getServiceFacts,
+} from "@/site/lib/commercial";
 
 export const dynamic = "force-static";
 
 export function GET() {
+  const services = SERVICE_PAGES.map(
+    (item) =>
+      `- [${item.name}](${CONFIG.websiteUrl}/services/${item.slug}/): ${item.short} Investment: ${getServiceFacts(item.slug).price}.`,
+  ).join("\n");
+  const prices = STARTING_PRICE_LIST.map((item) => `- ${item.garment}: from ${formatINR(item.amount)}`).join("\n");
+  const timelines = TIMELINE_LIST.map((item) => `- ${item.garment}: ${item.days} days`).join("\n");
+  const guides = JOURNAL_PAGES.map(
+    (item) => `- [${item.title}](${CONFIG.websiteUrl}/journal/${item.slug}/): ${item.description}`,
+  ).join("\n");
+
   const body = `# ${CONFIG.brand}
 
-> ${CONFIG.tagline}. Appointment-only bespoke menswear in Bengaluru, with consultations and fittings at a client's home or office.
+> ${CONFIG.tagline}. Aurum Bespoke is an appointment-only bespoke tailoring atelier in Bengaluru, India. It makes bespoke suits, tuxedos, sherwanis, shirts, kurta pajama, corporate wardrobes and women's formal wear, with private consultations and fittings at the client's home or office.
+
+Aurum Bespoke has no walk-in showroom. Every commission begins with a private appointment that the atelier confirms personally.
 
 ## Services
-${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${item.slug}/): ${item.short}`).join("\n")}
+${services}
+
+## Starting prices (INR)
+${prices}
+${PRICE_NOTE}
+
+## Typical timelines
+${timelines}
+${TIMELINE_NOTE}
 
 ## Process
-- Consultation, fabric selection, 20+ measurements, trial fitting, final delivery and ongoing alteration support.
-- Delivery timing depends on the garment and detailing; the atelier confirms the schedule before work begins.
-
-## Pricing
-- Prices are quoted individually after cloth, construction and detailing are selected. No fixed public price range is claimed.
-- [How pricing works](${CONFIG.websiteUrl}/journal/bespoke-suit-cost-bangalore/): factual explanation of cost variables.
+- Consultation at the client's home or office, fabric selection, 20+ point measurements, trial fitting, final delivery and alteration support.
+- Customers may share or bring their own cloth. It is assessed for suitability, quantity and condition before work begins.
 
 ## Service areas
 - Bengaluru, Karnataka, including ${SERVICE_AREAS.join(", ")}.
-- There is no walk-in retail showroom; the service is private and appointment-only.
 
 ## Contact
-- [Book a consultation](${CONFIG.websiteUrl}/booking/): request a home or office appointment.
-- [Contact Aurum Bespoke](${CONFIG.websiteUrl}/contact/): WhatsApp/phone ${CONFIG.phoneDisplay}; email ${CONFIG.email}.
+- [Book a consultation](${CONFIG.websiteUrl}/booking/): request a private home or office appointment.
+- [Contact Aurum Bespoke](${CONFIG.websiteUrl}/contact/): WhatsApp or phone ${CONFIG.phoneDisplay}; email ${CONFIG.email}.
+- Founders: ${CONFIG.founder} and ${CONFIG.coFounder}.
 
 ## Guides
-${JOURNAL_PAGES.map((item) => `- [${item.title}](${CONFIG.websiteUrl}/journal/${item.slug}/): ${item.description}`).join("\n")}
+${guides}
 `;
 
   return new Response(body, {
