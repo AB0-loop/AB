@@ -44,7 +44,7 @@ type EmailStatus = "idle" | "sending" | "success" | "error";
  * the enquiry (or the delivery sink accepted it); "failed" means it did not.
  * There is deliberately no "assumed" state.
  */
-type RecordOutcome = "persisted" | "failed";
+type RecordOutcome = "persisted" | "skipped" | "failed";
 
 export function Booking() {
   const router = useRouter();
@@ -157,7 +157,15 @@ export function Booking() {
           source,
         }),
       });
-      return res.status === 201 ? "persisted" : "failed";
+      if (res.status === 201) return "persisted";
+      // 503 not_configured: the edge Worker has no BOOKING_WEBHOOK_URL bound.
+      // That is the documented production design (scripts/launch.mjs) — email
+      // is delivered by Web3Forms from the browser and the WhatsApp hand-off is
+      // the primary path. Nothing failed for the customer, so we must not show
+      // a warning on the main conversion path.
+      if (res.status === 503) return "skipped";
+      // 422 / 429 / 502 — the enquiry genuinely did not get through.
+      return "failed";
     } catch {
       return "failed";
     }
