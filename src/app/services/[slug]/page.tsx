@@ -181,7 +181,7 @@ export default async function ServicePage({ params }: Props) {
                 <figcaption className="mt-3 text-[12px] leading-relaxed text-mute">{item.image.caption}</figcaption>
               </figure>
             ) : null}
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">At a glance</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">At a glance</p>
             <h2 className="mt-4 font-display text-3xl text-bone">{item.name}</h2>
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
               <li>Bengaluru doorstep service</li>
@@ -191,11 +191,11 @@ export default async function ServicePage({ params }: Props) {
             </ul>
             <dl className="mt-6 space-y-5 border-t border-line pt-6 text-[14px]">
               <div>
-                <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">Investment</dt>
+                <dt className="text-xs uppercase tracking-[0.2em] text-gold">Investment</dt>
                 <dd className="mt-1.5 leading-relaxed text-body">{facts.price}</dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">Typical timeline</dt>
+                <dt className="text-xs uppercase tracking-[0.2em] text-gold">Typical timeline</dt>
                 <dd className="mt-1.5 leading-relaxed text-body">{facts.timeline}</dd>
               </div>
             </dl>
@@ -219,7 +219,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="border-t border-line bg-ink-2 py-16 sm:py-20">
         <Container>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Related services</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-gold">Related services</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {SERVICE_PAGES.filter((service) => service.slug !== item.slug).map((service) => (
               <Link

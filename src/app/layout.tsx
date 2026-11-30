@@ -124,7 +124,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorant.variable} ${jost.variable} ${cinzel.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://images.pexels.com" />
         <link
           rel="preload"
           as="image"

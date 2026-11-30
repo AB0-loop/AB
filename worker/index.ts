@@ -15,6 +15,8 @@ import { clean, parseEnquiry } from "../src/site/lib/enquiry";
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   BOOKING_WEBHOOK_URL?: string;
+  /** "preview" for the staging Worker: noindex everywhere and disallow-all robots. */
+  SITE_ENV?: string;
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -137,7 +139,8 @@ const handler = {
     }
 
     if (url.pathname === "/robots.txt") {
-      return new Response(ROBOTS, {
+      const robots = env.SITE_ENV === "preview" ? "User-agent: *\nDisallow: /\n" : ROBOTS;
+      return new Response(robots, {
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "public, max-age=300, s-maxage=3600",
@@ -161,6 +164,7 @@ const handler = {
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+    if (env.SITE_ENV === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
 
     if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/") || url.pathname.startsWith("/images/")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");

@@ -30,7 +30,7 @@ export function Process() {
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
                     <div className="min-w-0">
-                      <span className="block font-display text-sm tracking-[0.3em] text-gold/50 sm:mt-6">
+                      <span className="block font-display text-sm tracking-[0.3em] text-gold sm:mt-6">
                         {step.no}
                       </span>
                       <h3 className="mt-1 font-display text-xl text-bone sm:text-2xl">{step.title}</h3>

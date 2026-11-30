@@ -41,7 +41,7 @@ type FieldKey = keyof typeof FIELD_IDS;
 
 const fieldCls =
   "w-full border border-line bg-ink px-4 py-3.5 text-base text-bone placeholder:text-mute/70 outline-none transition-colors focus:border-gold";
-const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-body";
+const labelCls = "mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-body";
 const errorCls = "mt-1.5 text-[13px] leading-snug text-gold";
 
 type FormState = {
@@ -129,6 +129,8 @@ export function Booking() {
     const params = new URLSearchParams(window.location.search);
     const city = params.get("city") || params.get("area") || "";
     const requirement = params.get("requirement") || params.get("service") || "";
+    // Restoring a client-only sessionStorage draft must happen after hydration, so this one-time mount sync is intentional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm((current) => ({
       ...current,
       name: draft.name ?? current.name,
@@ -357,21 +359,21 @@ export function Booking() {
 
             <Reveal>
               <div className="mt-10 space-y-3 border-t border-line pt-8">
-                <a href={CONFIG.phoneHref} className="flex items-center gap-3 text-[15px] text-body transition-colors hover:text-gold">
+                <a href={CONFIG.phoneHref} className="flex min-h-6 items-center gap-3 text-[15px] text-body transition-colors hover:text-gold">
                   <Phone className="h-4 w-4 text-gold" /> {CONFIG.phoneDisplay}
                 </a>
                 <a
                   href={whatsappLink()}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-[15px] text-body transition-colors hover:text-gold"
+                  className="flex min-h-6 items-center gap-3 text-[15px] text-body transition-colors hover:text-gold"
                 >
                   <Brand.whatsapp className="h-4 w-4 text-gold" /> Chat on WhatsApp
                 </a>
-                <a href={CONFIG.emailHref} className="flex items-center gap-3 text-[15px] text-body transition-colors hover:text-gold">
+                <a href={CONFIG.emailHref} className="flex min-h-6 items-center gap-3 text-[15px] text-body transition-colors hover:text-gold">
                   <Mail className="h-4 w-4 text-gold" /> {CONFIG.email}
                 </a>
-                <p className="flex items-center gap-3 text-[15px] text-body">
+                <p className="flex min-h-6 items-center gap-3 text-[15px] text-body">
                   <MapPin className="h-4 w-4 text-gold" /> {CONFIG.city} · by appointment, no walk-in showroom
                 </p>
               </div>

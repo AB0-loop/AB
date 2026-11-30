@@ -7,3 +7,9 @@ out
 .env*.local
 .DS_Store
 *.log
+*.tsbuildinfo
+.review-live
+reviewimg
+shotscheck
+final-shots
+reviewimg2

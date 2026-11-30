@@ -25,7 +25,7 @@ export function PageShell({
         {crumbs && crumbs.length > 0 && (
           <div className="border-b border-line bg-ink pt-24">
             <Container className="py-4">
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-mute">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-mute">
                 {crumbs.map((crumb, index) => (
                   <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
                     {index > 0 && <span aria-hidden className="text-gold/50">/</span>}

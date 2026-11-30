@@ -40,7 +40,7 @@ export default function ContactPage() {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.7fr)] lg:gap-12">
           <article>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Direct details</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">Direct details</p>
             <h2 className="mt-4 font-display text-4xl text-bone">Aurum Bespoke</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-mute">
               <strong className="text-bone">Phone / WhatsApp:</strong>{" "}
@@ -88,7 +88,7 @@ export default function ContactPage() {
           </article>
 
           <aside className="h-max border border-line bg-ink-2 p-7">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold">Verified profile</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">Verified profile</p>
             <h2 className="mt-4 font-display text-3xl text-bone">Local business details</h2>
             <p className="mt-4 text-[14px] leading-relaxed text-mute">
               View Aurum Bespoke’s published Google Business Profile for the current listing and directions context.
@@ -97,7 +97,7 @@ export default function ContactPage() {
               href={CONFIG.googleBusinessProfile}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex border border-gold/30 px-5 py-3 text-[11px] uppercase tracking-[0.18em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
+              className="mt-6 inline-flex border border-gold/30 px-5 py-3 text-xs uppercase tracking-[0.18em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
             >
               Google profile ↗
             </a>

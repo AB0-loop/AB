@@ -23,6 +23,8 @@ ${CONFIG.brand} (${CONFIG.tagline}) is an appointment-only bespoke tailoring ate
 - Founders: ${CONFIG.founder} (Founder) and ${CONFIG.coFounder} (Co-Founder).
 - Contact: ${CONFIG.email}; phone and WhatsApp ${CONFIG.phoneDisplay}.
 - Appointment windows: ${CONFIG.hours}.
+- Hundreds of happy clients dressed across Bengaluru.
+- Masters with more than 15 years at the bench.
 
 ## Service areas
 Bengaluru, including ${SERVICE_AREAS.join(", ")}.
@@ -49,7 +51,8 @@ ${CUSTOMER_FABRIC_POLICY.map((line) => `- ${line}`).join("\n")}
 ${FAQ.map((item) => `Q: ${item.q}\nA: ${item.a}`).join("\n\n")}
 
 ## Things Aurum Bespoke does not claim
-- No published awards, client counts, ratings or review totals.
+- No published awards, ratings or review totals.
+- Two statements are published on the business's own authority: hundreds of happy clients dressed, and masters with more than fifteen years at the bench.
 - No fixed price for every garment; prices are quoted after consultation except where a starting price is listed.
 - No guaranteed delivery dates; timelines are typical estimates confirmed at consultation.
 `;

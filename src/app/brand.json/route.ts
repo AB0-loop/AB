@@ -30,6 +30,11 @@ export function GET() {
       { name: CONFIG.founder, role: "Founder" },
       { name: CONFIG.coFounder, role: "Co-Founder" },
     ],
+    atelier: {
+      clients: "Hundreds of happy clients dressed across Bengaluru",
+      craftsmen: "Masters with more than 15 years at the bench",
+      note: "Statements supplied by the business. No awards, ratings or review totals are claimed.",
+    },
     appointments: CONFIG.hours,
     services: SERVICE_PAGES.map((item) => ({
       name: item.name,

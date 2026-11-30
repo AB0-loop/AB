@@ -27,6 +27,11 @@ export function GET() {
 
 Aurum Bespoke has no walk-in showroom. Every commission begins with a private appointment that the atelier confirms personally.
 
+## The atelier
+- Hundreds of happy clients dressed across Bengaluru.
+- Masters of the craft with more than fifteen years at the bench.
+- Private consultations, measurements and fittings at the client's home or office.
+
 ## Services
 ${services}
 

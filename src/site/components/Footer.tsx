@@ -39,22 +39,22 @@ export function Footer() {
 
           {/* Explore */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Explore</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.25em] text-gold">Explore</h3>
             <ul className="mt-5 space-y-3">
               {SITE_SECTIONS.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="text-[14px] text-body transition-colors hover:text-gold">
+                  <a href={n.href} className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                     {n.label}
                   </a>
                 </li>
               ))}
               <li>
-                <Link href="/about" className="text-[14px] text-body transition-colors hover:text-gold">
+                <Link href="/about" className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                   About the atelier
                 </Link>
               </li>
               <li>
-                <Link href="/booking" className="text-[14px] text-body transition-colors hover:text-gold">
+                <Link href="/booking" className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                   Book consultation
                 </Link>
               </li>
@@ -63,11 +63,11 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Services</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.25em] text-gold">Services</h3>
             <ul className="mt-5 space-y-3">
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-[14px] text-body transition-colors hover:text-gold">
+                  <Link href={item.href} className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                     {item.label}
                   </Link>
                 </li>
@@ -77,18 +77,18 @@ export function Footer() {
 
           {/* Areas & guides */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Areas & guides</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.25em] text-gold">Areas & guides</h3>
             <ul className="mt-5 space-y-3">
               {FOOTER_AREAS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-[14px] text-body transition-colors hover:text-gold">
+                  <Link href={item.href} className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                     {item.label}
                   </Link>
                 </li>
               ))}
               {FOOTER_GUIDES.slice(0, 2).map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-[14px] text-body transition-colors hover:text-gold">
+                  <Link href={item.href} className="inline-block min-h-6 leading-6 text-[14px] text-body transition-colors hover:text-gold">
                     {item.label}
                   </Link>
                 </li>
@@ -98,15 +98,15 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">Contact</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.25em] text-gold">Contact</h3>
             <ul className="mt-5 space-y-4 text-[14px]">
               <li>
-                <a href={CONFIG.phoneHref} className="flex items-center gap-3 text-body transition-colors hover:text-gold">
+                <a href={CONFIG.phoneHref} className="inline-block min-h-6 leading-6 flex items-center gap-3 text-body transition-colors hover:text-gold">
                   <Phone className="h-4 w-4 shrink-0 text-gold" /> {CONFIG.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={CONFIG.emailHref} className="flex items-center gap-3 text-body transition-colors hover:text-gold">
+                <a href={CONFIG.emailHref} className="inline-block min-h-6 leading-6 flex items-center gap-3 text-body transition-colors hover:text-gold">
                   <Mail className="h-4 w-4 shrink-0 text-gold" /> {CONFIG.email}
                 </a>
               </li>
@@ -130,7 +130,7 @@ export function Footer() {
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center text-[12px] text-mute sm:flex-row sm:text-left">
           <p>
             © {year} {CONFIG.brand}. All rights reserved. ·{" "}
-            <a href="/privacy" className="transition-colors hover:text-gold">
+            <a href="/privacy" className="inline-block min-h-6 leading-6 transition-colors hover:text-gold">
               Privacy
             </a>{" "}
             · Founded by{" "}
