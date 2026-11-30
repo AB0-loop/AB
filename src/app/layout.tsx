@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Cinzel, Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import { CONFIG } from "@/site/lib/site";
 import { JsonLd } from "@/site/lib/jsonld";
 import { Analytics, GtmNoScript } from "@/site/components/Analytics";
@@ -8,23 +8,25 @@ import { HERO_IMAGE } from "@/site/lib/site";
 import { GSC_VERIFICATION } from "@/site/lib/public-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+// Self-hosted (latin subset, WOFF2 variable fonts) so the build and every visit
+// need no third-party font request. Files live in src/app/fonts/.
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-300.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-400-italic.woff2", weight: "400 500", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const jost = localFont({
+  src: [{ path: "./fonts/jost-300.woff2", weight: "300 500", style: "normal" }],
   variable: "--font-jost",
   display: "swap",
 });
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const cinzel = localFont({
+  src: [{ path: "./fonts/cinzel-500.woff2", weight: "500 700", style: "normal" }],
   variable: "--font-cinzel",
   display: "swap",
 });
