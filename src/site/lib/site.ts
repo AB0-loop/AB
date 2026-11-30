@@ -84,7 +84,8 @@ export type Collection = {
   name: string;
   tagline: string;
   blurb: string;
-  image: string;
+  /** One to three licensed reference photographs for this category. */
+  images: string[];
 };
 
 export const COLLECTIONS: Collection[] = [
@@ -94,7 +95,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The boardroom",
     blurb:
       "Two and three-piece suits, structured and clean — engineered for presence in every room you enter.",
-    image: "/images/business-suit.jpg",
+    images: ["/images/business-suit-brown-double-breasted.jpg", "/images/business-suit-grey-three-piece.jpg"],
   },
   {
     id: "wedding-suits",
@@ -102,7 +103,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The ceremony",
     blurb:
       "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
-    image: "/images/wedding-suit.jpg",
+    images: ["/images/wedding-suit-black-tuxedo.jpg", "/images/wedding-suit-white-dinner-jacket.jpg"],
   },
   {
     id: "tuxedos",
@@ -110,7 +111,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "After dark",
     blurb:
       "Black-tie evening wear with satin lapels and a quiet, commanding silhouette.",
-    image: "/images/tuxedo-dinner-jacket.jpg",
+    images: ["/images/tuxedo-black-shawl-lapel.jpg", "/images/tuxedo-black-bow-tie.jpg"],
   },
   {
     id: "sherwanis",
@@ -118,7 +119,55 @@ export const COLLECTIONS: Collection[] = [
     tagline: "Regal occasion",
     blurb:
       "Regal silhouettes with hand-finished embroidery — heritage form, modern fit.",
-    image: "/images/sherwani-detail.jpg",
+    images: ["/images/sherwani-navy-embroidered.jpg", "/images/sherwani-black-gold-embroidered.jpg"],
+  },
+  {
+    id: "bandhgala-jodhpuri",
+    name: "Bandhgala & Jodhpuri",
+    tagline: "The closed collar",
+    blurb:
+      "A mandarin collar and covered buttons — formal Indian eveningwear that bridges tradition and modern tailoring.",
+    images: ["/images/bandhgala-black-jodhpuri.jpg", "/images/bandhgala-cream-jodhpuri.jpg"],
+  },
+  {
+    id: "kurtas-achkans",
+    name: "Kurtas & Achkans",
+    tagline: "Festive classic",
+    blurb:
+      "Classic, comfortable ethnic tailoring for festive days and intimate celebrations.",
+    images: ["/images/kurta-achkan-maroon.jpg", "/images/kurta-achkan-beige.jpg"],
+  },
+  {
+    id: "blazers-trousers-waistcoats",
+    name: "Blazers, Trousers & Waistcoats",
+    tagline: "The separates",
+    blurb:
+      "Separates built to be worn together or apart — blazers, tailored trousers and waistcoats in considered cloth.",
+    images: ["/images/blazer-grey-three-piece.jpg", "/images/blazer-grey-suit.jpg", "/images/blazer-overcoats.jpg"],
+  },
+  {
+    id: "corporate-tailoring",
+    name: "Corporate Tailoring",
+    tagline: "The house style",
+    blurb:
+      "Unified, branded wardrobes tailored for teams, hotels and premium establishments.",
+    images: ["/images/corporate-tailoring-executive.jpg"],
+  },
+  {
+    id: "womens-formalwear",
+    name: "Women's Bespoke Formalwear",
+    tagline: "The same discipline",
+    blurb:
+      "Tailored formal jackets, trousers and coordinated separates for work, occasions and ceremonies.",
+    images: ["/images/womens-bespoke-formalwear.jpg"],
+  },
+  {
+    id: "bespoke-wardrobe",
+    name: "Multiple Pieces / Wardrobe",
+    tagline: "The complete wardrobe",
+    blurb:
+      "A coordinated wardrobe planned as a whole — suits, separates and occasion pieces built to work together.",
+    images: ["/images/bespoke-wardrobe-double-breasted.jpg"],
   },
   {
     id: "shirts",
@@ -126,25 +175,7 @@ export const COLLECTIONS: Collection[] = [
     tagline: "Everyday elegance",
     blurb:
       "Made-to-measure shirts with a collar, cuff and drape that are yours alone.",
-    image:
-      "/images/shirt.jpg",
-  },
-  {
-    id: "kurta-pajama",
-    name: "Kurta Pajama",
-    tagline: "Festive classic",
-    blurb:
-      "Classic, comfortable ethnic tailoring for festive days and intimate celebrations.",
-    image:
-      "/images/kurta-pajama.jpg",
-  },
-  {
-    id: "corporate-uniforms",
-    name: "Corporate Uniforms",
-    tagline: "The house style",
-    blurb:
-      "Unified, branded wardrobes tailored for teams, hotels and premium establishments.",
-    image: "/images/corporate-uniforms.jpg",
+    images: ["/images/shirt.jpg"],
   },
 ];
 
@@ -463,7 +494,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
   {
-    slug: "womens-bespoke-formal-wear-bangalore",
+    slug: "womens-bespoke-formalwear-bangalore",
     name: "Women's Formal Wear",
     short: "Tailored formal jackets, trousers and coordinated separates, cut to your measurements for work, occasions and ceremonies.",
     title: "Women's Bespoke Formal Wear in Bangalore",
@@ -770,7 +801,7 @@ export const FOOTER_SERVICES = [
   { label: "Made-to-Measure", href: "/services/made-to-measure-bangalore" },
   { label: "Wedding Suiting", href: "/services/wedding-suits-bangalore" },
   { label: "Corporate Wardrobe", href: "/services/corporate-wardrobe-bangalore" },
-  { label: "Women's Formal Wear", href: "/services/womens-bespoke-formal-wear-bangalore" },
+  { label: "Women's Formal Wear", href: "/services/womens-bespoke-formalwear-bangalore" },
 ] as const;
 
 export const FOOTER_AREAS = [

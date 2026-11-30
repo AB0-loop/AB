@@ -62,7 +62,7 @@ export const WOMENS_IMAGE = {
 } as const;
 
 export const WOMENS_REQUIREMENT = "Women's Formal Wear";
-export const WOMENS_SERVICE_PATH = "/services/womens-bespoke-formal-wear-bangalore/";
+export const WOMENS_SERVICE_PATH = "/services/womens-bespoke-formalwear-bangalore/";
 
 /** Price line shown on each collection card, keyed by collection id. */
 export const COLLECTION_PRICING: Record<string, { from: number; line: string } | undefined> = {
@@ -70,7 +70,7 @@ export const COLLECTION_PRICING: Record<string, { from: number; line: string } |
   tuxedos: { from: STARTING_PRICES.tuxedo, line: `Tuxedo commissions from ${formatINR(STARTING_PRICES.tuxedo)}` },
   sherwanis: { from: STARTING_PRICES.classicSherwani, line: `Classic sherwanis from ${formatINR(STARTING_PRICES.classicSherwani)}` },
   shirts: { from: STARTING_PRICES.shirt, line: `Shirts from ${formatINR(STARTING_PRICES.shirt)}` },
-  "kurta-pajama": { from: STARTING_PRICES.kurta, line: `Kurtas from ${formatINR(STARTING_PRICES.kurta)}` },
+  "kurtas-achkans": { from: STARTING_PRICES.kurta, line: `Kurtas from ${formatINR(STARTING_PRICES.kurta)}` },
 };
 
 export type ServiceFacts = {
@@ -114,7 +114,7 @@ const SERVICE_FACTS: Record<string, ServiceFacts> = {
     price: "Quoted for each programme after a requirements discussion",
     timeline: "Agreed for each programme at consultation",
   },
-  "womens-bespoke-formal-wear-bangalore": {
+  "womens-bespoke-formalwear-bangalore": {
     requirement: WOMENS_REQUIREMENT,
     price: "Quoted individually after consultation",
     timeline: "Confirmed for each garment at consultation",
