@@ -80,16 +80,18 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/brand/aurum-mark-v2.png",
+        url: "/brand/og-image.jpg",
+        width: 1200,
+        height: 630,
         alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${CONFIG.brand} — ${CONFIG.tagline}`,
     description: DESCRIPTION,
-    images: ["/brand/aurum-mark-v2.png"],
+    images: ["/brand/og-image.jpg"],
   },
   icons: {
     icon: [

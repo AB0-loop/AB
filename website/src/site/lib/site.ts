@@ -234,7 +234,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Two and three-piece suits in single- and double-breasted cuts — engineered for presence in every room you enter.",
     image: "/images/business-suit.jpg",
-    alt: "Man wearing a tailored navy business suit — reference for a corporate bespoke commission",
+    alt: "Grey three-piece suit on a dress form — reference for bespoke business suiting",
     priceFrom: 15000,
     timelineDays: 15,
     href: "/services/bespoke-suits-bangalore/",
@@ -246,7 +246,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
     image: "/images/wedding-suit.jpg",
-    alt: "Groom in a checked wedding suit — reference for a bespoke wedding commission",
+    alt: "Groom in an ivory ceremony sherwani with a safa — reference for wedding and ceremonial tailoring",
     timelineDays: 30,
     href: "/services/wedding-suits-bangalore/",
   },
@@ -290,7 +290,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Made-to-measure shirts with a collar, cuff and drape that are yours alone, recorded for repeat orders.",
     image: "/images/tailored-shirt.jpg",
-    alt: "Client in a white dress shirt being measured across the chest — reference for made-to-measure shirts",
+    alt: "White dress shirt collar and cuff being buttoned — reference for bespoke shirting",
     priceFrom: 1200,
     timelineDays: 10,
     href: "/services/made-to-measure-bangalore/",
@@ -321,7 +321,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Unified, branded wardrobes tailored for teams, hotels and premium establishments — repeatable and consistent.",
     image: "/images/corporate-wardrobe.jpg",
-    alt: "Two professionals in tailored suits — reference for a coordinated corporate wardrobe programme",
+    alt: "Hospitality uniform jacket with gold braid and covered buttons — reference for a coordinated corporate wardrobe programme",
     href: "/services/corporate-wardrobe-bangalore/",
   },
   {
@@ -432,8 +432,8 @@ export type PortfolioItem = {
 };
 
 export const PORTFOLIO: PortfolioItem[] = [
-  { id: "p1", title: "The Navy Business Suit", category: "Business", tall: true, image: "/images/business-suit.jpg", alt: "Reference: a tailored navy business suit, single-breasted with a clean shoulder line" },
-  { id: "p2", title: "Checked Wedding Suiting", category: "Business", image: "/images/wedding-suit.jpg", alt: "Reference: a checked suit for daytime and wedding ceremonies" },
+  { id: "p1", title: "The Grey Three-Piece", category: "Business", tall: true, image: "/images/business-suit.jpg", alt: "Reference: a grey three-piece suit on a dress form" },
+  { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: a groom in an ivory ceremony sherwani with a safa" },
   { id: "p3", title: "Black-Tie Tuxedo", category: "Evening", tall: true, image: "/images/tuxedo.jpg", alt: "Reference: a black tuxedo with satin lapel detailing for formal evenings" },
   { id: "p4", title: "Classic Sherwani", category: "Ethnic", image: "/images/sherwani.jpg", alt: "Reference: an ivory sherwani with dupatta for wedding ceremonies" },
   { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a black bandhgala suit with a closed collar and pocket square" },
