@@ -8,6 +8,16 @@ import { Logo } from "./Logo";
 import { Button } from "./ui";
 import { Brand, Close, Menu, Phone } from "./icons";
 
+/**
+ * Cross-page links beyond the homepage sections.
+ *
+ * 9d5d918 (September 14) added these alongside the NAV sections. NAV already
+ * carries "Contact", so the header showed Contact twice and ran to ten items,
+ * which pushed the row into the Book Consultation button at 1024-1280px. The
+ * pre-September header had a single Contact entry; this restores that principle
+ * while keeping the commit's useful cross-page routing (service, journal and
+ * women's formalwear pages).
+ */
 const EXTRA_LINKS = [
   {
     label: "Women's Formalwear",
@@ -15,7 +25,6 @@ const EXTRA_LINKS = [
   },
   { label: "Services", href: "/services/bespoke-suits-bangalore" },
   { label: "Journal", href: "/journal/bespoke-vs-made-to-measure" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export function Navbar() {
@@ -117,7 +126,7 @@ export function Navbar() {
           <Logo />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-9" aria-label="Primary">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
             {NAV.map((item) => {
               const isActive = active === item.href;
               return (
