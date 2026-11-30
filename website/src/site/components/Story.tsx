@@ -33,7 +33,7 @@ export function Story() {
               </Reveal>
               <Reveal>
                 <h2 className="mt-5 font-display text-[2rem] leading-[1.08] text-bone sm:text-4xl md:text-5xl">
-                  An atelier built around you.
+                  We bring the atelier to your table.
                 </h2>
               </Reveal>
               <Reveal>

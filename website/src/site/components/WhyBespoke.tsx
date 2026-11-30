@@ -9,9 +9,25 @@ export function WhyBespoke() {
         <SectionHeading
           align="center"
           eyebrow="The Aurum standard"
-          title="Considered from first fitting to final delivery."
-          intro="A private process shaped around your measurements, cloth, occasion and schedule."
+          title="What we do — and what we don’t."
+          intro="Four commitments the house can keep: we come to you, we assess your cloth before we accept it, we give you estimates rather than promises, and we keep altering the garment after delivery."
         />
+
+        <figure className="relative mt-10 overflow-hidden border border-line sm:mt-14">
+          <img
+            src="/images/jacket-canvas-detail.jpg"
+            alt="Hand-padded canvas and pick stitching inside a jacket chest — illustrative construction detail"
+            loading="lazy"
+            decoding="async"
+            width={1536}
+            height={1024}
+            className="h-[46vw] max-h-[420px] w-full object-cover"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/75 to-transparent px-6 pb-6 pt-12 text-[13px] leading-relaxed text-body sm:px-8">
+            The chest canvas, pad-stitched by hand. It is the part of a jacket nobody sees, and the
+            part that decides how the garment still sits two years from now.
+          </figcaption>
+        </figure>
 
         <div className="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature) => {

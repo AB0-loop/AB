@@ -9,7 +9,7 @@ export function Suits() {
         <SectionHeading
           align="center"
           eyebrow="The Flagship"
-          title="The suit, perfected"
+          title="How an Aurum suit is built"
           intro={SUITS.intro}
         />
         {/* Construction details */}
@@ -18,7 +18,7 @@ export function Suits() {
             <div>
               <Eyebrow>What defines an Aurum Bespoke suit</Eyebrow>
               <h3 className="mt-5 font-display text-3xl text-bone sm:text-4xl">
-                Built, not just sewn.
+                The parts you never see decide the fit.
               </h3>
             </div>
           </Reveal>

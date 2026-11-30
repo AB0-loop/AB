@@ -42,9 +42,9 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
-            Bespoke suits, tuxedos, sherwanis, shirts and women&apos;s formalwear — cut to your
-            measurements, with private consultations and fittings at your home or office
-            across Bengaluru.
+            Suits, tuxedos, sherwanis, shirts and women&apos;s formalwear, cut from a pattern
+            drafted for one person. The cloth books come to your table, the measurements are
+            taken at your door, and the trial happens in your own mirror — across Bengaluru.
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row sm:items-center">

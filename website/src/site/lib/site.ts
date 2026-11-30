@@ -82,9 +82,9 @@ export const SITE_SECTIONS = [
  * a reference image, not an Aurum commission.
  */
 export const HERO_IMAGE = {
-  src: "/images/hero-bespoke-suit.jpg",
+  src: "/images/hero-cloth-shears.jpg",
   /** Narrower crop fetched by phones — roughly a third of the desktop bytes. */
-  srcMobile: "/images/hero-bespoke-suit-mobile.jpg",
+  srcMobile: "/images/hero-cloth-shears.jpg",
   alt: "Bespoke tailored suit on a mannequin beside a wearer in a striped suit — a reference for silhouette and cut",
 };
 
@@ -395,23 +395,23 @@ export type Feature = { icon: string; title: string; desc: string };
 export const FEATURES: Feature[] = [
   {
     icon: "home",
-    title: "Doorstep Consultation",
-    desc: "Private consultations and fittings can be arranged at your home or office across Bengaluru.",
+    title: "We Come to You, Twice",
+    desc: "A consultation with cloth books on your table, then a trial fitting in your own mirror. No showroom, no waiting rooms.",
   },
   {
     icon: "ruler",
-    title: "20+ Point Measurements",
-    desc: "Measurements account for body and posture, then guide the fit of your commission.",
+    title: "Measured, Not Sized",
+    desc: "Twenty-plus measurements, taken standing and moving, because posture decides the fit long before a size chart does.",
   },
   {
     icon: "fabric",
     title: "Your Fabric, Assessed",
-    desc: "Bring your own cloth or discuss sourcing. Every fabric is checked for weight, weave and quantity before it is cut.",
+    desc: "Bring your own cloth if you wish. We check its weight, weave and quantity first, and say plainly when it will not do the job.",
   },
   {
     icon: "refresh",
-    title: "Fitting & Alteration Support",
-    desc: "A trial fitting refines the garment, with alteration support available after delivery.",
+    title: "After Delivery",
+    desc: "Alteration support continues after delivery, and the date you are given is an estimate we work to, not a promise we hide behind.",
   },
 ];
 
