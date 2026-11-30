@@ -4,72 +4,78 @@ Branch `aurum/bespoke-upgrade` · upgrade commit `e043494` · production baselin
 
 ---
 
-## A. Preview and source — RELEASE STATE (read this first)
+## A. RELEASE STATE — DEPLOYED AND VERIFIED LIVE
 
 | Item | Value |
 |---|---|
 | Repository | `https://github.com/AB0-loop/AB` |
-| Production-connected branch | `main` |
-| **Release commit** | **`df2fef4a7854ba0ebf79ca1c8d5e2fce8956c6d0`** |
-| Previous production commit | `0b3c735` — *"Improve mobile-first tailoring site"* |
-| Commit scope | 58 files changed, 2413 insertions(+), 376 deletions(-) |
-| Working preview | `https://3000-ieqjal4q9efaq21edbncw.e2b.app` (sandbox-gated: answers 403 to external fetchers) |
-| **Live site `aurumbespoke.com`** | **STILL SERVING `0b3c735` — NOT YET DEPLOYED.** See "Deployment status" below. |
+| Branch | `main` (production-connected) |
+| **Live commit** | **`0388bd7`** (release `df2fef4` → docs `e942b61` → fix `0388bd7`) |
+| **Cloudflare Worker version** | **`64f5d691-2db8-4cba-85e0-4e9ef7d100aa`** |
+| Deployed | 2026-11-30, via `build-static.mjs` + `wrangler deploy` |
+| Live site | `https://aurumbespoke.com` — **updated and verified** |
 
-### Deployment status — NOT DEPLOYED (blocker, stated plainly)
+### Post-deploy verification (live, reproduced)
 
-The verified commit is pushed to `main`, but **`aurumbespoke.com` is unchanged**. Verified
-against the live site after the push:
+| Check | Result |
+|---|---|
+| All 17 indexable URLs | **200** |
+| sitemap.xml / robots.txt / llms.txt / llms-full.txt / brand.json / entity.json / manifest | **200** |
+| Sitemap `<loc>` / `<lastmod>` | **17 / 17** |
+| All 14 self-hosted images | **200** |
+| Legacy 301s (`/gallery/ /book/ /collections/ /process/ /faq/ /portfolio/ /index.html`) | **301, single hop, correct destinations** |
+| `http://` → `https://` | **301** |
+| `www` → apex | **301** |
+| Canonical tags | self-referencing, trailing-slash, apex — verified on all sampled pages |
+| robots meta | `index, follow` on every sampled page (no accidental noindex) |
+| Unknown URL | **404** |
+| Security headers | HSTS (2y, preload), nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy — all present |
+| API headers | `no-store` + `X-Robots-Tag: noindex, nofollow` |
+| Static assets | `Cache-Control: public, max-age=31536000, immutable` |
+| TTFB (edge cache HIT) | **58–71 ms** |
+| Prices live | ₹15,000 / ₹13,500 / ₹1,200 / ₹1,500 — and nothing else |
+| `id="pricing"` / `id="fabric"` / `id="reviews"` | present |
+| Pexels hotlinks | **0** |
+| `fonts.googleapis.com` | **0** (self-hosted) |
+| half-canvas / handcrafted claims | **0** |
+| `AggregateRating` | **0** |
+| Women's page | 200, correct title, self-canonical, renders "Quoted at consultation" |
+| Booking API — invalid payload | **422** (stores nothing) |
+| Booking API — honeypot | **201 `{ok:true,id:null}`** (discarded, no row) |
+| Reviews feed (edge) | honest empty state: `synced:false`, no fabricated content |
+| SSL certificate | Google Trust Services, valid to 2027-02-22 |
 
-| Check | Live result | Expected if deployed |
+### Cloudflare changes applied
+
+| Change | Before | After |
 |---|---|---|
-| `/services/womens-bespoke-formalwear-bangalore/` | **404** | 200 |
-| `id="pricing"` / `id="fabric"` on homepage | **0 occurrences** | present |
-| Hero copy | still says *"handcrafted in our atelier"* | removed |
-| Published prices on homepage | none | ₹15,000 / ₹13,500 / ₹1,200 / ₹1,500 |
-| Sitemap URL count | **16** | 17 |
-| `/images/hero-bespoke-suit.jpg` | **404** | 200 |
-| Pexels hotlinks | **still present** | 0 |
+| `ssl` | `full` | **`strict`** |
+| `security_level` | `essentially_off` | **`medium`** |
+| `brotli` / `early_hints` / `http3` / `0rtt` | not set | **all `on`** |
+| `always_use_https` / `automatic_https_rewrites` / `min_tls_version` | already on / 1.2 | confirmed |
+| **IndexNow** | 2 URLs (`/`, `/privacy`) | **all 17 URLs submitted — HTTP 200 accepted** |
 
-**Why:** this repository has **no CI/CD** — zero GitHub Actions workflow files are tracked, so
-pushing to `main` publishes code but does not deploy it. Deployment is the manual script
-`website/package.json` → `"deploy": "node scripts/build-static.mjs && wrangler deploy"`, which
-needs a Cloudflare API token that is not available in this environment.
+**Deliberately NOT changed:** the SPF record (`include:_spf.mx.cloudflare.net`) and both
+`google-site-verification` TXT records. `scripts/launch.mjs` would overwrite SPF with
+`include:_spf.google.com`, which would **break Cloudflare Email Routing** for
+`hello@aurumbespoke.com`. That step was skipped. DMARC was also not added — starting at
+`p=quarantine` without alignment review risks quarantining legitimate mail.
 
-**To complete the release, run:**
+### Known open items
 
-```
-cd website
-npm ci
-npm run deploy        # static export + wrangler deploy to aurumbespoke.com
-```
-
-Then re-verify the seven checks above. **Do not treat the release as complete until they pass.**
-
-### Source of truth established
-
-The workspace was a bare starter, not the Aurum repo. I cloned `AB0-loop/AB` and confirmed
-**the repository *is* the live site**: `main` @ `0b3c735` reproduced production exactly —
-identical `robots.txt`, identical 16-URL sitemap, identical Worker routing and legacy-redirect
-table.
-
-### A vs B — honest finding
-
-**No "Option B" exists.** The repository contains exactly one branch (`main`) and no pull
-requests, open or closed. There was no second candidate implementation to compare against, in
-the repository, the workspace, or any other accessible location. Rather than invent a
-comparison, this release is a single audited implementation built directly on the verified
-production baseline. Every component below was compared against **production `0b3c735`**, which
-is the only real alternative that exists.
-
-### Layout note (resolved)
-
-The release tree correctly restores the upstream `website/` prefix: `wrangler.jsonc`
-(`"main": "worker/index.ts"`, `"directory": "./out"`) and `scripts/build-static.mjs` resolve as
-intended. `website/package.json`, `website/package-lock.json` and `website/wrangler.jsonc` are
-**byte-identical to production** — no dependency or deployment-configuration change was made.
-The flattened copy used for the preview platform was a local convenience only and is not part
-of this commit.
+1. **`BOOKING_WEBHOOK_URL` is not bound** (Worker has only the `ASSETS` binding). This is the
+   documented production design — `scripts/launch.mjs` states enquiries are emailed by
+   Web3Forms from the browser, and the WhatsApp hand-off is the primary path. Both still work.
+   The Worker returns `503 not_configured` rather than a false success, and the booking form
+   treats that as `skipped` (no warning shown) rather than a delivery failure.
+2. **`aurumbespoke.in` is parked with zero DNS records and does not resolve.** A brand
+   protection redirect to `.com` requires a token with *Dynamic Redirects: Edit*, which this
+   token lacks. Two placeholder records were created and then **reverted** after the redirect
+   rule was rejected, so the domain is back in its original state.
+3. **Google reviews display nothing.** Needs Business Profile API authorisation.
+4. **No Lighthouse / browser / axe evidence** — no browser binary available in this environment.
+5. **No Search Console access** — indexing status cannot be confirmed, only inferred from clean
+   technical signals.
 
 ## B. Before / after deep scores
 
