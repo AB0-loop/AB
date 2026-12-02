@@ -510,7 +510,7 @@ export function Booking() {
                     to the atelier and recorded so we can manage your request — see our{" "}
                     {/* New tab on purpose: keeps the visitor's entered details on this page. */}
                     <a
-                      href="/privacy"
+                      href="/privacy/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-gold-2"

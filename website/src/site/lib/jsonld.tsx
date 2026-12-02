@@ -147,7 +147,7 @@ function graph() {
         name: `${CONFIG.brand} — ${CONFIG.tagline}`,
         isPartOf: { "@id": SITE_ID },
         about: { "@id": ORG_ID },
-        primaryImageOfPage: `${CONFIG.websiteUrl}/images/hero-bespoke-suit.jpg`,
+        primaryImageOfPage: `${CONFIG.websiteUrl}/images/hero-cloth-shears.jpg`,
       },
       {
         "@type": "FAQPage",

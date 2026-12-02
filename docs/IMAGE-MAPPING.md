@@ -75,3 +75,21 @@ Open Graph and Twitter metadata (card upgraded to `summary_large_image`). Owned 
   trade established search equity for aesthetics. Project rules forbid unnecessarily
   modifying existing URLs.
 - Pinterest-approved category imagery: blocked on rights, section A.
+
+## E. Pinterest API key check (2026-11-30)
+
+The supplied Pinterest API key authenticates only against the Pinterest sandbox API
+(`api-sandbox.pinterest.com`), where the account is an empty test account: 0 boards, 0 pins.
+The production API (`api.pinterest.com`) rejects it with 401. It therefore gives access to no
+boards, pins or images. A production token would expose the account's saved pins and their
+source links, but API access does not transfer the copyright of pins saved from other creators.
+
+## F. Further image corrections
+
+| File | Change | Source | Licence |
+|---|---|---|---|
+| images/sherwani.jpg | Was a sherwani on a hanger carrying another label's tag; now an embroidered placket close-up | Pexels 3817068 (Shashank Sharma) | Pexels License |
+| images/blazer-jacket-front.jpg | New: jacket front with peak lapel, for "Blazers, Trousers & Waistcoats" | Pexels 6213709 (Vladimir Gladkov) | Pexels License |
+| images/hero-cloth-shears.jpg, images/jacket-canvas-detail.jpg | Generated art direction (cloth still life; canvas detail), labelled illustrative | Generated for Aurum Bespoke | Owned |
+
+All ten category cards on the homepage now show a topic image.

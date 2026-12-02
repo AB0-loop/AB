@@ -124,7 +124,7 @@ export default async function LocationPage({ params }: Props) {
         intro={place.intro}
         actions={
           <>
-            <Button href={`/booking?city=${encodeURIComponent(place.name)}`}>Arrange a fitting</Button>
+            <Button href={`/booking/?city=${encodeURIComponent(place.name)}`}>Arrange a fitting</Button>
             <Button
               href={whatsappLink(`Hello Aurum Bespoke, I'd like an appointment in ${place.name}.`)}
               variant="ghost"
@@ -210,7 +210,7 @@ export default async function LocationPage({ params }: Props) {
             <a href={CONFIG.phoneHref} className="mt-6 block text-gold hover:text-gold-2">
               {CONFIG.phoneDisplay}
             </a>
-            <Button href="/booking" className="mt-8 w-full">
+            <Button href="/booking/" className="mt-8 w-full">
               Book consultation
             </Button>
           </aside>

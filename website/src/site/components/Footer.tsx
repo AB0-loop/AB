@@ -49,12 +49,12 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/about" className="text-[14px] text-body transition-colors hover:text-gold">
+                <Link href="/about/" className="text-[14px] text-body transition-colors hover:text-gold">
                   About the atelier
                 </Link>
               </li>
               <li>
-                <Link href="/booking" className="text-[14px] text-body transition-colors hover:text-gold">
+                <Link href="/booking/" className="text-[14px] text-body transition-colors hover:text-gold">
                   Book consultation
                 </Link>
               </li>
@@ -115,7 +115,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="mt-1 inline-block border border-gold/30 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
                 >
                   Contact page
@@ -130,7 +130,7 @@ export function Footer() {
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center text-[12px] text-mute sm:flex-row sm:text-left">
           <p>
             © {year} {CONFIG.brand}. All rights reserved. ·{" "}
-            <a href="/privacy" className="transition-colors hover:text-gold">
+            <a href="/privacy/" className="transition-colors hover:text-gold">
               Privacy
             </a>{" "}
             · Founded by{" "}

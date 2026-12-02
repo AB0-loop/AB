@@ -131,7 +131,7 @@ export default function ContactPage() {
             >
               Google profile ↗
             </a>
-            <Button href="/booking" className="mt-4 w-full">
+            <Button href="/booking/" className="mt-4 w-full">
               Booking form
             </Button>
           </aside>

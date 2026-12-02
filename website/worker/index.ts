@@ -285,6 +285,23 @@ const handler = {
       });
     }
 
+    // Page URLs are canonical with a trailing slash. The asset server answers a
+    // missing slash with a temporary 307, which search engines treat as "may
+    // change". Issue the permanent redirect here instead, in a single hop.
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      url.pathname !== "/" &&
+      !url.pathname.endsWith("/") &&
+      !/\.[a-z0-9]{1,12}$/i.test(url.pathname) &&
+      !url.pathname.startsWith("/_next/") &&
+      !url.pathname.startsWith("/api/") &&
+      !url.pathname.startsWith("/.well-known/")
+    ) {
+      const destination = new URL(url.toString());
+      destination.pathname = `${url.pathname}/`;
+      return Response.redirect(destination.toString(), 301);
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);

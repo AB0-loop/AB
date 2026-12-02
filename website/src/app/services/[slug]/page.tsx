@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: Props) {
         intro={item.lead}
         actions={
           <>
-            <Button href={`/booking?requirement=${encodeURIComponent(item.name)}`}>Book consultation</Button>
+            <Button href={`/booking/?requirement=${encodeURIComponent(item.name)}`}>Book consultation</Button>
             <Button href={whatsappLink(`Hello Aurum Bespoke, I'd like to discuss ${item.name}.`)} variant="ghost">
               Ask on WhatsApp
             </Button>
@@ -201,7 +201,7 @@ export default async function ServicePage({ params }: Props) {
                 Bangalore fabric guide
               </Link>
               , or{" "}
-              <Link href="/about" className="text-gold hover:text-gold-2">
+              <Link href="/about/" className="text-gold hover:text-gold-2">
                 the atelier story
               </Link>
               .
@@ -233,7 +233,7 @@ export default async function ServicePage({ params }: Props) {
               <br />
               {CONFIG.email}
             </p>
-            <Button href="/booking" className="mt-8 w-full">
+            <Button href="/booking/" className="mt-8 w-full">
               Request appointment
             </Button>
           </aside>

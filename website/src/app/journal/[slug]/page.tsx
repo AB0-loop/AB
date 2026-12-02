@@ -92,7 +92,7 @@ export default async function JournalPage({ params }: Props) {
             <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">Speak to Aurum Bespoke</h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
               For advice tied to your own commission,{" "}
-              <Link href="/booking" className="text-gold hover:text-gold-2">
+              <Link href="/booking/" className="text-gold hover:text-gold-2">
                 book a private consultation
               </Link>
               , review{" "}
@@ -100,7 +100,7 @@ export default async function JournalPage({ params }: Props) {
                 bespoke suits in Bangalore
               </Link>
               , or read{" "}
-              <Link href="/about" className="text-gold hover:text-gold-2">
+              <Link href="/about/" className="text-gold hover:text-gold-2">
                 about the atelier and its process
               </Link>
               .

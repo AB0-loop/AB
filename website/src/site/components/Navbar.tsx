@@ -15,8 +15,26 @@ const EXTRA_LINKS = [
   },
   { label: "Services", href: "/services/bespoke-suits-bangalore" },
   { label: "Journal", href: "/journal/bespoke-vs-made-to-measure" },
-  { label: "Contact", href: "/contact" },
 ] as const;
+
+/**
+ * Desktop header row.
+ *
+ * Beside the logo and the Book Consultation button the container leaves about
+ * 640px for links, so the row carries seven short labels and nothing wraps.
+ * "Home" is the logo. "Services" and the full "Women's Formalwear" label stay
+ * in the menu overlay and the footer, so every sitewide link is still in the
+ * HTML on every page.
+ */
+const DESKTOP_LINKS: { label: string; href: string }[] = [
+  ...NAV.filter((item) => item.href !== "#home" && item.href !== "#contact").map((item) => ({
+    label: item.label,
+    href: item.href,
+  })),
+  { label: "Women's", href: "/services/womens-bespoke-formalwear-bangalore/" },
+  { label: "Journal", href: "/journal/bespoke-vs-made-to-measure/" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -113,20 +131,20 @@ export function Navbar() {
             : "border-b border-transparent bg-gradient-to-b from-black/60 to-transparent"
         )}
       >
-        <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between px-6 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-12">
           <Logo />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-9" aria-label="Primary">
-            {NAV.map((item) => {
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
+            {DESKTOP_LINKS.map((item) => {
               const isActive = active === item.href;
               return (
                 <a
-                  key={item.href}
+                  key={item.label}
                   href={item.href.startsWith("#") ? `/${item.href}` : item.href}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
+                    "relative whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
                     "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300",
                     isActive
                       ? "text-gold after:w-full"
@@ -137,26 +155,10 @@ export function Navbar() {
                 </a>
               );
             })}
-            {EXTRA_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative text-[12px] font-medium uppercase tracking-[0.18em] text-body transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:text-bone hover:after:w-full"
-              >
-                {item.label}
-              </Link>
-            ))}
           </nav>
 
-          <div className="hidden items-center gap-4 lg:flex xl:gap-5">
-            <a
-              href={CONFIG.phoneHref}
-              className="hidden items-center gap-2 text-[12px] tracking-wide text-body transition-colors hover:text-gold xl:flex"
-            >
-              <Phone className="h-4 w-4 text-gold" />
-              {CONFIG.phoneDisplay}
-            </a>
-            <Button href="/booking" className="px-5 py-3 xl:px-6">
+          <div className="hidden items-center xl:flex">
+            <Button href="/booking/" className="whitespace-nowrap px-5 py-3 xl:px-6">
               Book Consultation
             </Button>
           </div>
@@ -169,7 +171,7 @@ export function Navbar() {
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:hidden"
+            className="grid h-11 w-11 place-items-center border border-gold/30 text-gold transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold xl:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -184,7 +186,7 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Site menu"
         className={cn(
-          "fixed inset-0 z-50 flex-col bg-ink lg:hidden",
+          "fixed inset-0 z-50 flex-col bg-ink xl:hidden",
           open ? "flex" : "hidden"
         )}
       >
@@ -223,7 +225,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link
-            href="/booking"
+            href="/booking/"
             onClick={() => setOpen(false)}
             className="mt-4 inline-flex min-h-[52px] items-center justify-center border border-gold px-6 font-display text-2xl text-gold transition-colors hover:bg-gold hover:text-ink sm:text-3xl"
           >

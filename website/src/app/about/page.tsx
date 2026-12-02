@@ -29,7 +29,7 @@ export default function AboutPage() {
         intro={`An appointment-only house for bespoke menswear, founded by ${CONFIG.founder} with ${CONFIG.coFounder}, serving clients across Bengaluru.`}
         actions={
           <>
-            <Button href="/booking">Book a consultation</Button>
+            <Button href="/booking/">Book a consultation</Button>
             <Button href="/services/bespoke-suits-bangalore" variant="ghost">
               Explore bespoke suits
             </Button>

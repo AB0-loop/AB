@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import {
+  COLLECTIONS,
   CONFIG,
+  HERO_IMAGE,
   JOURNAL_PAGES,
   LOCATION_PAGES,
   SERVICE_PAGES,
@@ -13,6 +15,11 @@ export const dynamic = "force-static";
  * sitemap reflects when the site was actually last generated.
  */
 const BUILD_TIME = new Date().toISOString();
+
+/** Images that render on the homepage, listed so image search can discover them. */
+const HOME_IMAGES = Array.from(
+  new Set([HERO_IMAGE.src, ...COLLECTIONS.map((c) => c.image), "/images/jacket-canvas-detail.jpg"]),
+).map((src) => `${CONFIG.websiteUrl}${src}`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixed = [
@@ -40,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: item.priority,
       changeFrequency: item.changeFrequency,
       ...modified(item.path),
+      ...(item.path === "/" ? { images: HOME_IMAGES } : {}),
     })),
     ...SERVICE_PAGES.map((item) => ({
       url: `${CONFIG.websiteUrl}/services/${item.slug}/`,

@@ -269,7 +269,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Classic sherwanis with the embroidery and detailing planned around your ceremony, cut to a modern fit.",
     image: "/images/sherwani.jpg",
-    alt: "Groom wearing an ivory sherwani with a red dupatta — reference for bespoke occasionwear",
+    alt: "Embroidered ivory sherwani placket with covered buttons and bead necklaces — reference for bespoke sherwanis",
     priceFrom: 13500,
     timelineDays: 15,
     href: "/services/wedding-suits-bangalore/",
@@ -311,8 +311,8 @@ export const COLLECTIONS: Collection[] = [
     tagline: "The separates",
     blurb:
       "Tailored blazers, trousers and waistcoats that work with what you already own — built as separates, not an afterthought.",
-    image: "/images/fabric-detail.jpg",
-    alt: "Close-up of a checked suit cuff and button — reference for tailored separates and cloth detail",
+    image: "/images/blazer-jacket-front.jpg",
+    alt: "Jacket front with a peak lapel on a dress form — reference for tailored blazers and separates",
   },
   {
     id: "corporate-tailoring",
@@ -435,7 +435,7 @@ export const PORTFOLIO: PortfolioItem[] = [
   { id: "p1", title: "The Grey Three-Piece", category: "Business", tall: true, image: "/images/business-suit.jpg", alt: "Reference: a grey three-piece suit on a dress form" },
   { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: a groom in an ivory ceremony sherwani with a safa" },
   { id: "p3", title: "Black-Tie Tuxedo", category: "Evening", tall: true, image: "/images/tuxedo.jpg", alt: "Reference: a black tuxedo with satin lapel detailing for formal evenings" },
-  { id: "p4", title: "Classic Sherwani", category: "Ethnic", image: "/images/sherwani.jpg", alt: "Reference: an ivory sherwani with dupatta for wedding ceremonies" },
+  { id: "p4", title: "Classic Sherwani", category: "Ethnic", image: "/images/sherwani.jpg", alt: "Reference: an embroidered ivory sherwani placket at close range" },
   { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a black bandhgala suit with a closed collar and pocket square" },
   { id: "p6", title: "Festive Kurta", category: "Ethnic", image: "/images/kurta.jpg", alt: "Reference: a beige traditional kurta for festive and daytime occasions" },
   { id: "p7", title: "Cloth & Cuff Detail", category: "Cloth", tall: true, image: "/images/fabric-detail.jpg", alt: "Reference: close-up of a checked wool cloth and sleeve cuff button" },
