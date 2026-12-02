@@ -55,7 +55,7 @@ as references, never as Aurum Bespoke's own commissions.
 |---|---|---|---|---|---|
 | images/business-suit.jpg | Man with ID lanyard, white backdrop | Grey three-piece suit on a dress form | Pexels 13673656 (Tran Quoc Bao) | Pexels License | Collections "Business Suits", portfolio |
 | images/wedding-suit.jpg | Man through a door marked "GOAT" | Groom in ivory ceremony sherwani with safa | Pexels 12730010 (Aman Ajimal) | Pexels License | Collections "Wedding Suits", portfolio |
-| images/tailored-shirt.jpg | Man in waistcoat during a fitting | White shirt collar and cuff being buttoned | Pexels 7695514 (SAULO LEITE) | Pexels License | Collections "Shirts" |
+| images/tailored-shirt.jpg | Man in waistcoat during a fitting | Man in a white dress shirt adjusting the collar, cuffs turned back | Pexels 37825460 (creator name not recorded) | Pexels License | Collections "Shirts" |
 | images/corporate-wardrobe.jpg | Two men posing, one holding a camera | Hospitality uniform jacket, gold braid | Pexels 5371564 (cottonbro studio) | Pexels License | Collections "Corporate Tailoring" |
 
 Labels and alt text were updated to describe the new content accurately.
@@ -93,3 +93,6 @@ source links, but API access does not transfer the copyright of pins saved from 
 | images/hero-cloth-shears.jpg, images/jacket-canvas-detail.jpg | Generated art direction (cloth still life; canvas detail), labelled illustrative | Generated for Aurum Bespoke | Owned |
 
 All ten category cards on the homepage now show a topic image.
+
+Correction (2026-11-30): the Shirts row above previously named Pexels 7695514. That photo was
+shortlisted but never used; the file on the site is Pexels 37825460.
