@@ -563,7 +563,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Made-to-Measure",
     short: "Personalised shirts and tailored garments adjusted to your measurements, preferences and intended use. Shirts from ₹1,200.",
     title: "Made-to-Measure Tailoring in Bangalore",
-    description: "Explore made-to-measure tailoring in Bangalore with doorstep measurements, fabric assessment and a fit refined for your work, travel and daily wardrobe. Shirts from ₹1,200.",
+    description: "Made-to-measure shirts and tailoring in Bangalore, measured at your home or office. Shirts from ₹1,200.",
     eyebrow: "Precision for daily wear",
     lead: "Made-to-measure adapts a proven base pattern using your measurements and fit preferences. It is an efficient route to consistent shirts, trousers and tailored staples without relying on retail sizing.",
     includes: [
@@ -649,7 +649,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Women's Bespoke Formalwear",
     short: "Bespoke women's suits, tailored blazers, trousers and formal separates, measured and fitted with the same rigour as our menswear.",
     title: "Women's Bespoke Formal Wear in Bangalore",
-    description: "Commission bespoke women's formalwear in Bangalore — tailored suits, blazers, trousers and formal separates, with private home or office consultations and fittings.",
+    description: "Women's bespoke formalwear in Bangalore: tailored suits, blazers, trousers and separates, fitted at home or office.",
     eyebrow: "The same discipline, cut for her",
     lead: "A tailored jacket that actually follows the shoulder, a trouser that breaks exactly where it should, a suit that holds its line through a full working day. Women's formal tailoring asks the same questions of posture, proportion and cloth that menswear does — and deserves the same answers.",
     includes: [

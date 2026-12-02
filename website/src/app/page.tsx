@@ -10,6 +10,7 @@ import { Portfolio } from "@/site/components/Portfolio";
 import { Reviews } from "@/site/components/Reviews";
 import { Process } from "@/site/components/Process";
 import { FAQSection } from "@/site/components/FAQ";
+import { FAQ } from "@/site/lib/site";
 import { Booking } from "@/site/components/Booking";
 import { Contact } from "@/site/components/Contact";
 import { Footer } from "@/site/components/Footer";
@@ -45,6 +46,20 @@ export default function HomePage() {
         <Process />
         <Reviews />
         <FAQSection />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: FAQ.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <Booking />
         <Contact />
       </main>

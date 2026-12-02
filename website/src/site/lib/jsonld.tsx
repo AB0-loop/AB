@@ -66,7 +66,7 @@ function graph() {
         areaServed: [
           { "@type": "City", name: "Bengaluru" },
           { "@type": "State", name: "Karnataka" },
-          ...SERVICE_AREAS.map((a) => ({ "@type": "Place", name: a })),
+          ...SERVICE_AREAS.map((a) => ({ "@type": "Place", name: a }))
         ],
         openingHoursSpecification: [
           {
@@ -74,7 +74,7 @@ function graph() {
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             opens: "10:00",
             closes: "20:00",
-          },
+          }
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -101,7 +101,7 @@ function graph() {
         hasOfferCatalogNote: undefined,
         sameAs: [
           CONFIG.googleBusinessProfile,
-          ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href),
+          ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href)
         ],
         hasMap: CONFIG.googleBusinessProfile,
         paymentAccepted: "Cash, UPI, Bank Transfer, Card",
@@ -113,7 +113,7 @@ function graph() {
           "Women's bespoke formalwear",
           "Suit construction",
           "Wedding tailoring",
-          "Corporate wardrobe programmes",
+          "Corporate wardrobe programmes"
         ],
       },
       {
@@ -150,16 +150,6 @@ function graph() {
         primaryImageOfPage: `${CONFIG.websiteUrl}/images/hero-bespoke-suit.jpg`,
       },
       {
-        "@type": "FAQPage",
-        "@id": `${CONFIG.websiteUrl}/#faq`,
-        // Only questions that are visibly answered in the on-page FAQ accordion.
-        mainEntity: FAQ.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-      {
         "@type": "Service",
         "@id": `${CONFIG.websiteUrl}/#service`,
         serviceType: "Bespoke tailoring with home & office consultation",
@@ -175,9 +165,9 @@ function graph() {
         "@type": "BreadcrumbList",
         "@id": `${CONFIG.websiteUrl}/#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: CONFIG.websiteUrl },
+          { "@type": "ListItem", position: 1, name: "Home", item: CONFIG.websiteUrl }
         ],
-      },
+      }
     ],
   };
 }
