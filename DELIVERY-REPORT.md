@@ -1,3 +1,79 @@
+# AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, final audit & correction)
+
+> This section is the current delivery record. The original report below is
+> retained as history.
+
+## Status
+
+- **Preview (externally verified):** https://aurum-bespoke-preview.aurumbespoke0.workers.dev
+  (Cloudflare Worker `aurum-bespoke-preview`, same static export + Worker code as
+  production; version `c2f4a934-e376-4c18-a3b4-56544f620de9`). All 17 canonical
+  routes, images, APIs and redirects verified by external HTTP checks.
+- **Production:** NOT deployed. Requires owner approval; deploy via the existing
+  `npm run launch` flow from `website/`.
+- **Branch:** `main`.
+
+## Corrections in this change set
+
+1. **Images (12 of 17 replaced/removed):** every image inspected at full
+   resolution. 9 carried visible faces (incl. the old hero, which was also an
+   unreferenced orphan — deleted), 2 were AI-generated, 1 had a partial face.
+   All replaced with verified Pexels-licensed photography (garment-only or
+   hands-only shots, no faces, no watermarks). 5 compliant images retained.
+   Register: `docs/IMAGE-MAPPING.md` §G.
+2. **Contact email:** `hello@aurumbespoke.com` → `hello@aurumbespokeofficial.com`
+   in `CONFIG` (single source), the bookings API error, the Worker error and
+   `scripts/launch.mjs` (`BOOKING_NOTIFY_EMAIL` default).
+3. **Positioning:** "appointment-only menswear service/house" → "tailoring
+   house" in Story + About (women's formalwear is offered; titles/keywords
+   unchanged for SEO preservation).
+4. **Worker:** `SITE_ORIGIN` now a Worker var (production default unchanged) so
+   preview deployments can exercise the booking endpoint.
+5. **Dependencies:** `next` 16.2.6 → 16.5.1, `postcss` → 8.5.34, plus
+   `npm audit fix` (non-breaking). Audit: 24 → 4 moderate (dev-only
+   esbuild/drizzle-kit; fix requires a breaking downgrade — documented, skipped).
+6. **Alt text / captions** rewritten to describe the replacement images
+   accurately (incl. the stale hero alt and the canvas caption).
+
+## Preserved (verified, not rebuilt)
+
+Next.js 16 + React 19 + Tailwind v4 + Cloudflare Worker (static export) +
+Drizzle/PostgreSQL (Node path) — the original architecture, unchanged. All 17
+canonical URLs, canonicals, sitemap, robots, llms.txt, JSON-LD, legacy
+redirects, Web3Forms + WhatsApp booking paths, honest reviews fallback
+(no review text until the Business Profile mirror syncs), prices
+(₹15,000/₹13,500/₹13,500/₹1,200/₹1,500) and timelines (15/30/15/15/10/30)
+re-verified against the live site. Kaketsugi remains "not offered" per the
+published business position — flagged for owner confirmation.
+
+## Email (Cloudflare) — owner actions required
+
+- Verified via API: `aurumbespoke.com` has Email Routing MX records
+  (`route1/2/3.mx.cloudflare.net`), SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`,
+  DKIM `cf2024-1._domainkey`, and two Google Search Console TXT records. No
+  DMARC record exists (recommend adding `v=DMARC1; p=none;`).
+- The provided API token lacks Email Routing permissions and zone-create
+  permission, and `aurumbespokeofficial.com` is not a zone in the account, so
+  the routing change cannot be applied via this token. Owner must: add
+  `aurumbespokeofficial.com` to Cloudflare (or point its nameservers), enable
+  Email Routing, create custom address `hello@aurumbespokeofficial.com`, and
+  verify the destination mailbox (Cloudflare emails a confirmation link).
+- Web3Forms notification recipient must be updated to the new address in the
+  Web3Forms dashboard (account-side setting; not in code).
+- End-to-end email test pending the above (no SMTP service available here).
+
+## Validation evidence
+
+`npm run typecheck` clean · `npm run build:static` clean (17 routes + crawl
+files) · external preview sweep: 17/17 routes 200, unknown route 404,
+`/api/health` ok, `/api/reviews` honest-empty, `/api/bookings` 503
+`not_configured` (preview origin) / 403 (foreign origin) / 422 (invalid),
+13/13 images 200, sitemap 17 URLs, canonicals → aurumbespoke.com, 301
+trailing-slash + legacy redirects, security headers present, `/thank-you`
+noindex.
+
+---
+
 # Aurum Bespoke — Upgrade Delivery Report
 
 Branch `aurum/bespoke-upgrade` · upgrade commit `e043494` · production baseline `0b3c735`

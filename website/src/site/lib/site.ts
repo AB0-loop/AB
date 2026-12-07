@@ -24,8 +24,8 @@ export const CONFIG = {
   phoneDisplay: "+91 81238 94565",
   phoneHref: "tel:+918123894565",
   whatsappNumber: "918123894565",
-  email: "hello@aurumbespoke.com",
-  emailHref: "mailto:hello@aurumbespoke.com",
+  email: "hello@aurumbespokeofficial.com",
+  emailHref: "mailto:hello@aurumbespokeofficial.com",
   // Bookings post to our own endpoint, which stores them and emails the atelier.
   formEndpoint: "/api/bookings",
   city: "Bengaluru, Karnataka",
@@ -84,8 +84,8 @@ export const SITE_SECTIONS = [
 export const HERO_IMAGE = {
   src: "/images/hero-cloth-shears.jpg",
   /** Narrower crop fetched by phones — roughly a third of the desktop bytes. */
-  srcMobile: "/images/hero-cloth-shears.jpg",
-  alt: "Bespoke tailored suit on a mannequin beside a wearer in a striped suit — a reference for silhouette and cut",
+  srcMobile: "/images/hero-cloth-shears-mobile.jpg",
+  alt: "Hands cutting black suiting cloth with tailor’s shears along chalk pattern lines — licensed reference photograph",
 };
 
 /* ------------------------------------------------------------------ */
@@ -246,7 +246,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
     image: "/images/wedding-suit.jpg",
-    alt: "Groom in an ivory ceremony sherwani with a safa — reference for wedding and ceremonial tailoring",
+    alt: "Embroidered sherwani hanging against the sky — reference for wedding and ceremonial tailoring",
     timelineDays: 30,
     href: "/services/wedding-suits-bangalore/",
   },
@@ -257,7 +257,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Black-tie eveningwear with satin lapels and a quiet, commanding silhouette, built for receptions and formal dinners.",
     image: "/images/tuxedo.jpg",
-    alt: "Man adjusting a black tie tuxedo jacket — reference for bespoke eveningwear",
+    alt: "Black tuxedo with bow tie on a dress form — reference for bespoke eveningwear",
     priceFrom: 13500,
     timelineDays: 15,
     href: "/services/wedding-suits-bangalore/",
@@ -281,7 +281,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Bandhgala, Jodhpuri and Nehru jackets — structured, closed-collar formalwear for ceremonies and formal Indian occasions.",
     image: "/images/bandhgala.jpg",
-    alt: "Man wearing a black bandhgala suit with a red pocket square — reference for a Jodhpuri commission",
+    alt: "Gold embroidered Jodhpuri sherwani with a maroon dupatta — reference for a bandhgala commission",
   },
   {
     id: "shirts",
@@ -290,7 +290,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Made-to-measure shirts with a collar, cuff and drape that are yours alone, recorded for repeat orders.",
     image: "/images/tailored-shirt.jpg",
-    alt: "White dress shirt collar and cuff being buttoned — reference for bespoke shirting",
+    alt: "White dress shirt on a hanger — reference for bespoke shirting",
     priceFrom: 1200,
     timelineDays: 10,
     href: "/services/made-to-measure-bangalore/",
@@ -302,7 +302,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Kurtas, achkans and ethnic tailoring for festive days, intimate celebrations and long ceremonies.",
     image: "/images/kurta.jpg",
-    alt: "Man wearing a beige traditional kurta — reference for bespoke ethnic tailoring",
+    alt: "Embroidered kurta hanging outdoors — reference for bespoke ethnic tailoring",
     priceFrom: 1500,
   },
   {
@@ -321,7 +321,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Unified, branded wardrobes tailored for teams, hotels and premium establishments — repeatable and consistent.",
     image: "/images/corporate-wardrobe.jpg",
-    alt: "Hospitality uniform jacket with gold braid and covered buttons — reference for a coordinated corporate wardrobe programme",
+    alt: "Coordinated suits on hangers — reference for a corporate wardrobe programme",
     href: "/services/corporate-wardrobe-bangalore/",
   },
   {
@@ -331,7 +331,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Bespoke women's suits, tailored blazers and formal separates — measured and fitted with the same rigour as our menswear.",
     image: "/images/womens-bespoke-suit.jpg",
-    alt: "Woman wearing a tailored formal suit — reference for a bespoke women's formalwear commission",
+    alt: "Tailored blazer on a dress form — reference for a bespoke women's formalwear commission",
     href: "/services/womens-bespoke-formalwear-bangalore/",
   },
 ];
@@ -433,13 +433,13 @@ export type PortfolioItem = {
 
 export const PORTFOLIO: PortfolioItem[] = [
   { id: "p1", title: "The Grey Three-Piece", category: "Business", tall: true, image: "/images/business-suit.jpg", alt: "Reference: a grey three-piece suit on a dress form" },
-  { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: a groom in an ivory ceremony sherwani with a safa" },
-  { id: "p3", title: "Black-Tie Tuxedo", category: "Evening", tall: true, image: "/images/tuxedo.jpg", alt: "Reference: a black tuxedo with satin lapel detailing for formal evenings" },
+  { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: an embroidered sherwani hanging against the sky" },
+  { id: "p3", title: "Black-Tie Tuxedo", category: "Evening", tall: true, image: "/images/tuxedo.jpg", alt: "Reference: a black tuxedo with bow tie on a dress form" },
   { id: "p4", title: "Classic Sherwani", category: "Ethnic", image: "/images/sherwani.jpg", alt: "Reference: an embroidered ivory sherwani placket at close range" },
-  { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a black bandhgala suit with a closed collar and pocket square" },
-  { id: "p6", title: "Festive Kurta", category: "Ethnic", image: "/images/kurta.jpg", alt: "Reference: a beige traditional kurta for festive and daytime occasions" },
+  { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a gold embroidered Jodhpuri sherwani with a maroon dupatta" },
+  { id: "p6", title: "Festive Kurta", category: "Ethnic", image: "/images/kurta.jpg", alt: "Reference: an embroidered kurta hanging outdoors" },
   { id: "p7", title: "Cloth & Cuff Detail", category: "Cloth", tall: true, image: "/images/fabric-detail.jpg", alt: "Reference: close-up of a checked wool cloth and sleeve cuff button" },
-  { id: "p8", title: "Pattern & Cutting", category: "Cloth", image: "/images/tailoring-atelier.jpg", alt: "Reference: a tailor tracing a pattern onto dark cloth before cutting" },
+  { id: "p8", title: "Pattern & Cutting", category: "Cloth", image: "/images/tailoring-atelier.jpg", alt: "Reference: fabric rolls and paper patterns in a tailor's atelier" },
 ];
 
 export const PORTFOLIO_NOTES: Record<string, string> = {

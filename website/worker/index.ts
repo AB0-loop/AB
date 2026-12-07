@@ -24,6 +24,8 @@
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   BOOKING_WEBHOOK_URL?: string;
+  /** Canonical origin for the booking endpoint's origin check (preview override). */
+  SITE_ORIGIN?: string;
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -34,7 +36,13 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
 };
 
-const SITE_ORIGIN = "https://aurumbespoke.com";
+/**
+ * Canonical origin for the booking endpoint's origin check. Defaults to the
+ * production apex; preview/staging deployments override it with the
+ * SITE_ORIGIN Worker var (e.g. the workers.dev URL) so the form can be
+ * exercised end-to-end before release. Production behaviour is unchanged.
+ */
+const siteOrigin = (env: Env) => (env.SITE_ORIGIN ?? "https://aurumbespoke.com").replace(/\/$/, "");
 
 const ROBOTS = `User-agent: Googlebot
 User-agent: Googlebot-Image
@@ -110,7 +118,7 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
 
   // Origin validation — the form is only ever submitted from our own site.
   const origin = request.headers.get("origin");
-  if (origin && origin !== SITE_ORIGIN) {
+  if (origin && origin !== siteOrigin(env)) {
     return json({ ok: false, error: "Request not accepted from this origin." }, 403);
   }
 
@@ -195,7 +203,7 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
         ok: false,
         status: "failed",
         error:
-          "We could not send your request right now. Please message us on WhatsApp or email hello@aurumbespoke.com and we will pick it up personally.",
+          "We could not send your request right now. Please message us on WhatsApp or email hello@aurumbespokeofficial.com and we will pick it up personally.",
         detail: lastError,
       },
       502,

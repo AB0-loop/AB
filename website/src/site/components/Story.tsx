@@ -38,7 +38,7 @@ export function Story() {
               </Reveal>
               <Reveal>
                 <p className="mt-6 text-[15px] leading-relaxed text-mute">
-                  Aurum Bespoke is an appointment-only menswear service in Bengaluru.
+                  Aurum Bespoke is an appointment-only tailoring house in Bengaluru.
                   Consultations, measurements and fittings are arranged at your home or
                   office, with each commission planned around your garment, fit and occasion.
                 </p>

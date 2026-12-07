@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="The house of Aurum Bespoke"
         title="A Bangalore tailoring atelier built around you"
-        intro={`An appointment-only house for bespoke menswear, founded by ${CONFIG.founder} with ${CONFIG.coFounder}, serving clients across Bengaluru.`}
+        intro={`An appointment-only house for bespoke tailoring, founded by ${CONFIG.founder} with ${CONFIG.coFounder}, serving clients across Bengaluru.`}
         actions={
           <>
             <Button href="/booking/">Book a consultation</Button>

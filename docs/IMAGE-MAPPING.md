@@ -96,3 +96,57 @@ All ten category cards on the homepage now show a topic image.
 
 Correction (2026-11-30): the Shirts row above previously named Pexels 7695514. That photo was
 shortlisted but never used; the file on the site is Pexels 37825460.
+
+---
+
+## G. Full-resolution verification pass — 2026-12-07 (final audit)
+
+Every image in `website/public/images/` was opened and inspected at full
+resolution. Result: **12 of 17 failed** the brief's rules and were replaced or
+removed; 5 passed and were retained unchanged.
+
+### Failed and replaced (visible faces — brief prohibition)
+
+| File | Previous content | New content | Source | Licence |
+|---|---|---|---|---|
+| images/hero-bespoke-suit.jpg (+ -mobile) | Man in pinstripe suit, face visible — **also unreferenced anywhere in code (orphan)** | Deleted | — | — |
+| images/wedding-suit.jpg | Groom in ivory sherwani, face visible | Embroidered sherwani hanging against the sky | Pexels 39210712 (Deepak Sharma) | Pexels License |
+| images/kurta.jpg | Man in beige kurta in a park, face visible | Embroidered kurta hanging outdoors (cropped; background figure excluded) | Pexels 35508907 (Aalap Creation) | Pexels License |
+| images/bandhgala.jpg | Man in black bandhgala, face visible | Gold Jodhpuri sherwani with maroon dupatta on hanger | Pexels 2060241 (viresh studio) | Pexels License |
+| images/tailored-shirt.jpg | Man adjusting collar, face visible | White dress shirt on a hanger | Pexels 28576622 (Jonathan Borba) | Pexels License |
+| images/tuxedo.jpg | Man in tuxedo, face visible | Black tuxedo with bow tie on a dress form | Pexels 16213983 (Junior Karrick Djikounou) | Pexels License |
+| images/corporate-wardrobe.jpg | Man in braided uniform jacket, face visible | Coordinated suits on hangers | Pexels 325876 (Pixabay) | Pexels License |
+| images/womens-bespoke-suit.jpg | Woman in suit, face visible | Tailored blazer on a dress form | Pexels 18951525 (Zayona Fashion) | Pexels License |
+| images/tailoring-atelier.jpg | Pattern marking, partial face visible (chin/mouth) | Fabric rolls and paper patterns in an atelier | Pexels 3965543 (Ksenia Chernaya) | Pexels License |
+
+### Failed and replaced (AI-generated — brief prohibition)
+
+| File | Previous content | New content | Source | Licence |
+|---|---|---|---|---|
+| images/hero-cloth-shears.jpg | Generated still life (cloth, shears, tape) | Hands cutting black suiting cloth with shears along chalk lines (+ new 800×1100 mobile crop `hero-cloth-shears-mobile.jpg`) | Pexels 6461097 (Pavel Danilyuk) | Pexels License |
+| images/jacket-canvas-detail.jpg | Generated canvas close-up | Hands hand-stitching grey suiting cloth | Pexels 11482124 (Gabriel Frank) | Pexels License |
+
+### Passed and retained (no faces, no watermarks, no third-party branding)
+
+- images/business-suit.jpg — grey three-piece on a dress form (Pexels 13673656)
+- images/sherwani.jpg — embroidered placket close-up (Pexels 3817068)
+- images/blazer-jacket-front.jpg — jacket front on a mannequin (Pexels 6213709)
+- images/consultation-fitting.jpg — hands marking a pattern with chalk (existing)
+- images/fabric-detail.jpg — houndstooth cloth and cuff button (existing)
+
+### Verification applied to every replacement
+
+Full-resolution inspection · no visible faces or identifiable people (hands-only
+or garment-only shots) · no watermarks or third-party logos · Pexels License
+(free commercial use, no attribution required; creators credited here) ·
+directly matches the section's subject · labelled as licensed reference
+photography, never as an Aurum commission · alt text rewritten to describe the
+new content · responsive crops verified (800×1200 cards, 1920 hero, 800×1100
+mobile hero, 1536 construction band, 900×1125 About) · all self-hosted, all
+returning HTTP 200 on the preview.
+
+Rejected candidates during selection (kept out): Pexels 3023669 (partial face),
+Pexels 36872625 (rough hands, off-brand), Pexels 41212495 (reversed shop-window
+text), Pexels 33800036 (retail-store look), Pexels 21855759 (B&W, weaker than
+the chosen colour shot), Pexels 6766284 / 6766367 / 6764999 / 6766238 (people
+in frame).

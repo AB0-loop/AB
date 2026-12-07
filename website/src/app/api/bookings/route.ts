@@ -144,7 +144,7 @@ export async function POST(request: Request) {
         ok: false,
         status: "failed",
         error:
-          "We could not record your request just now. Please message us on WhatsApp or email hello@aurumbespoke.com so nothing is lost.",
+          "We could not record your request just now. Please message us on WhatsApp or email hello@aurumbespokeofficial.com so nothing is lost.",
       },
       502,
     );
