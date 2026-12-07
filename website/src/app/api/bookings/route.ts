@@ -14,6 +14,8 @@ type Payload = {
   service?: string;
   preferredDate?: string;
   requirement?: string;
+  occasion?: string;
+  groupSize?: string;
   notes?: string;
   source?: string;
   /** Honeypot — real people never fill this in. */
@@ -120,6 +122,8 @@ export async function POST(request: Request) {
           requirement,
           email: email || null,
           preferredDate: preferredDate || null,
+          occasion: clean(body.occasion, 80) || null,
+          groupSize: clean(body.groupSize, 40) || null,
           notes: clean(body.notes, 1000) || null,
           source,
         })
@@ -144,7 +148,7 @@ export async function POST(request: Request) {
         ok: false,
         status: "failed",
         error:
-          "We could not record your request just now. Please message us on WhatsApp or email hello@aurumbespokeofficial.com so nothing is lost.",
+          "We could not record your request just now. Please message us on WhatsApp or email hello@aurumbespoke.com so nothing is lost.",
       },
       502,
     );

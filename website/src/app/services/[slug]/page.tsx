@@ -60,8 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${CONFIG.websiteUrl}/services/${item.slug}`,
       images: [
         {
-          url: "/brand/aurum-mark-v2.png",
-          alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
+          url: item.image,
+          alt: item.imageAlt,
         },
       ],
     },
@@ -145,6 +145,25 @@ export default async function ServicePage({ params }: Props) {
           </>
         }
       />
+
+      <section className="border-t border-line bg-ink py-10 sm:py-12">
+        <Container>
+          <figure className="overflow-hidden border border-line">
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              width={1600}
+              height={1000}
+              loading="lazy"
+              decoding="async"
+              className="h-[52vw] max-h-[480px] w-full object-cover sm:h-[38vw]"
+            />
+            <figcaption className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
+              Licensed reference photograph — not an Aurum Bespoke commission
+            </figcaption>
+          </figure>
+        </Container>
+      </section>
 
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)] lg:gap-12">

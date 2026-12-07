@@ -58,7 +58,16 @@ export default function ContactPage() {
               <strong className="text-bone">Model:</strong> By appointment only; private visits across Bengaluru
             </p>
             <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-mute">
-              Aurum Bespoke does not publish a walk-in showroom address. This is a doorstep service, so a home or office location is agreed privately after the appointment is confirmed.
+              Aurum Bespoke does not operate a walk-in showroom. This is a private consultation service, so a home or office location is agreed privately after the appointment is confirmed.
+            </p>
+
+            <h2 className="mt-12 font-display text-3xl text-bone">The atelier warehouse</h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
+              Our workshop and warehouse are at {CONFIG.warehouse.line},{" "}
+              {CONFIG.warehouse.city} – {CONFIG.warehouse.postalCode}. This is where
+              garments are cut, made and stored — it is not a retail outlet, and
+              we do not take walk-in customers. Consultations, measurements and
+              fittings happen at your home or office, by appointment.
             </p>
 
             <h2 className="mt-12 font-display text-3xl text-bone">Where the atelier serves</h2>

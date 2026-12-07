@@ -24,11 +24,20 @@ export const CONFIG = {
   phoneDisplay: "+91 81238 94565",
   phoneHref: "tel:+918123894565",
   whatsappNumber: "918123894565",
-  email: "hello@aurumbespokeofficial.com",
-  emailHref: "mailto:hello@aurumbespokeofficial.com",
+  email: "hello@aurumbespoke.com",
+  emailHref: "mailto:hello@aurumbespoke.com",
   // Bookings post to our own endpoint, which stores them and emails the atelier.
   formEndpoint: "/api/bookings",
   city: "Bengaluru, Karnataka",
+  /**
+   * Atelier warehouse (workshop). The business model is private consultation
+   * at the client's home or office — the warehouse is NOT a walk-in showroom.
+   */
+  warehouse: {
+    line: "2nd Floor, No. 66, Pradeep Plaza, 2nd Cross, behind Prestige Man Store, Commercial Street",
+    city: "Bengaluru",
+    postalCode: "560001",
+  },
   geo: { lat: 12.9716, lng: 77.5946 },
   hours: "By appointment · Monday–Saturday, 10:00–20:00",
   /** Google Business Profile — the strongest local-ranking signal we can declare. */
@@ -261,6 +270,16 @@ export const COLLECTIONS: Collection[] = [
     priceFrom: 13500,
     timelineDays: 15,
     href: "/services/wedding-suits-bangalore/",
+  },
+  {
+    id: "overcoats",
+    name: "Overcoats",
+    tagline: "The outer layer",
+    blurb:
+      "Single-breasted, double-breasted and Chesterfield overcoats cut to your measurements — quoted at consultation.",
+    image: "/images/overcoat.jpg",
+    alt: "Camel belted overcoat on a hanger — reference for bespoke overcoat silhouettes",
+    href: "/services/overcoats-bangalore/",
   },
   {
     id: "sherwanis",
@@ -518,6 +537,9 @@ export const FAQ = [
 export type ServicePage = {
   slug: string;
   name: string;
+  /** Licensed reference photograph for this service (never an Aurum commission). */
+  image: string;
+  imageAlt: string;
   short: string;
   title: string;
   description: string;
@@ -532,6 +554,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "bespoke-suits-bangalore",
     name: "Bespoke Suits",
+    image: "/images/business-suit.jpg",
+    imageAlt: "Grey three-piece suit on a dress form — reference for bespoke business suiting",
     short: "Individual pattern development, optional full-canvas construction and fittings refined for posture and proportion.",
     title: "Bespoke Suits in Bangalore",
     description: "Commission a bespoke suit in Bangalore from ₹15,000, with private home or office consultations, posture-led measurements, fabric assessment and a trial fitting.",
@@ -559,8 +583,44 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
   {
+    slug: "overcoats-bangalore",
+    name: "Overcoats",
+    image: "/images/overcoat.jpg",
+    imageAlt: "Camel belted overcoat on a hanger — reference for bespoke overcoat silhouettes",
+    short: "Bespoke overcoats cut to your measurements — single-breasted, double-breasted and Chesterfield directions, quoted at consultation.",
+    title: "Bespoke Overcoats in Bangalore",
+    description: "Commission a bespoke overcoat in Bangalore — single-breasted, double-breasted and Chesterfield directions, cut to your measurements with private home or office consultations. Quoted at consultation.",
+    eyebrow: "Outerwear, cut to measure",
+    lead: "An overcoat is the garment that frames everything beneath it. We cut it to your measurements and posture — single-breasted, double-breasted or Chesterfield — so it sits cleanly over a suit and keeps its line season after season.",
+    includes: [
+      "Private style consultation at your home or office",
+      "Single-breasted, double-breasted and Chesterfield directions",
+      "Collar and lapel options discussed with you",
+      "Length and fit planned around your wardrobe",
+      "Cloth assessed for weight, warmth and drape",
+      "Lining and construction agreed before cutting",
+      "Trial fitting and final refinement",
+    ],
+    sections: [
+      ["Silhouettes with intent", "A single-breasted overcoat is the quieter choice; a double-breasted cut carries more presence. A Chesterfield sits between the two — formal enough for business, relaxed enough for the evening. We recommend the direction that suits how you will actually wear it."],
+      ["Collar, lapel and length", "Notch, peak or velvet collar; lapel width and button stance change the coat's character entirely. Length is planned against your build and the garments it will cover — too short reads as a jacket, too long overwhelms the frame."],
+      ["Cloth for Bengaluru winters and beyond", "Weight and weave decide warmth and drape. Camel hair, cashmere blends, melton wool and tweeds each behave differently; your fabric is assessed for weight, weave and quantity before anything is cut, and sourcing options are discussed where needed."],
+      ["Lining and construction", "A full lining protects the cloth and shapes the fall. Construction is agreed with you at consultation — including whether you want the coat built to the same standard as our suits — and reflected in the quotation."],
+      ["Fitted over your wardrobe", "An overcoat is measured over the suit or sweater it will actually cover, so the shoulder and chest have room without excess. The trial fitting checks that balance before final detailing."],
+    ],
+    faqs: [
+      ["How much does a bespoke overcoat cost?", "Overcoats are quoted individually after consultation. The quotation depends on the cloth, construction, lining and detailing you choose — we do not publish a starting figure we have not approved for this garment."],
+      ["How long does an overcoat take?", "The production schedule is agreed with you at consultation, once the cloth, construction and fitting plan are confirmed. We do not publish a fixed timeline for overcoats."],
+      ["Which overcoat style should I choose?", "It depends on how you will wear it. Single-breasted is the most versatile; double-breasted carries more formality; a Chesterfield suits business and evening alike. We will advise at the consultation."],
+      ["Can I bring my own fabric?", "Yes. You bring or share the cloth, we assess its suitability, quantity and condition, then the design and charges are agreed. Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside our control."],
+      ["Can an overcoat be made for women?", "Yes. Women's overcoats are measured and fitted through the same private consultation process. Pricing and timelines are confirmed at consultation."],
+    ],
+  },
+  {
     slug: "made-to-measure-bangalore",
     name: "Made-to-Measure",
+    image: "/images/tailored-shirt.jpg",
+    imageAlt: "White dress shirt on a hanger — reference for made-to-measure shirting",
     short: "Personalised shirts and tailored garments adjusted to your measurements, preferences and intended use. Shirts from ₹1,200.",
     title: "Made-to-Measure Tailoring in Bangalore",
     description: "Explore made-to-measure tailoring in Bangalore with doorstep measurements, fabric assessment and a fit refined for your work, travel and daily wardrobe. Shirts from ₹1,200.",
@@ -591,6 +651,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "wedding-suits-bangalore",
     name: "Wedding Suiting",
+    image: "/images/wedding-suit.jpg",
+    imageAlt: "Embroidered sherwani hanging against the sky — reference for wedding and ceremonial tailoring",
     short: "Suits, tuxedos and coordinated ceremonial wardrobes for grooms, families and wedding parties, planned around 30 days for group orders.",
     title: "Wedding Suits in Bangalore | Bespoke Groom Tailoring",
     description: "Plan bespoke wedding suits in Bangalore for grooms and families, with private fittings, coordinated styling and delivery scheduled around your ceremonies.",
@@ -619,6 +681,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "corporate-wardrobe-bangalore",
     name: "Corporate Wardrobe",
+    image: "/images/corporate-wardrobe.jpg",
+    imageAlt: "Coordinated suits on hangers — reference for a corporate wardrobe programme",
     short: "Consistent personal wardrobes and tailored team uniforms for leaders, hospitality teams and premium businesses.",
     title: "Corporate Wardrobe Tailoring in Bangalore",
     description: "Build a tailored corporate wardrobe in Bangalore, from executive suits and shirts to consistent uniforms for hospitality and premium service teams.",
@@ -647,6 +711,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "womens-bespoke-formalwear-bangalore",
     name: "Women's Bespoke Formalwear",
+    image: "/images/womens-bespoke-suit.jpg",
+    imageAlt: "Tailored blazer on a dress form — reference for a bespoke women's formalwear commission",
     short: "Bespoke women's suits, tailored blazers, trousers and formal separates, measured and fitted with the same rigour as our menswear.",
     title: "Women's Bespoke Formal Wear in Bangalore",
     description: "Commission bespoke women's formalwear in Bangalore — tailored suits, blazers, trousers and formal separates, with private home or office consultations and fittings.",
@@ -810,6 +876,7 @@ export const REVIEWS = {
 export const FOOTER_SERVICES = [
   { label: "Bespoke Suits", href: "/services/bespoke-suits-bangalore" },
   { label: "Made-to-Measure", href: "/services/made-to-measure-bangalore" },
+  { label: "Overcoats", href: "/services/overcoats-bangalore" },
   { label: "Wedding Suiting", href: "/services/wedding-suits-bangalore" },
   { label: "Women's Bespoke Formalwear", href: "/services/womens-bespoke-formalwear-bangalore" },
   { label: "Corporate Wardrobe", href: "/services/corporate-wardrobe-bangalore" },

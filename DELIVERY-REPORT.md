@@ -1,3 +1,91 @@
+# AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, final master execution)
+
+> This section is the current delivery record. Earlier sections are retained
+> as history.
+
+## Status
+
+- **Preview (externally verified):** https://aurum-bespoke-preview.aurumbespoke0.workers.dev
+  (Worker `aurum-bespoke-preview`, version `abd65805-c69b-42dc-a594-d5cdb4d7c37d`;
+  same static export + Worker code as production). 18/18 routes 200, APIs and
+  images verified externally. Note: Workers Assets edge cache served the
+  previous homepage for a few minutes after deploy; cache-busted requests
+  confirmed all new content live.
+- **Production:** NOT deployed. Owner approval required; deploy via the
+  existing `npm run launch` flow from `website/`.
+- **Branch:** `main`.
+
+## Corrections in this change set
+
+1. **Public email restored to `hello@aurumbespoke.com`** (authoritative brief:
+   the Gmail is the receiving destination, not the public address). Notification
+   recipient (`BOOKING_NOTIFY_EMAIL` default in `scripts/launch.mjs`, used for
+   DMARC `rua`) set to `aurumbespokeofficial@gmail.com`.
+2. **Overcoats service added** (was missing): dedicated page
+   `/services/overcoats-bangalore/` + homepage collection card + footer link +
+   booking requirement. No approved price or timeline exists in any project
+   file, so none is published — the page says "Quoted at consultation" and the
+   schedule is agreed at consultation. Flagged for owner confirmation.
+   Image: Pexels 5424917 (Arina Krasnikova), verified (see IMAGE-MAPPING §H).
+3. **Service pages now carry relevant imagery** (previously text-only): each
+   page renders its verified reference photograph in a captioned band, and the
+   OG image uses it. No invented portfolio work.
+4. **Warehouse address published** (Contact + About + JSON-LD):
+   2nd Floor, No. 66, Pradeep Plaza, 2nd Cross, behind Prestige Man Store,
+   Commercial Street, Bengaluru – 560001 — explicitly framed as the atelier
+   warehouse, NOT a walk-in showroom. Private-consultation model unchanged.
+5. **Founders strengthened on About:** Mohammed Ghouse (Founder) and Mohammed
+   Usman e Ghani (Co-founder) presented by name/role with the existing
+   attributed quote. No invented biographies, credentials or numbers.
+6. **Booking form enriched** to the approved lead fields: occasion, group size
+   (wedding/corporate) and notes added (client validation, server validation,
+   DB columns `occasion`/`group_size`, Worker forwarding, Web3Forms payload).
+7. **Construction pricing (half canvas ₹12,500 / full canvas ₹20,000):** held
+   internally per instructions — NOT published as a service or public option.
+8. **Kaketsugi:** existing honest representation retained ("not currently
+   offered", FAQ + Contact). No availability invented. Flagged for owner
+   confirmation.
+
+## Preserved (verified, not rebuilt)
+
+Architecture (Next.js 16 static export + Cloudflare Worker + Drizzle/
+PostgreSQL), all 17 pre-existing canonical URLs (overcoats is a new 18th),
+sitemap/robots/llms.txt, Web3Forms + WhatsApp booking paths, honest reviews
+fallback (Business Profile API mirror; disabled until synced — preserved
+deliberately over a Places-API rewrite), approved prices
+(₹15,000/₹13,500/₹13,500/₹1,200/₹1,500) and timelines (15/30/15/15/10/30)
+re-verified against the live site and the approved brief.
+
+## Email (Cloudflare) — owner actions required
+
+- Verified via API: `aurumbespoke.com` Email Routing MX
+  (`route1/2/3.mx.cloudflare.net`) ✓, SPF (`_spf.mx.cloudflare.net`) ✓, DKIM
+  (`cf2024-1._domainkey`) ✓, 2× Search Console TXT ✓, **no DMARC record**
+  (project's own `launch.mjs` value: `v=DMARC1; p=quarantine;
+  rua=mailto:aurumbespokeofficial@gmail.com` — recommended, not applied here).
+- The provided API token lacks Email Routing permissions (API returns 10000
+  Authentication error) and zone-create permission, so the routing change
+  cannot be applied via this token. **Owner action:** Cloudflare dashboard →
+  aurumbespoke.com → Email Routing → Routing rules → set
+  `hello@aurumbespoke.com` destination to `aurumbespokeofficial@gmail.com`
+  (add + verify the destination address via the confirmation email Cloudflare
+  sends). Then update the Web3Forms notification recipient to the Gmail in
+  the Web3Forms dashboard.
+- End-to-end email test pending the above (no SMTP service available here).
+
+## Validation evidence
+
+`npm run typecheck` clean · `npm run build:static` clean (32 routes incl. the
+new overcoat page) · external preview sweep: 18/18 routes 200, unknown 404,
+`/api/health` ok, `/api/reviews` honest-empty, `/api/bookings` 503
+`not_configured` / 403 / 422 as designed, overcoat page has zero invented
+prices ("Quoted at consultation"), sitemap 18 URLs, canonicals →
+aurumbespoke.com, public email present / Gmail absent from public HTML,
+warehouse + founders live, booking form fields live. Audit: 4 moderate
+(dev-only esbuild/drizzle-kit; breaking fix skipped and documented).
+
+---
+
 # AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, final audit & correction)
 
 > This section is the current delivery record. The original report below is

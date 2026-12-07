@@ -27,7 +27,7 @@ const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const ZONE_NAME = process.env.CLOUDFLARE_ZONE_NAME || "aurumbespoke.com";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || `https://${ZONE_NAME}`;
 const WORKER = process.env.CLOUDFLARE_WORKER_NAME || "aurum-bespoke";
-const NOTIFY = process.env.BOOKING_NOTIFY_EMAIL || "hello@aurumbespokeofficial.com";
+const NOTIFY = process.env.BOOKING_NOTIFY_EMAIL || "aurumbespokeofficial@gmail.com";
 
 const c = {
   gold: (s) => `\x1b[33m${s}\x1b[0m`,

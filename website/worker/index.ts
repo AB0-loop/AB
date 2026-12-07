@@ -183,6 +183,9 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
           city,
           preferredDate: clean(body.preferredDate, 40) || null,
           requirement,
+          occasion: clean(body.occasion, 80) || null,
+          groupSize: clean(body.groupSize, 40) || null,
+          notes: clean(body.notes, 1000) || null,
           source: clean(body.source, 40) || "website",
           receivedAt: new Date().toISOString(),
         }),
@@ -203,7 +206,7 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
         ok: false,
         status: "failed",
         error:
-          "We could not send your request right now. Please message us on WhatsApp or email hello@aurumbespokeofficial.com and we will pick it up personally.",
+          "We could not send your request right now. Please message us on WhatsApp or email hello@aurumbespoke.com and we will pick it up personally.",
         detail: lastError,
       },
       502,

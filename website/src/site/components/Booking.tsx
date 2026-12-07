@@ -15,6 +15,20 @@ const REQUIREMENTS = [
   "Not sure yet — please advise",
 ];
 
+const OCCASIONS = [
+  "Everyday business",
+  "Wedding — groom",
+  "Wedding — family & party",
+  "Black tie / gala",
+  "Interview",
+  "Festival / ceremony",
+  "Corporate programme",
+  "Personal wardrobe",
+  "Other",
+];
+
+const GROUP_SIZES = ["Just me", "2–5 people", "6–10 people", "10+ people"];
+
 const REASSURANCE = [
   "Appointment timing confirmed with the atelier",
   "We visit your home or office across Bangalore",
@@ -33,9 +47,15 @@ type FormState = {
   city: string;
   date: string;
   requirement: string;
+  occasion: string;
+  groupSize: string;
+  notes: string;
 };
 
-const EMPTY: FormState = { name: "", phone: "", email: "", city: "", date: "", requirement: "" };
+const EMPTY: FormState = {
+  name: "", phone: "", email: "", city: "", date: "", requirement: "",
+  occasion: "", groupSize: "", notes: "",
+};
 
 type EmailStatus = "idle" | "sending" | "success" | "error";
 
@@ -128,6 +148,9 @@ export function Booking() {
       `City / Area: ${form.city}`,
       form.date ? `Preferred date: ${form.date}` : "Preferred date: to be confirmed",
       `Requirement: ${form.requirement}`,
+      form.occasion ? `Occasion: ${form.occasion}` : "",
+      form.groupSize ? `Group size: ${form.groupSize}` : "",
+      form.notes ? `Notes: ${form.notes}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -153,6 +176,9 @@ export function Booking() {
           city: form.city,
           preferredDate: form.date,
           requirement: form.requirement,
+          occasion: form.occasion,
+          groupSize: form.groupSize,
+          notes: form.notes,
           company: honeypotRef.current?.value ?? "",
           source,
         }),
@@ -229,6 +255,9 @@ export function Booking() {
           city: form.city,
           preferred_date: form.date || "to be confirmed",
           requirement: form.requirement,
+          occasion: form.occasion || "to be confirmed",
+          group_size: form.groupSize || "to be confirmed",
+          notes: form.notes || "",
         }),
       });
       const data: { success?: boolean } = await res.json().catch(() => ({}));
@@ -439,6 +468,44 @@ export function Booking() {
                         ))}
                       </select>
                       {errors.requirement && <p id="bk-req-err" role="alert" className="mt-1.5 text-[12px] text-gold/80">{errors.requirement}</p>}
+                    </div>
+                    <div>
+                      <label htmlFor="bk-occasion" className={labelCls}>Occasion</label>
+                      <select
+                        id="bk-occasion"
+                        className={fieldCls}
+                        value={form.occasion}
+                        onChange={(e) => update("occasion", e.target.value)}
+                      >
+                        <option value="">Select an occasion…</option>
+                        {OCCASIONS.map((o) => (
+                          <option key={o} value={o}>{o}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="bk-group" className={labelCls}>Group size <span className="normal-case text-mute/70">(wedding / corporate)</span></label>
+                      <select
+                        id="bk-group"
+                        className={fieldCls}
+                        value={form.groupSize}
+                        onChange={(e) => update("groupSize", e.target.value)}
+                      >
+                        <option value="">Select…</option>
+                        {GROUP_SIZES.map((g) => (
+                          <option key={g} value={g}>{g}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="bk-notes" className={labelCls}>Additional notes</label>
+                      <textarea
+                        id="bk-notes"
+                        className={`${fieldCls} min-h-[88px]`}
+                        value={form.notes}
+                        onChange={(e) => update("notes", e.target.value)}
+                        placeholder="Ceremony dates, fabric you already have, anything else we should know…"
+                      />
                     </div>
                   </div>
 

@@ -25,6 +25,8 @@ export const bookings = pgTable(
     city: varchar("city", { length: 160 }).notNull(),
     preferredDate: varchar("preferred_date", { length: 40 }),
     requirement: varchar("requirement", { length: 160 }).notNull(),
+    occasion: varchar("occasion", { length: 80 }),
+    groupSize: varchar("group_size", { length: 40 }),
     notes: text("notes"),
     source: varchar("source", { length: 40 }).default("website").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

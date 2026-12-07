@@ -20,7 +20,8 @@ const SITE_ID = `${CONFIG.websiteUrl}/#website`;
  *    rules; our review mirror is empty until the Business Profile API is
  *    authorised, so claiming a rating would be fabricated data.
  *  - Prices appear only where the business has approved a starting figure.
- *  - No address is published because there is no walk-in premises.
+ *  - The atelier warehouse address is published (real premises); the business
+ *    model remains private consultation, not walk-in retail.
  *  - No half-canvas or handmade claims appear.
  */
 function graph() {
@@ -54,8 +55,10 @@ function graph() {
         employee: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Bengaluru",
+          streetAddress: CONFIG.warehouse.line,
+          addressLocality: CONFIG.warehouse.city,
           addressRegion: "Karnataka",
+          postalCode: CONFIG.warehouse.postalCode,
           addressCountry: "IN",
         },
         geo: {

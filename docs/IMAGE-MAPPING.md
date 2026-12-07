@@ -150,3 +150,30 @@ Pexels 36872625 (rough hands, off-brand), Pexels 41212495 (reversed shop-window
 text), Pexels 33800036 (retail-store look), Pexels 21855759 (B&W, weaker than
 the chosen colour shot), Pexels 6766284 / 6766367 / 6764999 / 6766238 (people
 in frame).
+
+---
+
+## H. Overcoat service image — 2026-12-07 (final master execution)
+
+New service page `/services/overcoats-bangalore/` required a dedicated image.
+Six candidates were downloaded and inspected at full resolution; five were
+rejected:
+
+| Candidate | Source | Verdict |
+|---|---|---|
+| Pexels 10838789 (camel coats on stand) | Abdullah Gouiaa | Rejected — women's heels in frame; wrong positioning |
+| Pexels 19109136 (camel coat on mannequin) | Zayona Fashion | Rejected — third-party "YONA" store signage in frame |
+| Pexels 18913370 (tweed coat on mannequin) | Zayona Fashion | Rejected — store signage + blazer length, not an overcoat |
+| Pexels 16008693 (brown teddy coat) | Margarita | Rejected — teddy fleece, not a tailored overcoat |
+| Pexels 5418892 (trench coats on rack) | Arina Krasnikova | Rejected — women's rack, weaker composition |
+
+**Selected:** `images/overcoat.jpg` — Pexels 5424917 (Arina Krasnikova),
+camel belted overcoat on a hanger against a grey wall. No people, no faces,
+no logos, no watermarks; genuine overcoat silhouette (single-breasted,
+belted, camel — one of the brief's named design references). Pexels License.
+Resized to 800×1199. Used on the Overcoats collection card and service page,
+labelled as a licensed reference, never as an Aurum commission.
+
+Service pages now each carry a relevant reference image (business-suit,
+tailored-shirt, wedding-suit, corporate-wardrobe, womens-bespoke-suit,
+overcoat) rendered in a captioned figure band under the page hero.

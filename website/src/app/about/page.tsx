@@ -70,6 +70,37 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16 md:py-20">
         <Container>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">The founders</p>
+          <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Two names, one standard.</h2>
+          <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2">
+            <article className="bg-ink p-7">
+              <h3 className="font-display text-2xl text-bone">{CONFIG.founder}</h3>
+              <p className="mt-1 text-[12px] uppercase tracking-[0.2em] text-gold">Founder</p>
+              <p className="mt-4 text-[14px] leading-relaxed text-mute">
+                Leads consultations and fittings across Bengaluru, and sets the
+                standard for pattern, cloth assessment and final delivery.
+              </p>
+            </article>
+            <article className="bg-ink p-7">
+              <h3 className="font-display text-2xl text-bone">{CONFIG.coFounder}</h3>
+              <p className="mt-1 text-[12px] uppercase tracking-[0.2em] text-gold">Co-founder</p>
+              <p className="mt-4 text-[14px] leading-relaxed text-mute">
+                Works alongside the founder on commissions, fittings and the
+                coordination that keeps every garment on schedule.
+              </p>
+            </article>
+          </div>
+          <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-mute">
+            The atelier warehouse is at {CONFIG.warehouse.line}, {CONFIG.warehouse.city} –{" "}
+            {CONFIG.warehouse.postalCode}. Consultations remain private and
+            appointment-only — the warehouse is where garments are made, not a
+            walk-in showroom.
+          </p>
+        </Container>
+      </section>
+
+      <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
+        <Container>
           <p className="text-[12px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
           <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Five considered stages.</h2>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
