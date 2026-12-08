@@ -13,7 +13,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Who we are",
     p: [
-      `${CONFIG.brand} is a bespoke menswear atelier operating in ${CONFIG.city}, founded by ${CONFIG.founder} and ${CONFIG.coFounder}. We are the data controller for the information described on this page.`,
+      `${CONFIG.brand} is a bespoke tailoring atelier operating in ${CONFIG.city}, founded by ${CONFIG.founder} and ${CONFIG.coFounder}. We are the data controller for the information described on this page.`,
     ],
   },
   {

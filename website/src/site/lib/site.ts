@@ -255,7 +255,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
     image: "/images/wedding-suit.jpg",
-    alt: "Embroidered sherwani hanging against the sky — reference for wedding and ceremonial tailoring",
+    alt: "White embroidered sherwani with covered buttons and a maroon pocket square — reference for wedding and ceremonial tailoring",
     timelineDays: 30,
     href: "/services/wedding-suits-bangalore/",
   },
@@ -278,7 +278,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Single-breasted, double-breasted and Chesterfield overcoats cut to your measurements — quoted at consultation.",
     image: "/images/overcoat.jpg",
-    alt: "Camel belted overcoat on a hanger — reference for bespoke overcoat silhouettes",
+    alt: "Herringbone wrap overcoat on a dress form — reference for bespoke overcoat silhouettes",
     href: "/services/overcoats-bangalore/",
   },
   {
@@ -300,7 +300,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Bandhgala, Jodhpuri and Nehru jackets — structured, closed-collar formalwear for ceremonies and formal Indian occasions.",
     image: "/images/bandhgala.jpg",
-    alt: "Gold embroidered Jodhpuri sherwani with a maroon dupatta — reference for a bandhgala commission",
+    alt: "Red silk traditional jacket with gold embroidery and covered buttons — reference for a bandhgala commission",
   },
   {
     id: "shirts",
@@ -309,7 +309,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Made-to-measure shirts with a collar, cuff and drape that are yours alone, recorded for repeat orders.",
     image: "/images/tailored-shirt.jpg",
-    alt: "White dress shirt on a hanger — reference for bespoke shirting",
+    alt: "Striped dress-shirt cuff and button detail — reference for bespoke shirting",
     priceFrom: 1200,
     timelineDays: 10,
     href: "/services/made-to-measure-bangalore/",
@@ -321,7 +321,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Kurtas, achkans and ethnic tailoring for festive days, intimate celebrations and long ceremonies.",
     image: "/images/kurta.jpg",
-    alt: "Embroidered kurta hanging outdoors — reference for bespoke ethnic tailoring",
+    alt: "Hand buttoning a patterned kurta with a mandarin collar — reference for bespoke ethnic tailoring",
     priceFrom: 1500,
   },
   {
@@ -340,7 +340,7 @@ export const COLLECTIONS: Collection[] = [
     blurb:
       "Unified, branded wardrobes tailored for teams, hotels and premium establishments — repeatable and consistent.",
     image: "/images/corporate-wardrobe.jpg",
-    alt: "Coordinated suits on hangers — reference for a corporate wardrobe programme",
+    alt: "Coordinated suits on dress forms in an atelier — reference for a corporate wardrobe programme",
     href: "/services/corporate-wardrobe-bangalore/",
   },
   {
@@ -452,18 +452,18 @@ export type PortfolioItem = {
 
 export const PORTFOLIO: PortfolioItem[] = [
   { id: "p1", title: "The Grey Three-Piece", category: "Business", tall: true, image: "/images/business-suit.jpg", alt: "Reference: a grey three-piece suit on a dress form" },
-  { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: an embroidered sherwani hanging against the sky" },
+  { id: "p2", title: "Ceremony Sherwani in Ivory", category: "Ethnic", image: "/images/wedding-suit.jpg", alt: "Reference: a white embroidered sherwani with covered buttons" },
   { id: "p3", title: "Black-Tie Tuxedo", category: "Evening", tall: true, image: "/images/tuxedo.jpg", alt: "Reference: a black tuxedo with bow tie on a dress form" },
   { id: "p4", title: "Classic Sherwani", category: "Ethnic", image: "/images/sherwani.jpg", alt: "Reference: an embroidered ivory sherwani placket at close range" },
-  { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a gold embroidered Jodhpuri sherwani with a maroon dupatta" },
-  { id: "p6", title: "Festive Kurta", category: "Ethnic", image: "/images/kurta.jpg", alt: "Reference: an embroidered kurta hanging outdoors" },
+  { id: "p5", title: "Bandhgala Formal", category: "Ethnic", tall: true, image: "/images/bandhgala.jpg", alt: "Reference: a red silk traditional jacket with gold embroidery" },
+  { id: "p6", title: "Festive Kurta", category: "Ethnic", image: "/images/kurta.jpg", alt: "Reference: a hand buttoning a patterned kurta" },
   { id: "p7", title: "Cloth & Cuff Detail", category: "Cloth", tall: true, image: "/images/fabric-detail.jpg", alt: "Reference: close-up of a checked wool cloth and sleeve cuff button" },
-  { id: "p8", title: "Pattern & Cutting", category: "Cloth", image: "/images/tailoring-atelier.jpg", alt: "Reference: fabric rolls and paper patterns in a tailor's atelier" },
+  { id: "p8", title: "Pattern & Cutting", category: "Cloth", image: "/images/tailoring-atelier.jpg", alt: "Reference: a cutting table with patterns, shears and tailor's chalk" },
 ];
 
 export const PORTFOLIO_NOTES: Record<string, string> = {
-  p1: "A navy single-breasted suit is the most useful reference point for a formal business brief; cloth and details are selected for your commission.",
-  p2: "A checked pattern adds visual texture to wedding and daytime suiting. Scale and cloth are discussed during consultation.",
+  p1: "A grey three-piece suit is the most useful reference point for a formal business brief; cloth, lapel and button stance are selected for your commission.",
+  p2: "An ivory sherwani is the classic ceremony reference; embroidery, buttons and dupatta styling are agreed before work begins.",
   p3: "A peak-lapel tuxedo is a classic black-tie reference; lapel, cloth and fit are chosen for your event.",
   p4: "Sherwani silhouette and dupatta styling are planned around the ceremony, with decoration agreed before work begins.",
   p5: "A bandhgala is a strong option for formal Indian occasionwear. Collar, length and cloth are discussed for the intended event.",
@@ -586,7 +586,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "overcoats-bangalore",
     name: "Overcoats",
     image: "/images/overcoat.jpg",
-    imageAlt: "Camel belted overcoat on a hanger — reference for bespoke overcoat silhouettes",
+    imageAlt: "Herringbone wrap overcoat on a dress form — reference for bespoke overcoat silhouettes",
     short: "Bespoke overcoats cut to your measurements — single-breasted, double-breasted and Chesterfield directions, quoted at consultation.",
     title: "Bespoke Overcoats in Bangalore",
     description: "Commission a bespoke overcoat in Bangalore — single-breasted, double-breasted and Chesterfield directions, cut to your measurements with private home or office consultations. Quoted at consultation.",
@@ -620,7 +620,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "made-to-measure-bangalore",
     name: "Made-to-Measure",
     image: "/images/tailored-shirt.jpg",
-    imageAlt: "White dress shirt on a hanger — reference for made-to-measure shirting",
+    imageAlt: "Striped dress-shirt cuff and button detail — reference for made-to-measure shirting",
     short: "Personalised shirts and tailored garments adjusted to your measurements, preferences and intended use. Shirts from ₹1,200.",
     title: "Made-to-Measure Tailoring in Bangalore",
     description: "Explore made-to-measure tailoring in Bangalore with doorstep measurements, fabric assessment and a fit refined for your work, travel and daily wardrobe. Shirts from ₹1,200.",
@@ -652,7 +652,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "wedding-suits-bangalore",
     name: "Wedding Suiting",
     image: "/images/wedding-suit.jpg",
-    imageAlt: "Embroidered sherwani hanging against the sky — reference for wedding and ceremonial tailoring",
+    imageAlt: "White embroidered sherwani with covered buttons and a maroon pocket square — reference for wedding and ceremonial tailoring",
     short: "Suits, tuxedos and coordinated ceremonial wardrobes for grooms, families and wedding parties, planned around 30 days for group orders.",
     title: "Wedding Suits in Bangalore | Bespoke Groom Tailoring",
     description: "Plan bespoke wedding suits in Bangalore for grooms and families, with private fittings, coordinated styling and delivery scheduled around your ceremonies.",
@@ -682,7 +682,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "corporate-wardrobe-bangalore",
     name: "Corporate Wardrobe",
     image: "/images/corporate-wardrobe.jpg",
-    imageAlt: "Coordinated suits on hangers — reference for a corporate wardrobe programme",
+    imageAlt: "Coordinated suits on dress forms in an atelier — reference for a corporate wardrobe programme",
     short: "Consistent personal wardrobes and tailored team uniforms for leaders, hospitality teams and premium businesses.",
     title: "Corporate Wardrobe Tailoring in Bangalore",
     description: "Build a tailored corporate wardrobe in Bangalore, from executive suits and shirts to consistent uniforms for hospitality and premium service teams.",

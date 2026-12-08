@@ -57,9 +57,9 @@ export function Pricing() {
 
         <Reveal>
           <p className="mx-auto mt-6 max-w-2xl text-center text-[13px] leading-relaxed text-mute">
-            Garments without a published starting figure — including bandhgala, jodhpuri,
-            blazers, trousers, waistcoats, corporate programmes and women&apos;s
-            formalwear — are quoted individually once the cloth, construction and
+            Garments without a published starting figure — including overcoats, bandhgala,
+            jodhpuri, blazers, trousers, waistcoats, corporate programmes and
+            women&apos;s formalwear — are quoted individually once the cloth, construction and
             detailing are agreed. We do not publish figures we have not approved.
           </p>
         </Reveal>

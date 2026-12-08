@@ -4,7 +4,7 @@ import { Interstitial } from "@/site/components/Interstitial";
 export const metadata: Metadata = {
   title: "Page not found",
   description:
-    "This page could not be found. Return to Aurum Bespoke — appointment-only bespoke menswear in Bengaluru.",
+    "This page could not be found. Return to Aurum Bespoke — appointment-only bespoke tailoring in Bengaluru.",
   robots: { index: false, follow: true },
 };
 

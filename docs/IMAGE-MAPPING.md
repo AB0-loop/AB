@@ -177,3 +177,53 @@ labelled as a licensed reference, never as an Aurum commission.
 Service pages now each carry a relevant reference image (business-suit,
 tailored-shirt, wedding-suit, corporate-wardrobe, womens-bespoke-suit,
 overcoat) rendered in a captioned figure band under the page hero.
+
+---
+
+## H. Overcoats service image (2026-12-07, upstream commit 02c75d9)
+
+| File | Content | Source | Licence | Verification |
+|---|---|---|---|---|
+| images/overcoat.jpg | Camel belted overcoat on a hanger | Pexels 5424917 | Pexels License | No faces; **hanger-based — superseded by §I** |
+
+## I. Mannequin-led replacement round (2026-12-07, final audit)
+
+Direction tightened: garment presentation must be headless-mannequin-led —
+no hangers, no people, no faces, no heads. Craftsmanship imagery may use
+genuine tailoring close-ups (fabric, stitching, tools, cutting tables).
+
+### Replaced (hanger-based → mannequin / detail)
+
+| File | Previous content | New content | Source | Licence |
+|---|---|---|---|---|
+| images/wedding-suit.jpg | Sherwani on a hanger against the sky | White embroidered sherwani close-up (mandarin collar, covered buttons, pocket square) | Pexels 11670774 (Mr. Patel) | Pexels License |
+| images/bandhgala.jpg | Gold Jodhpuri sherwani on a hanger | Red silk traditional jacket, gold embroidery, covered buttons (detail) | Pexels 39866843 (Perry) | Pexels License |
+| images/tailored-shirt.jpg | White shirt on a hanger | Striped dress-shirt cuff and button macro | Pexels 46212 (Pixabay) | Pexels License |
+| images/kurta.jpg | Kurta on a hanger outdoors | Hand buttoning a patterned kurta, mandarin collar (detail; chin cropped out) | Pexels 4800613 (Rahul Pandit) | Pexels License |
+| images/corporate-wardrobe.jpg | Suits on hangers | Three suits on dress forms in an atelier | Pexels 6766385 (Tima Miroshnichenko) | Pexels License |
+| images/overcoat.jpg | Trench coat on a hanger | Herringbone wrap overcoat on a headless dress form | Pexels 19441759 (Zayona Fashion) | Pexels License |
+| images/tailoring-atelier.jpg | Fabric rolls and patterns (bright) | Cutting table: black cloth, paper patterns, shears, chalk, pincushion | Pexels 6461103 (Pavel Danilyuk) | Pexels License |
+
+### Retained (already compliant: mannequin-led or genuine craft close-ups)
+
+- images/business-suit.jpg — grey three-piece on a dress form (Pexels 13673656)
+- images/tuxedo.jpg — tuxedo on a dress form (Pexels 16213983)
+- images/womens-bespoke-suit.jpg — blazer on a dress form (Pexels 18951525)
+- images/blazer-jacket-front.jpg — jacket front on a mannequin (Pexels 6213709)
+- images/sherwani.jpg — embroidered placket close-up (Pexels 3817068)
+- images/fabric-detail.jpg — houndstooth cloth and cuff button (existing)
+- images/hero-cloth-shears.jpg (+ -mobile) — hands cutting cloth (Pexels 6461097)
+- images/jacket-canvas-detail.jpg — hands hand-stitching (Pexels 11482124)
+- images/consultation-fitting.jpg — hands marking a pattern (existing)
+
+### Rejected candidates (kept out)
+
+Pexels 40366339 / 32331589 (partial faces), 3023669 (partial face), 36872625
+(off-brand), 41212495 (reversed window text), 33800036 (retail look), 21855759
+(B&W), 18016521 (hanger), 39210712 (hanger), 35508907 (hanger), 28576622
+(hanger), 325876 (hangers), 5424917 (hanger), 3965543 (bright, weak), 7147567
+(bright), 37396066 (detail — held as spare), all worn-garment portraits.
+
+All replacements verified at full resolution: no faces/heads/people, no
+hangers, no watermarks, Pexels License, alt text rewritten, responsive crops
+(800×1200 cards, 900×1125 About, 1920/800×1100 hero), all HTTP 200 on preview.

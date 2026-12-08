@@ -1,3 +1,59 @@
+# AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, post-deployment deep audit)
+
+> Current delivery record. Earlier sections below are retained as history.
+
+## Status
+
+- **Preview (externally verified):** https://aurum-bespoke-preview.aurumbespoke0.workers.dev
+  (Worker `aurum-bespoke-preview`, version `62c227c6-1e05-4cef-a47b-bd179468d46d`).
+- **Production:** NOT deployed (owner approval required; `npm run launch`).
+- **Branch:** `main`. This change set builds on `02c75d9` (overcoats service,
+  warehouse address, founders, richer booking fields, public email restored).
+
+## Corrections in this change set
+
+1. **Images — mannequin-led round (7 replaced):** wedding-suit, bandhgala,
+   tailored-shirt, kurta, corporate-wardrobe, overcoat, tailoring-atelier.
+   All hanger-based or weak images replaced with headless-mannequin or genuine
+   tailoring-detail photography (Pexels-licensed, no faces/heads/people/
+   hangers/watermarks). 10 compliant images retained. Alt text rewritten.
+   Register: `docs/IMAGE-MAPPING.md` §I.
+2. **Broken logo fixed:** Interstitial pages (404/thank-you/error) referenced
+   non-existent `/brand/aurum-mark.png` → `/brand/aurum-mark-v2.png`.
+3. **Positioning:** remaining menswear-only phrasing corrected (Contact,
+   Privacy, 404 meta, PWA manifest) — women's formalwear is offered.
+4. **Pricing completeness:** overcoats added to the quoted-individually list.
+5. **Portfolio notes:** p1/p2 notes rewritten to match their items (were
+   mismatched: navy/checks copy on grey-three-piece/sherwani items).
+
+## Verified, not changed (Phase 1/2/4 findings)
+
+- **Email:** public `hello@aurumbespoke.com` everywhere in code (CONFIG single
+  source, bookings API, Worker, thank-you, privacy, JSON-LD, llms.txt);
+  `BOOKING_NOTIFY_EMAIL` default = `aurumbespokeofficial@gmail.com` in
+  `scripts/launch.mjs`. Cloudflare DNS re-verified: MX → Email Routing,
+  SPF + DKIM present, DMARC absent (recommend `v=DMARC1; p=none;` with
+  `rua=mailto:aurumbespokeofficial@gmail.com`). Token lacks Email Routing
+  permission — owner must confirm the `hello@aurumbespoke.com` →
+  `aurumbespokeofficial@gmail.com` rule + verified destination in the
+  dashboard, and the Web3Forms recipient. End-to-end email test pending.
+- **Scroll indicator:** exhaustive search (repo, all branches, production
+  HTML/JS/CSS) — no custom scroll-progress indicator exists; nothing removed.
+- **Architecture/SEO:** preserved — 18 canonical URLs (17 + overcoats),
+  sitemap/robots/llms, Web3Forms + WhatsApp, honest reviews fallback,
+  approved prices/timelines. Kaketsugi stance preserved pending owner
+  confirmation. Shipping/courier: no policy exists in project files — none
+  published; owner question outstanding (see final report).
+
+## Validation evidence
+
+`tsc --noEmit` ✓ · `build:static` ✓ (32 pages) · external preview sweep:
+18/18 routes 200, unknown 404, `/api/health` ok, `/api/reviews` honest-empty,
+13/13 images 200, sitemap 18 URLs, canonicals → aurumbespoke.com, email
+`hello@aurumbespoke.com` ×8 / old address ×0, 404 logo fixed (200).
+
+---
+
 # AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, final master execution)
 
 > This section is the current delivery record. Earlier sections are retained

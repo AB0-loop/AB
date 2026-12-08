@@ -48,7 +48,7 @@ export function Contact() {
                 <h3 className="mt-5 font-display text-2xl text-bone sm:text-3xl">For planners &amp; stylists</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-mute">
                   We collaborate with event planners, wedding stylists and hospitality teams to
-                  deliver coordinated menswear — groom’s party, corporate wardrobes and house
+                  deliver coordinated tailoring — groom’s party, corporate wardrobes and house
                   styles — built to a single standard.
                 </p>
               </div>

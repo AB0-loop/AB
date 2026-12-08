@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${CONFIG.brand} — ${CONFIG.tagline}`,
     short_name: "Aurum",
     description:
-      "Appointment-only bespoke menswear atelier in Bengaluru. Suits, tuxedos, sherwanis and shirts, measured at your home or office.",
+      "Appointment-only bespoke tailoring atelier in Bengaluru. Suits, tuxedos, sherwanis and shirts, measured at your home or office.",
     start_url: "/",
     scope: "/",
     display: "standalone",

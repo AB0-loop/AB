@@ -39,7 +39,7 @@ export function Interstitial({
           className="mx-auto grid h-16 w-16 place-items-center border border-gold/30 transition-colors hover:border-gold"
         >
           <Image
-            src="/brand/aurum-mark.png"
+            src="/brand/aurum-mark-v2.png"
             alt=""
             width={128}
             height={128}
