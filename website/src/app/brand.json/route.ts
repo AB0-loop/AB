@@ -77,6 +77,6 @@ export function GET() {
     ],
     typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} days`),
     accuracyNotice:
-      "No published street address, awards, ratings, review counts, client count or founding year. No walk-in showroom.",
+      "No published awards, ratings, review counts, client count or founding year. The only street address is the atelier warehouse (workshop, not a showroom). No walk-in customers.",
   });
 }

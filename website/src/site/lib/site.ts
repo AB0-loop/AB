@@ -120,8 +120,8 @@ export type PriceLine = {
  * stitching charge; fabric is not included. Do not add, round, or reinterpret.
  */
 export const PRICES: PriceLine[] = [
-  { key: "full-canvas-jacket", label: "Full Canvas Jacket", short: "Full canvas", amount: 20000, group: "jackets" },
-  { key: "half-canvas-jacket", label: "Half Canvas Jacket", short: "Half canvas", amount: 12500, group: "jackets" },
+  { key: "full-canvas-jacket", label: "Full Canvas Suit Jacket", short: "Full canvas", amount: 20000, group: "jackets" },
+  { key: "half-canvas-jacket", label: "Half Canvas Suit Jacket", short: "Half canvas", amount: 12500, group: "jackets" },
   { key: "full-canvas-overcoat", label: "Full Canvas Overcoat", short: "Full canvas", amount: 25000, group: "overcoats" },
   { key: "half-canvas-overcoat", label: "Half Canvas Overcoat", short: "Half canvas", amount: 16000, group: "overcoats" },
   { key: "basic-sherwani", label: "Basic Sherwani", short: "Basic sherwani", amount: 13000, group: "ethnic" },
@@ -133,9 +133,9 @@ export const PRICES: PriceLine[] = [
 ];
 
 export const PRICE_GROUPS: { key: PriceGroupKey; title: string; blurb: string }[] = [
-  { key: "jackets", title: "Jackets", blurb: "Half canvas and full canvas, priced separately." },
-  { key: "overcoats", title: "Overcoats", blurb: "Half canvas and full canvas, priced separately." },
-  { key: "ethnic", title: "Sherwani, Bundi & Waistcoat", blurb: "Bundi and waistcoat are different garments with different prices." },
+  { key: "jackets", title: "Suit Jackets", blurb: "The jacket of the suit. Half canvas and full canvas, priced separately." },
+  { key: "overcoats", title: "Overcoats", blurb: "Priced separately from suit jackets. Half canvas and full canvas." },
+  { key: "ethnic", title: "Sherwani, Bundi & Waistcoat", blurb: "The bundi and the waistcoat are distinct garments, each with its own price." },
   { key: "trousers", title: "Trousers", blurb: "Handmade trouser and trouser, priced separately." },
   { key: "shirts", title: "Shirts", blurb: "Tailored to your measurements." },
 ];
@@ -278,14 +278,25 @@ export const COLLECTIONS: Collection[] = [
     name: "Overcoats",
     tagline: "The outer layer",
     blurb: "Single-breasted, double-breasted and Chesterfield overcoats, in half canvas or full canvas construction.",
+    image: "/images/overcoat-on-stand.jpg",
+    alt: "Camel tailored overcoat with flap pockets on a headless wooden tailor's stand",
     priceKeys: ["half-canvas-overcoat", "full-canvas-overcoat"],
     href: "/services/overcoats-bangalore/",
+  },
+  {
+    id: "womens-formalwear",
+    name: "Women's Formalwear",
+    tagline: "The same discipline",
+    blurb: "Tailored suits, blazers and formal separates, measured and fitted with the same rigour as our menswear.",
+    image: "/images/womens-blazer-dress-form.jpg",
+    alt: "Grey herringbone tailored blazer on a women's dress form",
+    href: "/services/womens-bespoke-formalwear-bangalore/",
   },
   {
     id: "wedding-suits",
     name: "Wedding Suits",
     tagline: "The ceremony",
-    blurb: "Ceremonial tailoring for the groom — cut for comfort, movement and the photographs that last a lifetime.",
+    blurb: "Ceremonial tailoring for the groom, cut for comfort, movement and the photographs that last a lifetime.",
     priceKeys: ["half-canvas-jacket", "full-canvas-jacket"],
     timelineDays: 30,
     href: "/services/wedding-suits-bangalore/",
@@ -314,42 +325,45 @@ export const COLLECTIONS: Collection[] = [
     blurb: "Closed-collar formal jackets for Indian occasionwear, with collar, length and cloth discussed for the event.",
   },
   {
+    id: "bundis-kurtas",
+    name: "Bundis, Kurtas & Achkans",
+    tagline: "Festive & ceremonial",
+    blurb: "Bundis, kurtas and achkans measured and finished for the season and the function.",
+    priceKeys: ["bundi"],
+  },
+  {
+    id: "waistcoats",
+    name: "Waistcoats",
+    tagline: "The third piece",
+    blurb: "Waistcoats cut to sit cleanly under the jacket, for a three-piece suit or worn on their own.",
+    image: "/images/waistcoat-dress-form.jpg",
+    alt: "Tailored waistcoat on a dress form beside pattern sketches in a tailoring studio",
+    priceKeys: ["waistcoat"],
+  },
+  {
+    id: "trousers",
+    name: "Trousers",
+    tagline: "The foundation of the line",
+    blurb: "Trousers and handmade trousers, each priced as its own garment.",
+    priceKeys: ["handmade-trouser", "trouser"],
+  },
+  {
     id: "shirts",
     name: "Shirts",
-    tagline: "The foundation",
+    tagline: "Beneath it all",
     blurb: "Shirts tailored to your measurements, with collar, cuff and cloth chosen for how you wear them.",
     priceKeys: ["shirt"],
     timelineDays: 10,
     href: "/services/made-to-measure-bangalore/",
   },
   {
-    id: "kurtas-achkans",
-    name: "Kurtas & Achkans",
-    tagline: "Festive & ceremonial",
-    blurb: "Kurtas and achkans measured and finished for the season and the function.",
-  },
-  {
-    id: "blazers-trousers-waistcoats",
-    name: "Trousers, Waistcoats & Bundis",
-    tagline: "The separates",
-    blurb: "Handmade trousers, trousers, waistcoats and bundis, each priced as its own garment.",
-    priceKeys: ["handmade-trouser", "trouser", "waistcoat", "bundi"],
-  },
-  {
     id: "corporate-tailoring",
     name: "Corporate Tailoring",
     tagline: "For teams",
-    blurb: "Unified, branded wardrobes tailored for teams, hotels and premium establishments — repeatable and consistent.",
+    blurb: "Unified wardrobes tailored for teams, hotels and premium establishments, repeatable and consistent.",
     image: "/images/atelier-studio.jpg",
     alt: "Suit jackets on wooden tailor's stands in a bright studio, with a camel overcoat at the edge of frame",
     href: "/services/corporate-wardrobe-bangalore/",
-  },
-  {
-    id: "womens-formalwear",
-    name: "Women's Bespoke Formalwear",
-    tagline: "The same discipline",
-    blurb: "Bespoke women's suits, tailored blazers and formal separates — measured and fitted with the same rigour as our menswear.",
-    href: "/services/womens-bespoke-formalwear-bangalore/",
   },
 ];
 
@@ -451,12 +465,14 @@ export type PortfolioItem = {
 export const PORTFOLIO: PortfolioItem[] = [
   { id: "p1", title: "A Jacket in Its Fitting Stage", category: "Construction", tall: true, image: "/images/jacket-on-stand.jpg", alt: "Black bespoke jacket in its basted fitting stage on a headless wooden tailor's stand, with a tape measure over the lapel" },
   { id: "p2", title: "Canvas & Basting Detail", category: "Construction", tall: true, image: "/images/canvas-front-detail.jpg", alt: "Close-up of a jacket front showing the canvas interlining and white basting stitches before finishing" },
+  { id: "p4", title: "Basting on the Form", category: "Construction", tall: true, image: "/images/jacket-basting-dress-form.jpg", alt: "Camel jacket with white basting stitches marking the lapel and chest on a dress form" },
   { id: "p3", title: "Cloth & Cuff Detail", category: "Cloth", tall: true, image: "/images/fabric-detail.jpg", alt: "Close-up of a checked wool cloth and a sleeve cuff with a horn-effect button" },
 ];
 
 export const PORTFOLIO_NOTES: Record<string, string> = {
   p1: "A jacket is basted and tried on a form or on the wearer before it is finished. Half canvas or full canvas, lapel and button stance are agreed for your commission.",
   p2: "The canvas sits between cloth and lining and shapes the chest and lapel. Full canvas runs through the whole front; half canvas supports the chest.",
+  p4: "White basting threads mark the lapel roll and chest line so the jacket can be fitted and adjusted before it is stitched down for good.",
   p3: "Cloth weight, weave and cuff detail all affect how a garment sits. Compare real swatches rather than photographs.",
 };
 
@@ -490,7 +506,7 @@ export const FAQ = [
   },
   {
     q: "How much does a bespoke garment cost?",
-    a: "Our stitching charges are fixed: Half Canvas Jacket ₹12,500, Full Canvas Jacket ₹20,000, Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000, Basic Sherwani ₹13,000, Bundi ₹4,000, Waistcoat ₹3,000, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only. Fabric is not included. Garments not listed are discussed at consultation.",
+    a: "Our stitching charges are fixed: Half Canvas Suit Jacket ₹12,500, Full Canvas Suit Jacket ₹20,000, Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000, Basic Sherwani ₹13,000, Bundi ₹4,000, Waistcoat ₹3,000, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only. Fabric is not included. Garments not listed are discussed at consultation.",
   },
   {
     q: "How long does a bespoke garment take?",
@@ -503,10 +519,6 @@ export const FAQ = [
   {
     q: "Do you make tailoring for women?",
     a: "Yes. Women's bespoke formalwear — tailored suits, blazers, trousers and formal separates — is measured and fitted with the same process as our menswear. Pricing and timelines are confirmed at consultation.",
-  },
-  {
-    q: "Do you offer Kaketsugi, or invisible fabric reweaving?",
-    a: "Not at present. Kaketsugi is a specialist Japanese reweaving technique and we do not currently have the in-house capability or a verified specialist partner for it, so we do not accept reweaving commissions. If that changes we will announce it on the website.",
   },
   {
     q: "How many visits are needed?",
@@ -564,7 +576,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["A useful long-term wardrobe", "A commission should work with the shirts, shoes and occasions already in your life. We help decide whether a navy two-piece, charcoal business suit or separate jacket creates the most value."],
     ],
     faqs: [
-      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge: a Half Canvas Jacket is ₹12,500 and a Full Canvas Jacket is ₹20,000. A Trouser is ₹2,000, a Handmade Trouser ₹3,000 and a Waistcoat ₹3,000. All prices are for stitching only. Fabric is not included."],
+      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge: a Half Canvas Suit Jacket is ₹12,500 and a Full Canvas Suit Jacket is ₹20,000. A Trouser is ₹2,000, a Handmade Trouser ₹3,000 and a Waistcoat ₹3,000. All prices are for stitching only. Fabric is not included."],
       ["How long does a bespoke suit take?", "A standard suit is planned at around 15 days and a full-canvas suit at around 30 days. These timelines are agreed at consultation and are not unconditional guarantees."],
       ["How many fittings are needed?", "Most commissions involve an initial consultation and measurements followed by a trial fitting. Additional refinement is arranged when the garment or posture requires it."],
       ["Can I bring my own fabric?", "Yes. You bring or share the cloth, we assess its suitability, quantity and condition, then the design and charges are agreed. Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside our control."],
@@ -572,6 +584,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "overcoats-bangalore",
+    image: "/images/overcoat-on-stand.jpg",
+    imageAlt: "Camel tailored overcoat with flap pockets on a headless wooden tailor's stand",
     name: "Overcoats",
     short: "Bespoke overcoats cut to your measurements in half canvas or full canvas. Fixed stitching: Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000. Fabric not included.",
     title: "Bespoke Overcoats in Bangalore",
@@ -689,11 +703,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       ["Can appointments happen at our office?", "Yes. Team and executive consultations can be arranged at an office across Greater Bengaluru by appointment."],
       ["Is there a minimum order?", "Order scope depends on the garment and programme. Contact the atelier with your team size, roles and timeline for a specific proposal."],
-      ["How is a corporate programme priced?", "Each programme is quoted after we understand the garments, cloth and quantities involved. Our fixed stitching prices apply per garment — for example a Half Canvas Jacket is ₹12,500, a Trouser ₹2,000 and a Shirt ₹1,500 — and fabric is not included."],
+      ["How is a corporate programme priced?", "Each programme is quoted after we understand the garments, cloth and quantities involved. Our fixed stitching prices apply per garment — for example a Half Canvas Suit Jacket is ₹12,500, a Trouser ₹2,000 and a Shirt ₹1,500 — and fabric is not included."],
     ],
   },
   {
     slug: "womens-bespoke-formalwear-bangalore",
+    image: "/images/womens-blazer-dress-form.jpg",
+    imageAlt: "Grey herringbone tailored blazer on a women's dress form",
     name: "Women's Bespoke Formalwear",
     short: "Bespoke women's suits, tailored blazers, trousers and formal separates, measured and fitted with the same rigour as our menswear.",
     title: "Women's Bespoke Formal Wear in Bangalore",
@@ -775,7 +791,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
     title: "How Much Does a Bespoke Suit Cost in Bangalore?",
     metaTitle: "How Much Does a Bespoke Suit Cost in Bangalore? | Guide",
     description: "What bespoke suit pricing in Bangalore covers: fixed stitching charges, half canvas versus full canvas, and why fabric is separate.",
-    answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Half Canvas Jacket and ₹20,000 for a Full Canvas Jacket, with a Trouser at ₹2,000 and a Handmade Trouser at ₹3,000. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
+    answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Half Canvas Suit Jacket and ₹20,000 for a Full Canvas Suit Jacket, with a Trouser at ₹2,000 and a Handmade Trouser at ₹3,000. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
     sections: [
       ["What changes the price", "The largest variables are cloth, internal construction and labour. A lightweight worsted and a rare luxury fibre do not carry the same material cost. Full-canvas work takes more structure and time than a standard build. Functional buttonholes, unusual design requests and the complexity of the commission also affect the brief."],
       ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, alteration support, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],

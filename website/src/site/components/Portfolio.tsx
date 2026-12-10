@@ -8,7 +8,7 @@ import { setRequirement } from "../lib/requirement";
 
 // One business, one evening and one ethnic reference — each with its own
 // correctly-subject photograph. No image is reused across unrelated garments.
-const FEATURED_REFERENCE_IDS = new Set(["p1", "p2", "p3"]);
+const FEATURED_REFERENCE_IDS = new Set(["p1", "p2", "p3", "p4"]);
 
 const CATEGORY_REQUIREMENT: Record<string, string> = {
   Construction: "Business Suits",
@@ -44,11 +44,11 @@ export function Portfolio() {
             align="center"
             eyebrow="Construction references"
             title="How a jacket is built"
-            intro={`Three licensed photographs of tailoring construction and cloth. ${PORTFOLIO_DISCLAIMER}`}
+            intro={`Four licensed photographs of tailoring construction and cloth. ${PORTFOLIO_DISCLAIMER}`}
           />
         </div>
 
-        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-5">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {items.map((item) => (
             <Reveal key={item.id}>
               <button
@@ -62,7 +62,7 @@ export function Portfolio() {
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
-                  className="w-full object-cover"
+                  className="aspect-[4/5] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent opacity-80 group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-6">

@@ -9,6 +9,7 @@ import {
   formatINR,
 } from "../lib/site";
 import { Container, Eyebrow, Reveal } from "./ui";
+import { AskAbout } from "./AskAbout";
 
 /**
  * Fixed Stitching Prices & Timelines.
@@ -66,6 +67,10 @@ export function Pricing() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-[13px] leading-relaxed text-mute">
             {PRICE_DISCLAIMER} {PRICE_SECONDARY_NOTE}
           </p>
+        </Reveal>
+
+        <Reveal>
+          <AskAbout className="mt-10" />
         </Reveal>
 
         <Reveal>

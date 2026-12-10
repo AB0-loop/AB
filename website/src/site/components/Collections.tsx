@@ -36,7 +36,7 @@ export function Collections() {
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {COLLECTIONS.map((collection, index) => {
+          {COLLECTIONS.map((collection) => {
             const prices = collection.priceKeys ? priceSummary(collection.priceKeys) : "";
             return (
               <Reveal key={collection.id}>
@@ -45,27 +45,19 @@ export function Collections() {
                   className="group flex h-full flex-col overflow-hidden border border-line bg-ink transition-colors hover:border-gold/50"
                 >
                   {collection.image ? (
-                    <span className="relative block aspect-[4/3] overflow-hidden">
+                    <span className="relative block aspect-[4/5] overflow-hidden">
                       <img
                         src={collection.image}
                         alt={collection.alt ?? ""}
                         loading="lazy"
                         decoding="async"
                         width={800}
-                        height={600}
-                        className="h-full w-full object-cover object-[center_30%]"
+                        height={1000}
+                        className="h-full w-full object-cover object-[center_22%]"
                       />
                     </span>
                   ) : (
-                    <span
-                      aria-hidden
-                      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-ink-3 to-ink"
-                    >
-                      <span className="font-display text-7xl text-gold/25">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="absolute inset-3 border border-gold/15" />
-                    </span>
+                    <span aria-hidden className="mx-5 mt-5 block h-px bg-gradient-to-r from-gold/60 to-transparent" />
                   )}
                   <span className="px-5 pt-5 text-[12px] uppercase tracking-[0.2em] text-gold">
                     {collection.tagline}

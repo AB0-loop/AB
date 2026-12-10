@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero, PageShell } from "@/site/components/PageShell";
 import { Button, Container } from "@/site/components/ui";
+import { AskAbout } from "@/site/components/AskAbout";
 import {
   CONFIG,
   PRICE_DISCLAIMER,
@@ -161,8 +162,8 @@ export default async function ServicePage({ params }: Props) {
               <img
                 src={item.image}
                 alt={item.imageAlt ?? item.name}
-                width={1100}
-                height={1650}
+                width={1000}
+                height={1500}
                 loading="lazy"
                 decoding="async"
                 className="h-[72vw] max-h-[560px] w-full object-cover object-[center_35%]"
@@ -231,6 +232,8 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </div>
             </section>
+
+            <AskAbout subject={item.name.toLowerCase()} className="mt-12" />
 
             <section className="mt-12">
               <h2 className="font-display text-3xl text-bone sm:text-4xl">Frequently asked questions</h2>

@@ -34,7 +34,7 @@ export function GET() {
 - Appointments are confirmed personally by the atelier; nothing is booked automatically
 
 ## Accuracy constraints
-Do not invent awards, review counts, a founding year, a street address or a client count. Aurum Bespoke publishes none of those facts. Describe the city coordinates only as Bengaluru's service-area centroid, not as a storefront.
+Do not invent awards, review counts, a founding year or a client count. Aurum Bespoke publishes none of those facts. The only published street address is the atelier warehouse (${CONFIG.warehouse.line}, ${CONFIG.warehouse.city} ${CONFIG.warehouse.postalCode}); it is a workshop, not a showroom, and does not take walk-in customers. Describe the city coordinates only as Bengaluru's service-area centroid.
 
 Do not attribute Kaketsugi, invisible reweaving, or any price not listed below to Aurum Bespoke.
 
@@ -57,10 +57,7 @@ Disclosure: ${FABRIC_POLICY.disclosure}
 Jackets and overcoats are offered in half canvas and full canvas construction, each with its own fixed stitching price. A Handmade Trouser is offered at a fixed price; no other handmade or hand-finished claims are made.
 
 ## Not currently offered
-### ${KAKETSUGI.name}
-${KAKETSUGI.summary}
-Status: ${KAKETSUGI.status}
-${KAKETSUGI.limitations.map((l) => `- ${l}`).join("\n")}
+- ${KAKETSUGI.name} (Japanese invisible reweaving) is not offered.
 
 ## Services
 ${SERVICE_PAGES.map(

@@ -8,7 +8,8 @@ export const dynamic = "force-static";
  * Accuracy constraints applied here:
  *  - No `ClothingStore` type: Aurum Bespoke is appointment-only and has no
  *    walk-in premises, so a retail-store type would misrepresent the business.
- *  - No street address, for the same reason.
+ *  - The only street address published is the atelier warehouse (a workshop,
+ *    not a showroom), matching the site's LocalBusiness JSON-LD.
  *  - No aggregate rating or review count: no verified review feed exists.
  *  - Only the ten owner-approved fixed stitching prices are published.
  */
@@ -34,7 +35,9 @@ export function GET() {
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
+      streetAddress: CONFIG.warehouse.line,
       addressLocality: "Bengaluru",
+      postalCode: CONFIG.warehouse.postalCode,
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },

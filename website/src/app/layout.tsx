@@ -38,7 +38,7 @@ const cinzel = localFont({
   display: "swap",
 });
 
-const TITLE = `${CONFIG.brand} — Bespoke Suits & Tailored Menswear in Bengaluru`;
+const TITLE = `${CONFIG.brand} — Bespoke Suits, Overcoats & Formalwear in Bengaluru`;
 const DESCRIPTION =
   "Appointment-only bespoke tailoring in Bengaluru. Suits, overcoats, sherwanis and shirts, fitted at your home or office. Fixed stitching prices; fabric not included.";
 
