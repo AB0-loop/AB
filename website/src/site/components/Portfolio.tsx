@@ -55,7 +55,6 @@ export function Portfolio() {
                 type="button"
                 onClick={() => setActive(item)}
                 className="group relative block w-full overflow-hidden border border-line text-left"
-                aria-label={`View construction reference: ${item.title}`}
               >
                 <img
                   src={item.image}

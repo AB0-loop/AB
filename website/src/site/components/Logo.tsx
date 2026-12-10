@@ -20,7 +20,7 @@ export function Logo({ className, markOnly = false }: LogoProps) {
   return (
     <Link
       href="/"
-      aria-label={`${CONFIG.brand} ${CONFIG.shortTagline} — home`}
+      aria-label={markOnly ? `${CONFIG.brand} — home` : undefined}
       className={cn("group inline-flex shrink-0 items-center gap-3.5", className)}
     >
       <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden border border-gold/30 transition-colors group-hover:border-gold/70">
@@ -43,7 +43,7 @@ export function Logo({ className, markOnly = false }: LogoProps) {
           </span>
           <span className="mt-2 flex items-center gap-2">
             <span aria-hidden className="h-px w-3 bg-gold/50" />
-            <span className="text-[8px] font-medium uppercase tracking-[0.4em] text-gold/70">
+            <span className="text-[10px] font-medium uppercase tracking-[0.32em] text-gold/80">
               {CONFIG.shortTagline}
             </span>
           </span>

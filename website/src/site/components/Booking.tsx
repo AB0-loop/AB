@@ -484,7 +484,7 @@ export function Booking() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="bk-group" className={labelCls}>Group size <span className="normal-case text-mute/70">(wedding / corporate)</span></label>
+                      <label htmlFor="bk-group" className={labelCls}>Group size <span className="normal-case text-mute">(wedding / corporate)</span></label>
                       <select
                         id="bk-group"
                         className={fieldCls}
