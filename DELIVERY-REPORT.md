@@ -1,3 +1,47 @@
+# AURUM BESPOKE — DELIVERY REPORT (2026-12-10, tariff ledger + imagery completion)
+
+## Status
+
+- **Branch:** `main`. Builds on `91fe4be`.
+- **Production:** Worker `aurum-bespoke` on custom domains `aurumbespoke.com` and `www.aurumbespoke.com`,
+  deployed with the existing `wrangler deploy` configuration from `website/`.
+
+## What this change set adds
+
+1. **Three new garment images** — `shirt.jpg`, `bandhgala.jpg`, `wedding-suit.jpg` — closing three of
+   the open gaps recorded in `docs/IMAGE-REGISTER.md`. Each shows the exact garment on a headless
+   tailoring form: no face, no person wearing it, no hanger, no shop window, no text or watermark.
+   They are captioned as reference illustration on the page, never as Aurum photography.
+2. **Wired into the site:** Shirts, Bandhgala & Jodhpuri and Wedding Suits cards on the homepage, plus
+   the Made-to-Measure and Wedding Suiting service pages. Service-page captions now read from a
+   per-image `imageCredit`, so licensed stock and reference illustration are never described alike.
+3. **Fixed Stitching Prices rebuilt as a tariff ledger** — a full-bleed warm-ivory ruled sheet, one
+   line per garment, leader dots, figures set large in the display face with tabular numerals. The
+   indicative timelines stay on the dark band beneath it. Same ten approved prices, same grouping
+   rules, no "from" or "onwards" phrasing anywhere.
+4. **Theme tokens added** for the paper surface (`paper`, `paper-2`, `paper-ink`, `paper-mute`,
+   `paper-line`, `goldink`).
+
+## Verification performed
+
+- `npx tsc --noEmit` — clean.
+- `npm run build` and `npm run build:static` — both pass (32 pages, 22 HTML documents).
+- Link sweep over the export: 79 unique internal links, **0 broken**, every image `src` resolves to a
+  file on disk, no unused images.
+- Prices: a repository-wide search for `₹` returns only the ten approved figures plus the schema.org
+  range `₹1,500–₹25,000` (their minimum and maximum).
+
+## Deviations, stated plainly
+
+- Original Aurum photography does not exist yet. The three new garment pictures are commissioned
+  reference illustrations because no licensed photograph of those garments met the standard; every
+  rejected candidate is recorded in `docs/IMAGE-REGISTER.md`. Replacing them with real Aurum
+  photography is the fix, and it is the one item here that does not fully meet the stated standard.
+- Sherwani, kurta, standalone trouser and tuxedo cards still have no compliant picture and keep their
+  typographic panel. That gap is not hidden.
+
+---
+
 # AURUM BESPOKE — FINAL DELIVERY REPORT (2026-12-07, post-deployment deep audit)
 
 > Current delivery record. Earlier sections below are retained as history.

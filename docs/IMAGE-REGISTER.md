@@ -64,3 +64,27 @@ partially in frame), 33867508 (mannequin head only).
 No compliant licensed image was found for: tuxedo, sherwani, bandhgala, kurta/bundi, shirt, trousers, wedding suit.
 Those cards are text-only. Closing this needs original Aurum photography (garments on headless forms, natural light).
 Licence evidence for hero-cloth-shears, tailoring-atelier and fabric-detail (carried over) is still not re-verified at the source page.
+
+---
+
+## Added in the 2026-12-10 imagery release (commissioned reference illustration)
+
+Owned by this project, no third-party rights, no watermark, no identifiable person, no brand marks.
+Captioned on the page as "Reference illustration — not an Aurum Bespoke commission". 1280×1920,
+charcoal seamless backdrop, single warm key light, headless tailoring form, no face, no hanger.
+
+| File | Subject check | Placement |
+|---|---|---|
+| shirt.jpg | Ivory shirt, spread collar, double cuffs, on a dress form. Accurate formal shirt. | Shirts card, Made-to-Measure service page |
+| bandhgala.jpg | Black closed standing collar, covered buttons, structured chest. Accurate Bandhgala/Jodhpuri — not a sherwani. | Bandhgala & Jodhpuri card |
+| wedding-suit.jpg | Ivory three-piece, peak lapels, satin facing, on a headless form. Accurate wedding suit. | Wedding Suits card, Wedding Suiting service page |
+
+**Also reviewed and rejected in that round:** Pexels 16213982 / 16213983 (tuxedo, but the trousers hang
+from a hanger), 37396063 (sherwani on a hanger outdoors), 2060241 (Jodhpuri on a wire hanger),
+18951525 / 18951527 (women's blazer in a retail interior — the herringbone form above was accepted
+instead), 6510211 (styled with denim), 7778197 (crop without garment identity), 33867508 (mannequin
+head with third-party branding).
+
+**Open gap after that round:** sherwanis, kurtas, standalone trousers and tuxedos still have no
+compliant picture and keep the typographic panel. Licence evidence for hero-cloth-shears,
+tailoring-atelier and fabric-detail (carried over) is still not re-verified at the source page.

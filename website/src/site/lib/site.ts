@@ -297,6 +297,8 @@ export const COLLECTIONS: Collection[] = [
     name: "Wedding Suits",
     tagline: "The ceremony",
     blurb: "Ceremonial tailoring for the groom, cut for comfort, movement and the photographs that last a lifetime.",
+    image: "/images/wedding-suit.jpg",
+    alt: "Ivory three-piece wedding suit with peak lapels displayed on a headless tailoring form",
     priceKeys: ["half-canvas-jacket", "full-canvas-jacket"],
     timelineDays: 30,
     href: "/services/wedding-suits-bangalore/",
@@ -323,6 +325,8 @@ export const COLLECTIONS: Collection[] = [
     name: "Bandhgala & Jodhpuri",
     tagline: "Closed collar",
     blurb: "Closed-collar formal jackets for Indian occasionwear, with collar, length and cloth discussed for the event.",
+    image: "/images/bandhgala.jpg",
+    alt: "Black bandhgala jacket with a closed standing collar and covered buttons on a headless tailoring form",
   },
   {
     id: "bundis-kurtas",
@@ -352,6 +356,8 @@ export const COLLECTIONS: Collection[] = [
     name: "Shirts",
     tagline: "Beneath it all",
     blurb: "Shirts tailored to your measurements, with collar, cuff and cloth chosen for how you wear them.",
+    image: "/images/shirt.jpg",
+    alt: "Ivory bespoke dress shirt with a spread collar and double cuffs on a headless tailoring form",
     priceKeys: ["shirt"],
     timelineDays: 10,
     href: "/services/made-to-measure-bangalore/",
@@ -537,9 +543,11 @@ export const FAQ = [
 export type ServicePage = {
   slug: string;
   name: string;
-  /** Licensed reference photograph for this service (never an Aurum commission). */
+  /** Reference photograph for this service (never an Aurum commission). */
   image?: string;
   imageAlt?: string;
+  /** Caption printed beneath the picture; defaults to the licensed-stock wording. */
+  imageCredit?: string;
   short: string;
   title: string;
   description: string;
@@ -620,6 +628,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "made-to-measure-bangalore",
+    image: "/images/shirt.jpg",
+    imageAlt: "Ivory bespoke dress shirt with a spread collar and double cuffs on a headless tailoring form",
+    imageCredit: "Reference illustration — not an Aurum Bespoke commission",
     name: "Made-to-Measure",
     short: "Personalised shirts and tailored garments adjusted to your measurements, preferences and intended use. Shirt stitching is a fixed ₹1,500, fabric not included.",
     title: "Made-to-Measure Tailoring in Bangalore",
@@ -650,6 +661,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "wedding-suits-bangalore",
+    image: "/images/wedding-suit.jpg",
+    imageAlt: "Ivory three-piece wedding suit with peak lapels on a headless tailoring form",
+    imageCredit: "Reference illustration — not an Aurum Bespoke commission",
     name: "Wedding Suiting",
     short: "Suits, tuxedos and coordinated ceremonial wardrobes for grooms, families and wedding parties, planned around 30 days for group orders.",
     title: "Wedding Suits in Bangalore | Bespoke Groom Tailoring",

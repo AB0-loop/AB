@@ -17,6 +17,14 @@
   --color-body: #c9c3b8;
   --color-mute: #9a958b;
 
+  /* Pattern paper — the tariff ledger surface */
+  --color-paper: #f4efe4;
+  --color-paper-2: #eae2d2;
+  --color-paper-ink: #16150f;
+  --color-paper-mute: #6b655a;
+  --color-paper-line: #16150f26;
+  --color-goldink: #7a6130;
+
   /* Type families */
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, sans-serif;

@@ -169,7 +169,7 @@ export default async function ServicePage({ params }: Props) {
                 className="h-[72vw] max-h-[560px] w-full object-cover object-[center_35%]"
               />
               <figcaption className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
-                Licensed stock photograph — not an Aurum Bespoke commission
+                {item.imageCredit ?? "Licensed stock photograph — not an Aurum Bespoke commission"}
               </figcaption>
             </figure>
           </Container>
