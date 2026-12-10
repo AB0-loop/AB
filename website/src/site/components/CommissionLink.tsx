@@ -22,7 +22,7 @@ export function CommissionLink({
     <a
       href="#booking"
       data-requirement={requirement}
-      aria-label={label ?? `Book a consultation for ${requirement}`}
+      aria-label={label}
       onClick={() => setRequirement(requirement)}
       className={className}
     >

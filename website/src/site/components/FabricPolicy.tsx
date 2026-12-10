@@ -41,8 +41,7 @@ export function FabricPolicy() {
 
           <ol className="space-y-px border border-line bg-line">
             {FABRIC_POLICY.steps.map((step, i) => (
-              <Reveal key={step.title}>
-                <li className="flex gap-5 bg-ink p-6 sm:gap-7 sm:p-8">
+                <li key={step.title} className="flex gap-5 bg-ink p-6 sm:gap-7 sm:p-8">
                   <span className="font-display text-2xl text-gold/70 sm:text-3xl">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -53,7 +52,6 @@ export function FabricPolicy() {
                     </p>
                   </div>
                 </li>
-              </Reveal>
             ))}
           </ol>
         </div>

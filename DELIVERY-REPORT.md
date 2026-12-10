@@ -666,3 +666,18 @@ Release is **not** recommended until the Google review refresh is authorised, be
 the one item where the site currently shows a link instead of content — but that is a
 degraded-honest state, not a defect, and it does not block the accuracy and reliability fixes
 that are the substance of this change.
+
+---
+
+## Release 2026-12-10 (b) — imagery, accessibility, consultation prompts
+
+- Added four licensed, garment-accurate Pexels photographs (overcoat, women's blazer on a dress form,
+  waistcoat on a dress form, basted jacket) — see `docs/IMAGE-REGISTER.md` for sources and rejections.
+- Canvas jackets are labelled **Suit Jackets**; overcoats remain a separate group. The ten fixed stitching prices
+  were re-verified in the built output (only those ten amounts appear on the site).
+- Added `AskAbout` consultation prompts; removed the Kaketsugi "not offered" block from public pages.
+- Accessibility: list semantics, label-in-name, contrast. Lighthouse (lab, simulated mobile) before this fix:
+  perf 96 / a11y 91 / best-practices 54 / SEO 100. Best-practices is dominated by Microsoft Clarity
+  (third-party cookies + an uncaught error inside clarity.ms/tag).
+- **Unverified:** email delivery via Web3Forms. Web3Forms rejects requests from this build environment's server IP
+  (HTTP 403), so the browser-side submit could not be exercised here. Confirm once from a phone.
