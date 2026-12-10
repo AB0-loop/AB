@@ -8,12 +8,12 @@ import { setRequirement } from "../lib/requirement";
 
 // One business, one evening and one ethnic reference — each with its own
 // correctly-subject photograph. No image is reused across unrelated garments.
-const FEATURED_REFERENCE_IDS = new Set(["p1", "p3", "p4"]);
+const FEATURED_REFERENCE_IDS = new Set(["p1", "p2", "p3"]);
 
 const CATEGORY_REQUIREMENT: Record<string, string> = {
-  Business: "Business Suits",
-  Evening: "Tuxedos",
-  Ethnic: "Sherwanis",
+  Construction: "Business Suits",
+  Cloth: "Business Suits",
+  Atelier: "Business Suits",
 };
 
 export function Portfolio() {
@@ -42,9 +42,9 @@ export function Portfolio() {
         <div className="flex flex-col items-center gap-4 text-center">
           <SectionHeading
             align="center"
-            eyebrow="Style references"
-            title="Ideas for your commission"
-            intro={`Three licensed style references — one business, evening and ethnic. ${PORTFOLIO_DISCLAIMER}`}
+            eyebrow="Construction references"
+            title="How a jacket is built"
+            intro={`Three licensed photographs of tailoring construction and cloth. ${PORTFOLIO_DISCLAIMER}`}
           />
         </div>
 
@@ -55,7 +55,7 @@ export function Portfolio() {
                 type="button"
                 onClick={() => setActive(item)}
                 className="group relative block w-full overflow-hidden border border-line text-left"
-                aria-label={`View style reference: ${item.title}`}
+                aria-label={`View construction reference: ${item.title}`}
               >
                 <img
                   src={item.image}
@@ -98,7 +98,7 @@ export function Portfolio() {
               type="button"
               onClick={() => setActive(null)}
               className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center border border-gold/30 bg-ink/70 text-gold backdrop-blur transition-colors hover:border-gold hover:bg-gold hover:text-ink"
-              aria-label="Close style reference"
+              aria-label="Close construction reference"
             >
               <Close className="h-5 w-5" />
             </button>
@@ -106,7 +106,7 @@ export function Portfolio() {
             <div className="bg-ink">
               <img
                 src={active.image}
-                alt={`Illustrative style reference: ${active.title}`}
+                alt={active.alt}
                 className="h-full max-h-[42vh] w-full object-cover sm:max-h-[50vh] md:max-h-[86vh]"
               />
             </div>
@@ -125,7 +125,7 @@ export function Portfolio() {
                 }}
                 className="mt-8 inline-flex items-center justify-center gap-2 bg-gold px-7 py-4 text-[12px] font-medium uppercase tracking-[0.22em] text-ink transition-colors hover:bg-gold-2"
               >
-                Use as a style reference
+                Book a consultation
               </a>
             </div>
           </div>

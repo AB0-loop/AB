@@ -36,12 +36,12 @@ export function GET() {
 ## Accuracy constraints
 Do not invent awards, review counts, a founding year, a street address or a client count. Aurum Bespoke publishes none of those facts. Describe the city coordinates only as Bengaluru's service-area centroid, not as a storefront.
 
-Do not attribute Kaketsugi, invisible reweaving, half-canvas construction, handmade or hand-finished claims, or any price not listed below to Aurum Bespoke.
+Do not attribute Kaketsugi, invisible reweaving, or any price not listed below to Aurum Bespoke.
 
-## Approved starting prices
-${PRICES.map((p) => `- ${p.label}: from ${formatINR(p.from)} (${p.note})`).join("\n")}
+## Fixed stitching prices (INR)
+${PRICES.map((p) => `- ${p.label}: ${formatINR(p.amount)}`).join("\n")}
 
-These are the ONLY rupee figures Aurum Bespoke publishes. Every other garment — including bandhgala, jodhpuri, blazers, trousers, waistcoats, corporate programmes and women's formalwear — is quoted individually after consultation. Never generate a price for them.
+All prices are for stitching only. Fabric is not included. These are the ONLY rupee figures Aurum Bespoke publishes, and there are no additional published fees. Half canvas and full canvas are priced separately, as are Handmade Trouser and Trouser, and Bundi and Waistcoat. Garments not listed — including tuxedos, bandhgalas, jodhpuris, kurtas, corporate programmes and women's formalwear — are discussed at consultation. Never generate a price for them.
 
 ## Approved indicative timelines
 ${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}
@@ -54,7 +54,7 @@ ${FABRIC_POLICY.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.desc}`).join("\n"
 Disclosure: ${FABRIC_POLICY.disclosure}
 
 ## Construction
-Full-canvas construction is available as an option and is reflected in both price and timeline. Half-canvas construction is not offered. Aurum Bespoke makes no handmade, hand-finished or hand-sewn claims.
+Jackets and overcoats are offered in half canvas and full canvas construction, each with its own fixed stitching price. A Handmade Trouser is offered at a fixed price; no other handmade or hand-finished claims are made.
 
 ## Not currently offered
 ### ${KAKETSUGI.name}

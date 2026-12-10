@@ -23,9 +23,10 @@ ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${
 - Clients bring or share their own fabric. It is assessed for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
 - Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside Aurum Bespoke's control.
 
-## Approved starting prices
-${PRICES.map((p) => `- ${p.label}: from ${formatINR(p.from)}`).join("\n")}
-- All other garments are quoted individually after consultation. No other figure is published.
+## Fixed stitching prices (INR)
+${PRICES.map((p) => `- ${p.label}: ${formatINR(p.amount)}`).join("\n")}
+- All prices are for stitching only. Fabric is not included.
+- Garments not listed (for example tuxedos, bandhgalas, kurtas and women's formalwear) are discussed at consultation. No other figure is published.
 
 ## Approved indicative timelines
 ${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}

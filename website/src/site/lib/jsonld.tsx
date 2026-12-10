@@ -1,5 +1,4 @@
 import {
-  COLLECTIONS,
   CONFIG,
   FAQ,
   PRICES,
@@ -19,14 +18,12 @@ const SITE_ID = `${CONFIG.websiteUrl}/#website`;
  *    reviews that are genuinely on the page and that meet its eligibility
  *    rules; our review mirror is empty until the Business Profile API is
  *    authorised, so claiming a rating would be fabricated data.
- *  - Prices appear only where the business has approved a starting figure.
+ *  - Prices are the ten fixed stitching charges only; fabric is excluded.
  *  - The atelier warehouse address is published (real premises); the business
  *    model remains private consultation, not walk-in retail.
- *  - No half-canvas or handmade claims appear.
+ *  - Half canvas and full canvas are both offered and priced separately.
  */
 function graph() {
-  const pricedCollections = COLLECTIONS.filter((c) => typeof c.priceFrom === "number");
-
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,8 +45,8 @@ function graph() {
         image: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
         telephone: CONFIG.phoneHref.replace("tel:", ""),
         email: CONFIG.email,
-        // Lowest approved starting price, matching the figures visible on site.
-        priceRange: "₹1,200+",
+        // Lowest to highest fixed stitching price published on the site.
+        priceRange: "₹1,500–₹25,000",
         currenciesAccepted: "INR",
         founder: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
         employee: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
@@ -82,21 +79,14 @@ function graph() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Bespoke Commissions",
-          itemListElement: pricedCollections.map((c) => ({
+          itemListElement: PRICES.map((p) => ({
             "@type": "Offer",
             priceCurrency: "INR",
-            // A starting price, expressed as the approved lower bound.
-            price: c.priceFrom,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              priceCurrency: "INR",
-              minPrice: c.priceFrom,
-              description: `Starting price for ${c.name.toLowerCase()}. Final quotation follows consultation.`,
-            },
+            price: p.amount,
+            description: "Fixed stitching price. Fabric not included.",
             itemOffered: {
               "@type": "Service",
-              name: c.name,
-              description: c.blurb,
+              name: p.label,
               provider: { "@id": ORG_ID },
             },
           })),
@@ -107,7 +97,6 @@ function graph() {
           ...SOCIALS.filter((s) => s.key !== "whatsapp").map((s) => s.href),
         ],
         hasMap: CONFIG.googleBusinessProfile,
-        paymentAccepted: "Cash, UPI, Bank Transfer, Card",
         knowsLanguage: ["en-IN", "hi", "ur", "kn"],
         knowsAbout: [
           "Bespoke tailoring",
@@ -195,7 +184,7 @@ export function JsonLd() {
   );
 }
 
-/** Approved starting prices, exported for machine-readable endpoints. */
+/** Fixed stitching prices, exported for machine-readable endpoints. */
 export const APPROVED_PRICES = PRICES;
 
 /** Approved indicative timelines, exported for machine-readable endpoints. */

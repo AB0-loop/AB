@@ -40,7 +40,7 @@ const cinzel = localFont({
 
 const TITLE = `${CONFIG.brand} — Bespoke Suits & Tailored Menswear in Bengaluru`;
 const DESCRIPTION =
-  "Aurum Bespoke is an appointment-only bespoke tailoring atelier in Bengaluru. Suits, tuxedos, sherwanis, shirts, ethnic wear and women's formalwear, measured and fitted at your home or office. Business suits from ₹15,000. Fit that speaks before you do.";
+  "Appointment-only bespoke tailoring in Bengaluru. Suits, overcoats, sherwanis and shirts, fitted at your home or office. Fixed stitching prices; fabric not included.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(CONFIG.websiteUrl),

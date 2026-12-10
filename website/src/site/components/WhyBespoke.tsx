@@ -15,17 +15,16 @@ export function WhyBespoke() {
 
         <figure className="relative mt-10 overflow-hidden border border-line sm:mt-14">
           <img
-            src="/images/jacket-canvas-detail.jpg"
-            alt="Hands hand-stitching grey suiting cloth — licensed reference photograph of the construction work"
+            src="/images/canvas-front-detail.jpg"
+            alt="Jacket front showing the canvas interlining and white basting stitches before finishing — licensed stock photograph"
             loading="lazy"
             decoding="async"
-            width={1536}
-            height={1024}
-            className="h-[46vw] max-h-[420px] w-full object-cover"
+            width={1100}
+            height={1650}
+            className="h-[56vw] max-h-[420px] w-full object-cover object-[center_40%]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/75 to-transparent px-6 pb-6 pt-12 text-[13px] leading-relaxed text-body sm:px-8">
-            Hand stitching — the work nobody sees, and the work that decides how the garment still
-            sits two years from now.
+            The canvas inside a jacket — the work nobody sees, and the work that decides how the garment sits over time.
           </figcaption>
         </figure>
 

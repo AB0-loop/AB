@@ -73,9 +73,9 @@ export default async function LocationPage({ params }: Props) {
       image: `${CONFIG.websiteUrl}/brand/icon-512.png`,
       telephone: CONFIG.phoneHref.replace("tel:", ""),
       email: CONFIG.email,
-      // Consistent with entity.json and the root JSON-LD: the lowest approved
-      // starting price, not a currency-symbol band.
-      priceRange: "₹1,200+",
+      // Consistent with entity.json and the root JSON-LD: lowest to highest
+      // fixed stitching price.
+      priceRange: "₹1,500–₹25,000",
       address: {
         "@type": "PostalAddress",
         addressLocality: place.name,

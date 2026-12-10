@@ -44,12 +44,12 @@ export default function AboutPage() {
               src="/images/tailoring-atelier.jpg"
               width={900}
               height={1125}
-              alt="Illustrative tailoring image, not a photograph of the Aurum Bespoke atelier"
+              alt="Brown paper pattern pieces, tailor's chalk, a ruler and shears on black cloth — licensed stock photograph, not the Aurum Bespoke atelier"
               className="h-full w-full object-cover"
               loading="lazy"
             />
             <p className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
-              Illustrative reference image
+              Licensed stock photograph — not the Aurum atelier
             </p>
           </div>
           <div>

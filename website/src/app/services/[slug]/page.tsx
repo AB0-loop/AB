@@ -9,14 +9,18 @@ import {
   PROCESS,
   SERVICE_AREAS,
   SERVICE_PAGES,
-  SERVICE_STARTING_PRICE,
+  SERVICE_PRICE_KEYS,
+  PRICE_HEADING,
+  priceOf,
+  type PriceLine,
   TIMELINES,
   whatsappLink,
   formatINR,
 } from "@/site/lib/site";
 
-/** Approved starting price for this service page, if one exists. */
-const startingPriceFor = (slug: string): number | undefined => SERVICE_STARTING_PRICE[slug];
+/** Fixed stitching price lines relevant to this service page, if any are listed. */
+const priceLinesFor = (slug: string): PriceLine[] =>
+  (SERVICE_PRICE_KEYS[slug] ?? []).map((k) => priceOf(k)).filter((p): p is PriceLine => Boolean(p));
 
 /** Approved indicative timeline label for this service page, if one exists. */
 function timelineFor(slug: string): string | undefined {
@@ -60,8 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${CONFIG.websiteUrl}/services/${item.slug}`,
       images: [
         {
-          url: item.image,
-          alt: item.imageAlt,
+          url: item.image ?? "/brand/og-image.jpg",
+          alt: item.image ? (item.imageAlt ?? item.name) : "Aurum Bespoke — bespoke tailoring in Bengaluru",
         },
       ],
     },
@@ -102,16 +106,20 @@ export default async function ServicePage({ params }: Props) {
           addressCountry: "IN",
         },
       })),
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "INR",
-        // Price is emitted only where the business has approved a starting
-        // figure. Services without one carry no price at all.
-        ...(startingPriceFor(item.slug) ? { price: startingPriceFor(item.slug) } : {}),
-        description: startingPriceFor(item.slug)
-          ? PRICE_DISCLAIMER
-          : "Quoted individually after consultation",
-      },
+      offers: priceLinesFor(item.slug).length
+        ? priceLinesFor(item.slug).map((line) => ({
+            "@type": "Offer",
+            name: line.label,
+            priceCurrency: "INR",
+            price: line.amount,
+            description: PRICE_DISCLAIMER,
+            itemOffered: { "@type": "Service", name: line.label },
+          }))
+        : {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            description: "Confirmed at consultation",
+          },
     },
     {
       "@context": "https://schema.org",
@@ -146,22 +154,48 @@ export default async function ServicePage({ params }: Props) {
         }
       />
 
-      <section className="border-t border-line bg-ink py-10 sm:py-12">
+      {item.image ? (
+        <section className="border-t border-line bg-ink py-10 sm:py-12">
+          <Container>
+            <figure className="overflow-hidden border border-line">
+              <img
+                src={item.image}
+                alt={item.imageAlt ?? item.name}
+                width={1100}
+                height={1650}
+                loading="lazy"
+                decoding="async"
+                className="h-[72vw] max-h-[560px] w-full object-cover object-[center_35%]"
+              />
+              <figcaption className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
+                Licensed stock photograph — not an Aurum Bespoke commission
+              </figcaption>
+            </figure>
+          </Container>
+        </section>
+      ) : null}
+
+      <section className="border-t border-line bg-ink py-12 sm:py-14">
         <Container>
-          <figure className="overflow-hidden border border-line">
-            <img
-              src={item.image}
-              alt={item.imageAlt}
-              width={1600}
-              height={1000}
-              loading="lazy"
-              decoding="async"
-              className="h-[52vw] max-h-[480px] w-full object-cover sm:h-[38vw]"
-            />
-            <figcaption className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
-              Licensed reference photograph — not an Aurum Bespoke commission
-            </figcaption>
-          </figure>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">{PRICE_HEADING}</p>
+          {priceLinesFor(item.slug).length ? (
+            <>
+              <dl className="mt-6 grid gap-x-10 sm:grid-cols-2">
+                {priceLinesFor(item.slug).map((line) => (
+                  <div key={line.key} className="flex items-baseline justify-between gap-4 border-b border-line py-4">
+                    <dt className="text-[15px] text-body">{line.label}</dt>
+                    <dd className="font-display text-2xl text-gold">{formatINR(line.amount)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 text-[13px] text-mute">{PRICE_DISCLAIMER}</p>
+            </>
+          ) : (
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-body">
+              The price for this service is confirmed at consultation once the garment, construction and
+              detailing are agreed. {PRICE_DISCLAIMER}
+            </p>
+          )}
         </Container>
       </section>
 
@@ -235,13 +269,11 @@ export default async function ServicePage({ params }: Props) {
               <li>Home or office consultation</li>
               <li>20+ point measurement study</li>
               <li>Your fabric assessed before cutting</li>
-              {startingPriceFor(item.slug) ? (
-                <li className="text-gold">
-                  From {formatINR(startingPriceFor(item.slug) as number)}
-                </li>
-              ) : (
-                <li>Quoted at consultation</li>
-              )}
+              <li className="text-gold">
+                {priceLinesFor(item.slug).length
+                  ? "Fixed stitching prices — fabric not included"
+                  : "Price confirmed at consultation"}
+              </li>
               {timelineFor(item.slug) && <li>{timelineFor(item.slug)}</li>}
               <li>Delivery schedule confirmed before work begins</li>
             </ul>

@@ -10,7 +10,7 @@ export const dynamic = "force-static";
  *    walk-in premises, so a retail-store type would misrepresent the business.
  *  - No street address, for the same reason.
  *  - No aggregate rating or review count: no verified review feed exists.
- *  - Only business-approved starting prices are published.
+ *  - Only the ten owner-approved fixed stitching prices are published.
  */
 export function GET() {
   return Response.json({
@@ -29,8 +29,8 @@ export function GET() {
     ],
     telephone: CONFIG.phoneDisplay,
     email: CONFIG.email,
-    // Lowest approved starting price — matches the figures visible on the site.
-    priceRange: "₹1,200+",
+    // Lowest to highest fixed stitching price published on the site.
+    priceRange: "₹1,500–₹25,000",
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
@@ -45,11 +45,12 @@ export function GET() {
       itemListElement: PRICES.map((p) => ({
         "@type": "Offer",
         priceCurrency: "INR",
-        price: p.from,
+        price: p.amount,
+        description: "Fixed stitching price. Fabric not included.",
         itemOffered: {
           "@type": "Service",
           name: p.label,
-          description: p.note,
+          description: "Fixed stitching price; fabric not included.",
         },
       })),
     },

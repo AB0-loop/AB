@@ -1,7 +1,7 @@
 import { Container, Eyebrow, Reveal, Button } from "./ui";
 
 /** Self-hosted reference photograph — not a photograph of the Aurum atelier. */
-const ATELIER_IMG = "/images/consultation-fitting.jpg";
+const ATELIER_IMG = "/images/tailoring-atelier.jpg";
 export function Story() {
   return (
       <section id="story" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
@@ -12,7 +12,7 @@ export function Story() {
                 <div className="overflow-hidden">
                   <img
                     src={ATELIER_IMG}
-                    alt="Illustrative tailoring image, not a photograph of the Aurum Bespoke atelier"
+                    alt="Brown paper pattern pieces, tailor's chalk, a ruler and shears on black cloth — licensed stock photograph, not the Aurum Bespoke atelier"
                     loading="lazy"
                     decoding="async"
                     className="mx-auto aspect-[4/5] w-full max-w-lg object-cover"
@@ -21,7 +21,7 @@ export function Story() {
                 {/* corner frame */}
                 <span aria-hidden className="pointer-events-none absolute -inset-3 border border-gold/20" />
                 <div className="absolute bottom-4 left-4 right-4 border border-gold/30 bg-ink/85 px-4 py-3 backdrop-blur-sm sm:bottom-5 sm:left-5 sm:right-5 sm:px-5">
-                  <p className="font-display text-base text-bone sm:text-lg">Illustrative tailoring reference</p>
+                  <p className="font-display text-base text-bone sm:text-lg">Pattern, chalk and shears</p>
                   <p className="text-[12px] uppercase tracking-[0.2em] text-gold/80">Private appointments · Bengaluru</p>
                 </div>
               </div>

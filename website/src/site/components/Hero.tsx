@@ -68,7 +68,7 @@ export function Hero() {
             <span className="h-3 w-px bg-line" />
             <span>Doorstep service</span>
             <span className="h-3 w-px bg-line" />
-            <span>Suits from ₹15,000</span>
+            <span>Fixed stitching prices</span>
           </div>
         </div>
       </Container>

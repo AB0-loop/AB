@@ -32,20 +32,19 @@ export function GET() {
     specialties: SERVICE_PAGES.map((item) => item.name),
     pricing: {
       currency: "INR",
-      // Business-approved starting prices. This is the complete set; no other
-      // figure may be derived or invented from it.
-      startingPrices: PRICES.map((p) => ({
-        category: p.label,
-        from: p.from,
-        fromFormatted: formatINR(p.from),
-        covers: p.note,
+      // Owner-approved fixed stitching prices. This is the complete set; no
+      // other figure may be derived or invented from it.
+      fixedStitchingPrices: PRICES.map((p) => ({
+        garment: p.label,
+        price: p.amount,
+        priceFormatted: formatINR(p.amount),
       })),
-      policy:
-        "Starting prices shown. Final quotation follows consultation and depends on cloth, construction, detailing and complexity.",
+      policy: "All prices are for stitching only. Fabric is not included.",
+      fabricIncluded: false,
       fixedRangesPublished: true,
       notPricedPublicly: [
         "Bandhgala, Jodhpuri and Nehru jackets",
-        "Blazers, trousers and waistcoats",
+        "Tuxedos and kurtas",
         "Corporate wardrobe programmes",
         "Women's bespoke formalwear",
       ],
