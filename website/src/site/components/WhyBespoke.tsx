@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FEATURES } from "../lib/site";
 import { FEATURE_ICONS } from "./icons";
 import { Container, Reveal, SectionHeading } from "./ui";

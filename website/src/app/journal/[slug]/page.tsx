@@ -63,7 +63,7 @@ export default async function JournalPage({ params }: Props) {
       mainEntityOfPage: url,
       author: { "@type": "Person", name: CONFIG.founder },
       publisher: { "@id": `${CONFIG.websiteUrl}/#organisation` },
-      about: ["Bespoke tailoring", "Menswear", "Bengaluru"],
+      about: ["Bespoke tailoring", "Made-to-measure tailoring", "Bengaluru"],
     },
   ];
 

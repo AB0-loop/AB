@@ -19,7 +19,7 @@ export const CONFIG = {
   brand: "Aurum Bespoke",
   founder: "Mohammed Ghouse",
   coFounder: "Mohammed Usman e Ghani",
-  tagline: "Fit That Speaks Before You Do",
+  tagline: "Fit That Speaks.",
   shortTagline: "Fit That Speaks",
   websiteLabel: "aurumbespoke.com",
   websiteUrl: SITE_URL,
@@ -177,20 +177,20 @@ export const TIMELINES: TimelineLine[] = [
 ];
 
 export const TIMELINE_DISCLAIMER =
-  "These are indicative timelines agreed at consultation, not unconditional guarantees. Embroidery, group orders, cloth availability and fitting schedules can extend them. Your delivery date is confirmed personally before work begins.";
+  "These are calendar-day timelines agreed at consultation, not unconditional guarantees. Actual scheduling depends on cloth, construction, detailing and fitting requirements. Your delivery date is confirmed personally before work begins.";
 
 /* ------------------------------------------------------------------ */
 /* CUSTOMER-SUPPLIED FABRIC POLICY — must be stated in full.            */
 /* ------------------------------------------------------------------ */
 
 export const FABRIC_POLICY = {
-  heading: "Bringing your own fabric",
+  heading: "Fabric sourcing and your cloth",
   intro:
-    "Aurum Bespoke works with the cloth you bring or share with us. Before anything is cut, the fabric is assessed so that both sides know exactly what the commission involves.",
+    "Aurum Bespoke can source fabric or work with cloth supplied by the customer. Every customer-supplied fabric is assessed before anything is cut so that both sides know exactly what the commission involves.",
   steps: [
     {
-      title: "You bring or share the fabric",
-      desc: "Bring your cloth to the consultation, or share details and photographs in advance so we can advise before you travel with it.",
+      title: "Choose or bring the fabric",
+      desc: "Discuss fabric sourced by Aurum Bespoke, or bring your own cloth and share details and photographs in advance so we can advise before you travel with it.",
     },
     {
       title: "We assess suitability, quantity and condition",
@@ -383,7 +383,7 @@ export const SUITS = {
     { title: "Buttonhole & cuff detailing", desc: "Working cuffs and buttonhole placement chosen with you, so the finish matches how the suit will actually be worn." },
     { title: "Your cloth", desc: "Bring your own fabric or discuss sourcing options — either way the cloth is assessed for weight, weave and quantity before anything is cut." },
     { title: "Fit, your way", desc: "Slim, tailored or classic — drawn to your posture and shoulder line, never from a size chart." },
-    { title: "Personal monogramming", desc: "Your initials inside the lining, positioned and styled to your preference." },
+    { title: "Personal monogramming", desc: "Personalised monogramming is offered according to customer preference." },
   ],
 };
 
@@ -397,32 +397,50 @@ export type ProcessStep = {
 export const PROCESS: ProcessStep[] = [
   {
     no: "01",
-    title: "Consultation",
-    desc: "A private conversation — at your home or office across Bengaluru — to understand your occasion, style and wardrobe.",
+    title: "WhatsApp Enquiry",
+    desc: "Begin with an enquiry on WhatsApp and share the garment, occasion and preferred area.",
     icon: "consult",
   },
   {
     no: "02",
-    title: "Fabric Assessment",
-    desc: "You bring or share your cloth. We assess its suitability, quantity and condition, then agree the design and the charges.",
+    title: "Appointment Confirmation",
+    desc: "Aurum Bespoke confirms availability and arranges the private consultation personally.",
     icon: "fabric",
   },
   {
     no: "03",
-    title: "Measurements",
-    desc: "More than twenty precise measurements map your posture and form for an unmistakably personal fit.",
-    icon: "measure",
+    title: "Fabric Selection or Assessment",
+    desc: "Choose cloth from Aurum's sourcing options or have supplied fabric assessed for suitability, quantity and condition.",
+    icon: "fabric",
   },
   {
     no: "04",
-    title: "Trial",
-    desc: "A fitting refines drape and proportion before the garment receives its final detailing.",
-    icon: "trial",
+    title: "Measurements",
+    desc: "The customer is measured and the measurements and order details are recorded.",
+    icon: "measure",
   },
   {
     no: "05",
+    title: "Payment",
+    desc: "The agreed garment, fabric and stitching charges are confirmed before production.",
+    icon: "deliver",
+  },
+  {
+    no: "06",
+    title: "Production",
+    desc: "The garment is cut and made in-house, with the final inspection completed before the trial.",
+    icon: "trial",
+  },
+  {
+    no: "07",
+    title: "Trial",
+    desc: "The customer tries the garment so fit and detailing can be reviewed before completion.",
+    icon: "trial",
+  },
+  {
+    no: "08",
     title: "Final Delivery",
-    desc: "Your finished garment is delivered, pressed and ready — with alterations whenever you need them.",
+    desc: "The completed garment is delivered. Every commission includes one complimentary post-delivery alteration to help refine the final fit; additional alteration requirements are assessed individually.",
     icon: "deliver",
   },
 ];
@@ -437,8 +455,8 @@ export const FEATURES: Feature[] = [
   },
   {
     icon: "ruler",
-    title: "Measured, Not Sized",
-    desc: "Twenty-plus measurements, taken standing and moving, because posture decides the fit long before a size chart does.",
+    title: "Individually Measured",
+    desc: "Your measurements and order details are recorded so the garment can be fitted and repeated work can be guided by your individual pattern.",
   },
   {
     icon: "fabric",
@@ -448,7 +466,7 @@ export const FEATURES: Feature[] = [
   {
     icon: "refresh",
     title: "After Delivery",
-    desc: "Alteration support continues after delivery, and the date you are given is an estimate we work to, not a promise we hide behind.",
+    desc: "Every commission includes one complimentary post-delivery alteration to help refine the final fit. Additional alteration requirements are assessed individually.",
   },
 ];
 
@@ -486,18 +504,7 @@ export const PORTFOLIO_DISCLAIMER =
   "These are licensed stock photographs (Pexels) illustrating tailoring construction. They are not photographs of Aurum Bespoke's own commissions, workshop or customers.";
 
 export const SERVICE_AREAS = [
-  "Koramangala",
-  "Indiranagar",
-  "Whitefield",
-  "Jayanagar",
-  "HSR Layout",
-  "MG Road & UB City",
-  "Electronic City",
-  "Hebbal",
-  "Malleshwaram",
-  "Sadashivanagar",
-  "Yelahanka",
-  "JP Nagar",
+  "Bengaluru",
 ];
 
 /* FAQ — powers the accordion AND the FAQPage structured data (AEO/SEO). */
@@ -508,7 +515,7 @@ export const FAQ = [
   },
   {
     q: "Where do you offer consultations?",
-    a: "We visit you across Bengaluru at your home or office. Aurum Bespoke does not operate a walk-in showroom — a private location is agreed with you once the appointment is confirmed.",
+    a: "Aurum Bespoke is appointment-only and targets a service radius of approximately 5 km around Bengaluru. Private home and office visits outside confirmed coverage are considered only by special arrangement. A specific location must be confirmed by the atelier before an appointment.",
   },
   {
     q: "How much does a bespoke garment cost?",
@@ -516,7 +523,7 @@ export const FAQ = [
   },
   {
     q: "How long does a bespoke garment take?",
-    a: "Indicative timelines are 15 days for a standard suit, 30 days for a full-canvas suit, 15 days for a tuxedo, 15 days for a sherwani and 10 days for a shirt. Wedding group orders are planned at around 30 days. These are agreed at consultation and are not unconditional guarantees — embroidery, cloth availability and fitting schedules can extend them.",
+    a: "The approved calendar-day timelines are 15 days for a standard suit, 30 days for a full-canvas suit, 15 days for a tuxedo, 15 days for a sherwani, 10 days for a shirt and approximately 30 days for wedding group orders. These are indicative timelines agreed at consultation, not unconditional guarantees.",
   },
   {
     q: "Can I bring my own fabric?",
@@ -524,7 +531,7 @@ export const FAQ = [
   },
   {
     q: "Do you make tailoring for women?",
-    a: "Yes. Women's bespoke formalwear — tailored suits, blazers, trousers and formal separates — is measured and fitted with the same process as our menswear. Pricing and timelines are confirmed at consultation.",
+    a: "Yes. Women's bespoke formalwear — tailored suits, blazers, trousers and formal separates — is measured and fitted through the same private consultation process. Pricing and timelines are confirmed at consultation.",
   },
   {
     q: "How many visits are needed?",
@@ -571,7 +578,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     lead: "A bespoke suit begins with your body rather than a stock block. We study stance, shoulder level, posture and proportion before cloth is cut, then refine the garment through a trial fitting.",
     includes: [
       "Private style consultation at your home or office",
-      "20+ point body and posture study",
+      "Individual body and posture assessment",
       "Your fabric assessed, or sourcing options discussed",
       "Half canvas or full canvas construction, priced separately",
       "Trial fitting and final refinement",
@@ -642,21 +649,21 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Collar, cuff and silhouette choices",
       "Measured shirt and trouser proportions",
       "Your fabric assessed, or sourcing options discussed",
-      "Trial and alteration support",
+      "Trial fitting and post-delivery alteration",
       "Repeat-order measurement record",
     ],
     sections: [
       ["Beyond a size label", "Neck, shoulder, sleeve, chest, waist and garment length are considered together. The result is designed to avoid the compromises common in standard small, medium or large sizing."],
       ["Details with a purpose", "A collar should sit correctly under a jacket; a cuff should meet the wrist at the intended point. We guide these choices around your wardrobe rather than adding decoration for its own sake."],
       ["Built for repetition", "Once fit has been refined, the same measurement logic can support future shirts and wardrobe additions. Changes in posture or body shape can be recorded at the next appointment."],
-      ["Doorstep convenience", "Consultation, fabric assessment and measuring can happen at your home or office across Bengaluru. This keeps the process private and reduces time away from your day."],
+      ["Doorstep convenience", "Consultation, fabric assessment and measuring can happen at your home or office when the atelier confirms the appointment within the target service area."],
     ],
     faqs: [
       ["What is the difference between bespoke and made-to-measure?", "Bespoke develops an individual pattern and uses fittings to shape the garment from that pattern. Made-to-measure adjusts a proven base pattern to your measurements and selected details."],
       ["How much do made-to-measure shirts cost?", "Shirt stitching is a fixed ₹1,500. All prices are for stitching only. Fabric is not included."],
       ["How long does a shirt take?", "A shirt is planned at around 10 days, agreed at consultation and confirmed before work begins."],
       ["Can you keep my measurements for later orders?", "Yes. Measurements and fit preferences can guide repeat work, with a fresh check recommended because bodies, posture and preferences change."],
-      ["Do you visit offices in Bangalore?", "Yes. Aurum Bespoke offers appointment-only consultations at homes and offices across Greater Bengaluru."],
+      ["Do you visit offices in Bangalore?", "Yes. Office consultations are offered by appointment when the location is within the confirmed target service area or otherwise arranged with the atelier."],
     ],
   },
   {
@@ -682,10 +689,10 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["Begin with the setting", "Venue, time of day, dress code and ceremony format shape the right answer. A daytime garden ceremony asks something different of cloth and colour than an evening ballroom reception."],
       ["Coordinate without matching blindly", "The groom should remain distinct while belonging to the wider visual story. We can align lapels, cloth tones, waistcoats or accessories across family and wedding-party commissions."],
       ["Plan for Indian celebrations", "Multiple functions may call for different levels of formality. We help build a sequence across suits, tuxedos, sherwanis and kurtas rather than treating every event as a separate purchase."],
-      ["Protect the timeline", "Wedding group orders are planned at around 30 days, and embroidered garments can take longer still. Early consultation leaves room for selection, trial, refinement and coordinated group work without rushed decisions."],
+      ["Protect the timeline", "Wedding group orders are planned at approximately 30 calendar days, and embroidered garments can take longer still. Early consultation leaves room for selection, trial, refinement and coordinated group work without rushed decisions."],
     ],
     faqs: [
-      ["When should I order a wedding suit in Bangalore?", "As early as practical, especially for group orders or embroidered garments. Wedding group orders are planned at around 30 days; we confirm a realistic fitting and delivery schedule against your event dates at consultation."],
+      ["When should I order a wedding suit in Bangalore?", "As early as practical, especially for group orders or embroidered garments. Wedding group orders are planned at approximately 30 calendar days; we confirm a realistic fitting and delivery schedule against your event dates at consultation."],
       ["Can you tailor for the groom’s family?", "Yes. Aurum Bespoke coordinates commissions for grooms, family members and wedding parties, and can collaborate with planners and stylists."],
       ["Do you make tuxedos and sherwanis?", "Yes. Wedding commissions can include bespoke suits, tuxedos, sherwanis, shirts and kurtas, depending on the ceremonies. A Basic Sherwani is a fixed ₹13,000 for stitching; fabric is not included. Tuxedos and other garments are discussed at consultation."],
     ],
@@ -715,7 +722,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["Measured once, repeated reliably", "Individual measurements are recorded so that repeat orders and new joiners can be fitted to the same standard without starting from scratch."],
     ],
     faqs: [
-      ["Can appointments happen at our office?", "Yes. Team and executive consultations can be arranged at an office across Greater Bengaluru by appointment."],
+      ["Can appointments happen at our office?", "Yes. Team and executive consultations can be arranged at an office by appointment, subject to confirmed service coverage."],
       ["Is there a minimum order?", "Order scope depends on the garment and programme. Contact the atelier with your team size, roles and timeline for a specific proposal."],
       ["How is a corporate programme priced?", "Each programme is quoted after we understand the garments, cloth and quantities involved. Our fixed stitching prices apply per garment — for example a Half Canvas Suit Jacket is ₹12,500, a Trouser ₹2,000 and a Shirt ₹1,500 — and fabric is not included."],
     ],
@@ -729,10 +736,10 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Women's Bespoke Formal Wear in Bangalore",
     description: "Bespoke women's formalwear in Bangalore: tailored suits, blazers and trousers, measured and fitted at your home or office. Pricing confirmed at consultation.",
     eyebrow: "The same discipline, cut for her",
-    lead: "A tailored jacket that actually follows the shoulder, a trouser that breaks exactly where it should, a suit that holds its line through a full working day. Women's formal tailoring asks the same questions of posture, proportion and cloth that menswear does — and deserves the same answers.",
+    lead: "A tailored jacket that follows the shoulder, trousers that balance correctly, and a suit that holds its line through a full working day. Women's formal tailoring is planned around individual posture, proportion and cloth.",
     includes: [
       "Private consultation at your home or office",
-      "20+ point body and posture study",
+      "Individual body and posture assessment",
       "Your fabric assessed, or sourcing options discussed",
       "Collar, lapel, closure and lining choices",
       "Trial fitting and final refinement",
@@ -769,22 +776,22 @@ export const LOCATION_PAGES: LocationPage[] = [
     slug: "koramangala",
     name: "Koramangala",
     title: "Bespoke Tailor in Koramangala, Bangalore",
-    description: "Book a private bespoke tailor in Koramangala for suits, wedding wear and made-to-measure shirts, with consultation and fittings at your home or office.",
-    intro: "For Koramangala clients, the atelier brings consultation, fabric assessment and precise measuring to your residence or workplace, then returns for the fitting and final delivery.",
+    description: "Enquire about a private bespoke tailoring appointment in Koramangala. Service availability and the appointment location are confirmed individually.",
+    intro: "Koramangala appointments are considered within the atelier's approximately 5 km target service area. Availability and the home or office visit must be confirmed before the appointment is agreed.",
   },
   {
     slug: "indiranagar",
     name: "Indiranagar",
     title: "Bespoke Suits in Indiranagar, Bangalore",
-    description: "Commission bespoke suits in Indiranagar with private doorstep consultations, fabric assessment, precise measurements and considered fitting support.",
-    intro: "Aurum Bespoke serves Indiranagar through private doorstep appointments for business suits, wedding tailoring, tuxedos, shirts and coordinated wardrobes.",
+    description: "Enquire about private bespoke suit appointments in Indiranagar. Service availability and the appointment location are confirmed individually.",
+    intro: "Indiranagar appointments are considered within the atelier's approximately 5 km target service area. Availability and the home or office visit must be confirmed before the appointment is agreed.",
   },
   {
     slug: "whitefield",
     name: "Whitefield",
     title: "Custom Suits in Whitefield, Bangalore",
-    description: "Arrange custom suit tailoring in Whitefield at your home or office, from fabric assessment and 20+ measurements through trial fitting and delivery.",
-    intro: "Whitefield clients can arrange the full commission around home and office schedules, without travelling to a retail showroom or waiting for a walk-in fitting.",
+    description: "Enquire about private tailoring in Whitefield. Visits outside the regular target area require special-arrangement confirmation.",
+    intro: "Whitefield is outside the atelier's established target radius and is not a standing doorstep-appointment commitment. Any visit is considered only by special arrangement and must be confirmed individually.",
   },
 ];
 
@@ -808,12 +815,12 @@ export const JOURNAL_PAGES: JournalPage[] = [
     answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Half Canvas Suit Jacket and ₹20,000 for a Full Canvas Suit Jacket, with a Trouser at ₹2,000 and a Handmade Trouser at ₹3,000. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
     sections: [
       ["What changes the price", "The largest variables are cloth, internal construction and labour. A lightweight worsted and a rare luxury fibre do not carry the same material cost. Full-canvas work takes more structure and time than a standard build. Functional buttonholes, unusual design requests and the complexity of the commission also affect the brief."],
-      ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, alteration support, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
+      ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, the complimentary post-delivery alteration, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
       ["Choose around use, not status", "The right spend depends on frequency of wear, climate, occasion and how the suit complements your wardrobe. A dependable navy business suit may create more value than a fragile statement cloth. Consultation should narrow decisions rather than push the most expensive option."],
       ["How Aurum Bespoke quotes", "After discussing use and fit, the atelier assesses your fabric or shows suitable cloth options and explains the construction choices. You receive a clear quotation before committing. For a current quote, book a private consultation at your home or office in Bengaluru."],
     ],
     takeawayTitle: "Before comparing quotes",
-    takeawayText: "Ask each tailor to state what the price includes: cloth, construction, fittings, finishing and any alteration support. Compare like-for-like specifications, not just the headline amount.",
+    takeawayText: "Ask each tailor to state what the price includes: cloth, construction, fittings, finishing and post-delivery alteration terms. Compare like-for-like specifications, not just the headline amount.",
   },
   {
     slug: "bespoke-vs-made-to-measure",
@@ -828,7 +835,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Which should you choose", "Choose bespoke when individual pattern control, tailoring structure and deep refinement matter most. Made-to-measure can be practical for repeat shirts and wardrobe staples. Aurum Bespoke explains the suitable route during consultation."],
     ],
     takeawayTitle: "Questions to ask before choosing",
-    takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned, what construction is included, and what alteration support follows delivery.",
+    takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned, what construction is included, and how one complimentary post-delivery alteration and any additional alterations are handled.",
   },
   {
     slug: "best-suit-fabrics-bangalore-weather",
@@ -856,7 +863,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
       ["Map every function", "List the ceremony, reception, cocktail evening and smaller gatherings with time and venue. This reveals where black tie, a lighter daytime suit, sherwani or relaxed ethnic tailoring makes sense."],
       ["Coordinate with the wedding", "Use the event palette as context rather than copying it literally. Texture, pocket details or accessories can connect the groom to the wider setting while preserving a distinct silhouette."],
       ["Fit for movement and photography", "A wedding outfit must allow sitting, greeting, dancing and long hours. During the trial, test normal movement. Clean shoulder and trouser lines also matter in photographs from angles you cannot control."],
-      ["Build a realistic timeline", "Wedding group orders are planned at around 30 days, and embroidery needs additional time on top. Begin early enough for cloth selection, measuring, trial and final adjustments. Aurum Bespoke confirms the schedule against actual event dates before work begins."],
+      ["Build a realistic timeline", "Wedding group orders are planned at approximately 30 calendar days, and embroidery needs additional time on top. Begin early enough for cloth selection, measuring, trial and final adjustments. Aurum Bespoke confirms the schedule against actual event dates before work begins."],
     ],
     takeawayTitle: "Set the schedule from the event date",
     takeawayText: "Share every ceremony date, outfit and wearer at the first discussion. Agree on cloth selection and fitting dates early, and allow extra time for group orders and embroidered garments.",

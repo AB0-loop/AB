@@ -75,10 +75,10 @@ ${service.faqs.map(([q, a]) => `- Q: ${q}\n  A: ${a}`).join("\n")}`,
 ${PROCESS.map((step) => `${step.no}. ${step.title}: ${step.desc}`).join("\n")}
 
 ## Materials and construction
-Cloth is normally supplied by the client and is assessed for weight, weave, quantity and condition before it is cut. Where sourcing is discussed, options are considered alongside the garment, the occasion and Bengaluru's climate. Weave, lining and construction affect comfort as much as fibre weight. Recommendations are made during consultation.
+Aurum Bespoke can source fabric or work with fabric supplied by the customer. Customer-supplied fabric is assessed for suitability, weight, weave, quantity and condition before it is cut. Acceptance depends on that assessment. Sourcing options are considered alongside the garment, the occasion and Bengaluru's climate. Recommendations are made during consultation.
 
 ## Service areas
-Bengaluru, Karnataka, including ${SERVICE_AREAS.join(", ")}. Consultations and fittings happen at the client's home or office.
+The established target is approximately a 5 km service radius around Bengaluru. Home or office consultations outside confirmed coverage require special-arrangement confirmation.
 
 ## Site FAQ
 ${FAQ.map((f) => `- Q: ${f.q}\n  A: ${f.a}`).join("\n")}

@@ -19,8 +19,10 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "What we collect",
     p: [
-      "When you submit an enquiry, we receive the name, phone number, city or area, preferred date and garment requirement you provide, and your email address if you choose to give one. Email enquiries are delivered to the atelier. Depending on the website deployment, enquiry details may also be recorded in a database or forwarded to a configured business system.",
-      "When you browse the site, our analytics providers collect standard technical information such as pages viewed, approximate location derived from your IP address, device and browser type, and how you interact with the page.",
+      "When you submit an enquiry, we receive the name, phone number, city or area, preferred date and garment requirement you provide, and your email address if you choose to give one.",
+      "The booking form sends WhatsApp details only after you review and press send in WhatsApp. The email form sends data to the configured Web3Forms service, and the site may also record or forward the enquiry through its configured booking endpoint.",
+      "This website does not collect garment measurements or individual customer patterns through the website. Measurements and fitting records are managed as part of the private consultation and commission process.",
+      "Optional analytics do not load until you allow them. If you allow analytics, providers may collect pages viewed, approximate location derived from your IP address, device and browser type, and interactions.",
     ],
   },
   {
@@ -33,8 +35,8 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Analytics and session recording",
     p: [
-      "This site uses Google Analytics 4 and Google Tag Manager (Google LLC) to measure traffic, and Microsoft Clarity (Microsoft Corporation) to understand usability. Clarity may record anonymised interactions such as clicks, scrolling and mouse movement in order to produce heatmaps and session replays. Text you type into form fields is masked by Clarity by default.",
-      "These services set cookies or similar identifiers in your browser. You can block them using your browser settings, an ad-blocking extension, or your device's tracking-prevention features. Blocking them does not affect your ability to use the site or contact us.",
+      "With your allow choice, this site may load Google Analytics 4 and Google Tag Manager (Google LLC) and Microsoft Clarity (Microsoft Corporation). The consent choice is stored in your browser, and declining prevents those optional analytics scripts from loading through this website.",
+      "You can change the choice by clearing this site's local storage. Your browser or device tracking controls may also block analytics. Declining analytics does not affect your ability to use the site or contact us.",
     ],
   },
   {
@@ -46,7 +48,8 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "How long we keep it",
     p: [
-      "Enquiry details are retained only as long as needed to respond, serve you and keep ordinary business records. Where details are stored in a database or business system, its applicable retention and access controls apply. Analytics data is retained according to each provider's default retention period.",
+      "Enquiry details are retained only as long as needed to respond, serve you and keep ordinary business records. Measurement and pattern records are retained to support repeat commissions and individual fitting records, subject to access and deletion requests.",
+      "Optional analytics data is retained according to the selected provider's applicable controls. Database, booking-provider and review-sync retention settings must be confirmed by the owner before they are described as a specific period.",
     ],
   },
   {

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { CONFIG } from "@/site/lib/site";
 import { JsonLd } from "@/site/lib/jsonld";
-import { Analytics, GtmNoScript } from "@/site/components/Analytics";
+import { Analytics } from "@/site/components/Analytics";
 import { HERO_IMAGE } from "@/site/lib/site";
 import { GSC_VERIFICATION } from "@/site/lib/public-config";
 import "./globals.css";
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "custom suit Bangalore",
     "wedding sherwani Bangalore",
     "tuxedo tailoring Bangalore",
-    "made to measure menswear India",
+    "made to measure tailoring India",
     "home tailoring service Bangalore",
     "corporate uniforms Bangalore",
     "women's bespoke suits Bangalore",
@@ -156,7 +156,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
       </head>
       <body className="bg-ink text-body antialiased">
-        <GtmNoScript />
         {children}
         <JsonLd />
         <Analytics />

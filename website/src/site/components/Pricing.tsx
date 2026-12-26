@@ -118,7 +118,7 @@ export function Pricing() {
                     {line.label}
                   </dt>
                   <dd className="font-display text-xl text-gold sm:text-2xl">
-                    {line.days} days
+                    {line.days} calendar days
                   </dd>
                 </div>
               </Reveal>

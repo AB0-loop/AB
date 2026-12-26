@@ -70,12 +70,12 @@ export function GET() {
     serviceAreas: SERVICE_AREAS,
     differentiators: [
       "Private home or office appointments",
-      "20+ point measurement study",
+      "Individual measurement and order records",
       "Trial fitting",
       "Customer-supplied fabric assessed before cutting",
-      "Ongoing alteration support",
+      "One complimentary post-delivery alteration per commission",
     ],
-    typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} days`),
+    typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} calendar days`),
     accuracyNotice:
       "No published awards, ratings, review counts, client count or founding year. The only street address is the atelier warehouse (workshop, not a showroom). No walk-in customers.",
   });

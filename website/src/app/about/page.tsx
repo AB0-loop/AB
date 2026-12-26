@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero, PageShell } from "@/site/components/PageShell";
 import { Button, Container } from "@/site/components/ui";
@@ -7,7 +8,7 @@ import { CONFIG, PROCESS, SERVICE_PAGES } from "@/site/lib/site";
 export const metadata: Metadata = {
   title: "Bespoke Tailoring Atelier in Bangalore",
   description:
-    "Meet Aurum Bespoke, an appointment-only Bangalore tailoring atelier founded by Mohammed Ghouse, with private fittings at your home or office across Bengaluru.",
+    "Meet Aurum Bespoke, an appointment-only Bangalore tailoring house founded by Mohammed Ghouse, with private fittings by confirmed appointment.",
   alternates: { canonical: "/about" },
 };
 
@@ -26,7 +27,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="The house of Aurum Bespoke"
         title="A Bangalore tailoring atelier built around you"
-        intro={`An appointment-only house for bespoke tailoring, founded by ${CONFIG.founder} with ${CONFIG.coFounder}, serving clients across Bengaluru.`}
+        intro={`An appointment-only house for men's and women's bespoke tailoring, founded by ${CONFIG.founder} with ${CONFIG.coFounder}.`}
         actions={
           <>
             <Button href="/booking/">Book a consultation</Button>
@@ -40,7 +41,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden border border-line">
-            <img
+            <Image
               src="/images/tailoring-atelier.jpg"
               width={900}
               height={1125}
@@ -56,13 +57,13 @@ export default function AboutPage() {
             <p className="text-[12px] uppercase tracking-[0.25em] text-gold">A private standard</p>
             <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">The garment starts with the person.</h2>
             <p className="mt-6 text-[15px] leading-relaxed text-mute">
-              Aurum Bespoke began with a clear conviction: a well-fitted garment changes how a man carries himself. The atelier does not operate as a walk-in retail showroom. Instead, consultations and fittings are arranged at a client’s home or office across Bengaluru.
+              Aurum Bespoke is an appointment-only tailoring house for men and women. The atelier does not operate a walk-in retail showroom. Consultations and fittings are arranged privately at the customer&apos;s home or office.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-mute">
               That setting makes the first conversation more useful. The tailor can understand work, occasion, personal taste and the wardrobe the new piece has to join. Cloth and construction can then be selected for a purpose rather than a sales display.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-mute">
-              The published service is deliberately specific: bespoke suits, tuxedos, sherwanis, shirts, ethnic wear, women&apos;s formalwear and coordinated wardrobes; more than twenty measurements; a trial fitting; and ongoing alteration support.
+              The published service includes bespoke suits, made-to-measure garments, tuxedos, sherwanis, bundis, waistcoats, trousers, shirts, overcoats, women&apos;s bespoke formalwear and corporate wardrobes. Each commission is measured individually and includes a trial fitting. Every commission includes one complimentary post-delivery alteration to help refine the final fit; additional alteration requirements are assessed individually.
             </p>
           </div>
         </Container>
@@ -77,7 +78,7 @@ export default function AboutPage() {
               <h3 className="font-display text-2xl text-bone">{CONFIG.founder}</h3>
               <p className="mt-1 text-[12px] uppercase tracking-[0.2em] text-gold">Founder</p>
               <p className="mt-4 text-[14px] leading-relaxed text-mute">
-                Leads consultations and fittings across Bengaluru, and sets the
+                Leads consultations and fittings within agreed appointment areas, and sets the
                 standard for pattern, cloth assessment and final delivery.
               </p>
             </article>

@@ -16,7 +16,7 @@ export function Footer() {
             <Logo />
             <p className="mt-6 max-w-xs text-[14px] leading-relaxed text-mute">
               Appointment-only bespoke tailoring — cut to your measurements and delivered
-              with the discretion of a private consultation, across Bangalore.
+              with the discretion of a private consultation within confirmed Bengaluru service coverage.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {SOCIALS.map((s) => {

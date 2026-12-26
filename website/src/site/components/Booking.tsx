@@ -31,7 +31,7 @@ const GROUP_SIZES = ["Just me", "2–5 people", "6–10 people", "10+ people"];
 
 const REASSURANCE = [
   "Appointment timing confirmed with the atelier",
-  "We visit your home or office across Bangalore",
+  "We visit your home or office within confirmed Bengaluru service coverage",
   "No obligation — simply a conversation about what you’d like made",
 ];
 
@@ -134,6 +134,7 @@ export function Booking() {
       e.email = "Please enter a valid email";
     if (!form.city.trim()) e.city = "Please enter your city / area";
     if (!form.requirement) e.requirement = "Please select a requirement";
+    if (form.date && form.date < today) e.date = "Please choose today or a future date";
     setErrors(e);
     return Object.keys(e).length === 0;
   }
@@ -268,7 +269,7 @@ export function Booking() {
       // reached the atelier. We still await our own durable record so a
       // persistence failure is at least observable rather than silently lost.
       await record("website");
-      router.push("/thank-you");
+      router.push("/thank-you?submitted=1");
     } catch {
       setEmailStatus("error");
     }
@@ -444,10 +445,13 @@ export function Booking() {
                         id="bk-date"
                         type="date"
                         min={today}
+                        aria-invalid={errors.date ? true : undefined}
+                        aria-describedby={errors.date ? "bk-date-err" : undefined}
                         className={`${fieldCls} [color-scheme:dark]`}
                         value={form.date}
                         onChange={(e) => update("date", e.target.value)}
                       />
+                      {errors.date && <p id="bk-date-err" role="alert" className="mt-1.5 text-[12px] text-gold/80">{errors.date}</p>}
                     </div>
                     <div>
                       <label htmlFor="bk-req" className={labelCls}>Requirement *</label>
@@ -573,8 +577,8 @@ export function Booking() {
                     </p>
                   )}
                   <p className="mt-4 text-center text-[12px] leading-relaxed text-mute">
-                    WhatsApp opens a draft for you to review and send. Enquiry details are sent
-                    to the atelier and recorded so we can manage your request — see our{" "}
+                    WhatsApp opens a draft for you to review and send. Details are sent only
+                    after you press send, and may be recorded so we can manage your request — see our{" "}
                     {/* New tab on purpose: keeps the visitor's entered details on this page. */}
                     <a
                       href="/privacy/"

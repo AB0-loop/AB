@@ -10,7 +10,7 @@ export function Contact() {
           align="center"
           eyebrow="Service area & partnerships"
           title="Tailoring, arranged around you."
-          intro="Private appointments are available across Greater Bengaluru, with selected visits elsewhere by arrangement."
+          intro="The established target is an approximately 5 km service radius around Bengaluru. Appointment availability outside that area is confirmed separately."
         />
 
         <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-2">
@@ -21,9 +21,9 @@ export function Contact() {
                 <MapPin className="h-4 w-4" /> Where we serve
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-mute">
-                Private, doorstep appointments across Greater Bangalore — and select remote
-                clients throughout Karnataka &amp; beyond. Don’t see your area? Message us; we
-                often travel for the right commission.
+                Private appointments are targeted around a 5 km radius of the Bengaluru
+                atelier. Visits farther away are possible only by special arrangement and
+                must be confirmed before an appointment is agreed.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {SERVICE_AREAS.map((area) => (

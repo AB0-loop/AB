@@ -65,8 +65,7 @@ function graph() {
         },
         areaServed: [
           { "@type": "City", name: "Bengaluru" },
-          { "@type": "State", name: "Karnataka" },
-          ...SERVICE_AREAS.map((a) => ({ "@type": "Place", name: a })),
+          { "@type": "AdministrativeArea", name: "Bengaluru service area" },
         ],
         openingHoursSpecification: [
           {
@@ -101,7 +100,6 @@ function graph() {
         knowsAbout: [
           "Bespoke tailoring",
           "Made-to-measure tailoring",
-          "Menswear",
           "Women's bespoke formalwear",
           "Suit construction",
           "Wedding tailoring",

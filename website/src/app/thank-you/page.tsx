@@ -5,7 +5,7 @@ import { CONFIG, whatsappLink } from "@/site/lib/site";
 export const metadata: Metadata = {
   title: "Thank you",
   description:
-    "Your consultation request has reached the Aurum Bespoke atelier. We will confirm your appointment shortly.",
+    "Thank you for considering Aurum Bespoke for a private tailoring consultation.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/thank-you" },
 };
@@ -19,7 +19,7 @@ const NEXT_STEPS = [
   {
     no: "02",
     title: "We visit",
-    desc: "A private consultation at your home or office: cloth, cut and over twenty measurements.",
+    desc: "A private consultation at your home or office: cloth, cut and individual measurements.",
   },
   {
     no: "03",
@@ -31,9 +31,9 @@ const NEXT_STEPS = [
 export default function ThankYouPage() {
   return (
     <Interstitial
-      eyebrow="Request received"
-      title="Thank you — your request is with us."
-      intro="An Aurum Bespoke consultant will be in touch shortly to confirm your appointment. Here is what happens next."
+      eyebrow="Contact Aurum Bespoke"
+      title="Thank you for considering Aurum Bespoke."
+      intro="If you submitted the email form, a consultant will confirm the appointment personally. If you opened this page directly, no enquiry has been sent."
       links={[
         { label: "Chat on WhatsApp", href: whatsappLink() },
         { label: "Back to home", href: "/" },

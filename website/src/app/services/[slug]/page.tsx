@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero, PageShell } from "@/site/components/PageShell";
@@ -270,7 +271,7 @@ export default async function ServicePage({ params }: Props) {
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
               <li>Bengaluru doorstep service</li>
               <li>Home or office consultation</li>
-              <li>20+ point measurement study</li>
+              <li>Individual measurement and order records</li>
               <li>Your fabric assessed before cutting</li>
               <li className="text-gold">
                 {priceLinesFor(item.slug).length

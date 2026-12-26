@@ -1,7 +1,7 @@
 # Aurum Bespoke — Official Website
 
-Appointment-only bespoke menswear atelier in Bengaluru.
-**Fit That Speaks Before You Do.**
+Appointment-only bespoke tailoring house in Bengaluru for men's and women's formalwear.
+**Fit That Speaks.**
 
 Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Cloudflare Workers · Drizzle ORM + PostgreSQL
 
@@ -127,8 +127,8 @@ only by `scripts/launch.mjs` and the Node server respectively.
 
 - Server-rendered HTML for every section — crawlable with JavaScript disabled.
 - Canonical, Open Graph, Twitter card, robots directives, geo meta, GSC verification.
-- `sitemap.xml` declares one canonical URL plus an **image sitemap** of all 29
-  photographs. Hash fragments are deliberately excluded — listing them reads as
+- `sitemap.xml` declares one canonical URL plus image references for the homepage.
+  Hash fragments are deliberately excluded — listing them reads as
   duplicate content and wastes crawl budget.
 - `robots.txt` grants search crawlers and answer engines (GPTBot, PerplexityBot,
   ClaudeBot, OAI-SearchBot, Google-Extended, Applebot-Extended…) full access,
@@ -155,7 +155,7 @@ Drop your files into **`public/brand/`** — see `public/brand/README.md` for th
 exact filenames. Either:
 
 - paste a ready-made favicon pack in with matching names, or
-- replace `public/brand/aurum-mark.png` with your square master and run
+- replace `public/brand/aurum-mark-v2.png` with your square master and run
   `npm run icons` to regenerate every size, the OG card, and the two files
   Next.js reads from `src/app/`.
 

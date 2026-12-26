@@ -8,7 +8,7 @@ import { CONFIG, LOCATION_PAGES, SERVICE_AREAS, whatsappLink } from "@/site/lib/
 export const metadata: Metadata = {
   title: "Contact a Private Tailor in Bangalore",
   description:
-    "Contact Aurum Bespoke in Bangalore by phone, WhatsApp or email to arrange an appointment-only tailoring consultation at your home or office across Bengaluru.",
+    "Contact Aurum Bespoke in Bangalore by phone, WhatsApp or email to arrange an appointment-only tailoring consultation within the confirmed service area.",
   alternates: { canonical: "/contact" },
 };
 
@@ -56,7 +56,7 @@ export default function ContactPage() {
               <br />
               <strong className="text-bone">Hours:</strong> Monday–Saturday, 10:00–20:00
               <br />
-              <strong className="text-bone">Model:</strong> By appointment only; private visits across Bengaluru
+              <strong className="text-bone">Model:</strong> By appointment only; approximately 5 km target radius around Bengaluru
             </p>
             <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-mute">
               Aurum Bespoke does not operate a walk-in showroom. This is a private consultation service, so a home or office location is agreed privately after the appointment is confirmed.

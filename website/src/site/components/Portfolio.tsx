@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { PORTFOLIO, PORTFOLIO_DISCLAIMER, PORTFOLIO_NOTES, type PortfolioItem } from "../lib/site";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { ArrowUpRight, Close } from "./icons";
@@ -56,7 +57,7 @@ export function Portfolio() {
                 onClick={() => setActive(item)}
                 className="group relative block w-full overflow-hidden border border-line text-left"
               >
-                <img
+                <Image
                   src={item.image}
                   alt={item.alt}
                   loading="lazy"
@@ -103,7 +104,7 @@ export function Portfolio() {
             </button>
 
             <div className="bg-ink">
-              <img
+              <Image
                 src={active.image}
                 alt={active.alt}
                 className="h-full max-h-[42vh] w-full object-cover sm:max-h-[50vh] md:max-h-[86vh]"

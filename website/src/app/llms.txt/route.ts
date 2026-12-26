@@ -19,8 +19,9 @@ export function GET() {
 ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${item.slug}/): ${item.short}`).join("\n")}
 
 ## Process
-- Consultation, fabric assessment, 20+ measurements, trial fitting, final delivery and ongoing alteration support.
-- Clients bring or share their own fabric. It is assessed for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
+- WhatsApp enquiry, appointment confirmation, fabric selection or assessment, measurements, payment, production, trial and final delivery.
+- Every commission includes one complimentary post-delivery alteration to help refine the final fit. Additional alteration requirements are assessed individually.
+- Aurum Bespoke can source fabric or work with fabric supplied by the customer. Customer-supplied fabric is assessed for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
 - Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside Aurum Bespoke's control.
 
 ## Fixed stitching prices (INR)
@@ -36,7 +37,7 @@ ${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}
 - Kaketsugi (Japanese invisible fabric reweaving): not offered. No verified in-house capability or specialist partner, so no price, timeline or result is claimed.
 
 ## Service areas
-- Bengaluru, Karnataka, including ${SERVICE_AREAS.join(", ")}.
+- The established target is approximately a 5 km service radius around Bengaluru. Appointment locations outside confirmed coverage require special-arrangement confirmation.
 - There is no walk-in retail showroom; the service is private and appointment-only.
 
 ## Contact

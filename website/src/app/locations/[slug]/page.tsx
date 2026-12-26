@@ -41,11 +41,11 @@ export default async function LocationPage({ params }: Props) {
   const faq: [string, string][] = [
     [
       `Does Aurum Bespoke have a walk-in shop in ${place.name}?`,
-      `No. Aurum Bespoke is appointment-only. The atelier arranges consultation, measurements and fittings at your home or office in ${place.name}.`,
+      `No. Aurum Bespoke is appointment-only. Consultation and fitting availability in ${place.name} must be confirmed individually; the ordinary target is an approximately 5 km radius around the Bengaluru atelier.`,
     ],
     [
       `Which tailoring services are available in ${place.name}?`,
-      "Clients can commission bespoke suits, made-to-measure garments, wedding tailoring and corporate wardrobes through a private doorstep appointment.",
+      "Bespoke suits, made-to-measure garments, wedding tailoring, women's formalwear and corporate wardrobes are offered subject to appointment confirmation and the agreed service location.",
     ],
     [
       `How do I book a fitting in ${place.name}?`,
@@ -145,7 +145,7 @@ export default async function LocationPage({ params }: Props) {
               How doorstep tailoring works in {place.name}
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
-              At the first appointment, the conversation covers your occasion, work, style preferences and the garments already in your wardrobe. Fabric can be compared at home or at your office, where colour and texture can be considered in familiar light. More than twenty measurements map body and posture before the commission moves to cutting.
+              At the first appointment, the conversation covers your occasion, work, style preferences and the garments already in your wardrobe. Fabric can be compared at home or at your office, where colour and texture can be considered in familiar light. Your measurements and order details are recorded before the commission moves to cutting.
             </p>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
               A subsequent trial checks balance, drape and proportion. The finished garment is then pressed and delivered. This model is particularly useful for clients who prefer privacy, need to work around office hours or want family members measured together for a wedding.
@@ -219,8 +219,8 @@ export default async function LocationPage({ params }: Props) {
 
       <section className="border-t border-line bg-ink-2 py-14 sm:py-16">
         <Container>
-          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Greater Bengaluru service area</p>
-          <h2 className="mt-4 font-display text-3xl text-bone sm:text-5xl">Doorstep appointments across the city.</h2>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-gold">Confirmed Bengaluru service area</p>
+          <h2 className="mt-4 font-display text-3xl text-bone sm:text-5xl">Doorstep appointments within confirmed coverage.</h2>
           <iframe
             className="mt-8 h-[360px] w-full border border-line grayscale contrast-125"
             loading="lazy"

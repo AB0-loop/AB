@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container, Eyebrow, Reveal, Button } from "./ui";
 
 /** Self-hosted reference photograph — not a photograph of the Aurum atelier. */
@@ -10,11 +11,13 @@ export function Story() {
             <Reveal>
               <div className="relative">
                 <div className="overflow-hidden">
-                  <img
+                  <Image
                     src={ATELIER_IMG}
                     alt="Brown paper pattern pieces, tailor's chalk, a ruler and shears on black cloth — licensed stock photograph, not the Aurum Bespoke atelier"
                     loading="lazy"
                     decoding="async"
+                    width={900}
+                    height={1125}
                     className="mx-auto aspect-[4/5] w-full max-w-lg object-cover"
                   />
                 </div>
