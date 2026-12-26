@@ -20,7 +20,10 @@ ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${
 
 ## Process
 - WhatsApp enquiry, appointment confirmation, fabric assessment, measurements, payment, production, trial and completion arrangements.
-- Aurum Bespoke assesses fabric supplied by the customer for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
+- Personal monogram embroidery is included for each client's outfit.
+- Post-delivery alteration support is available to help refine the final fit; scope and charges are confirmed for the commission.
+- Customer records are maintained to support future enquiries and repeat orders. Individual measurements or patterns are not necessarily retained for every commission.
+- Aurum Bespoke can source fabric or work with fabric supplied by the customer. Supplied fabric is assessed for suitability, quantity and condition, then design and charges are agreed. Acceptance depends on that assessment.
 - Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside Aurum Bespoke's control.
 
 ## Fixed stitching prices (INR)

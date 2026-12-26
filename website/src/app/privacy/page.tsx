@@ -49,6 +49,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
     h: "How long we keep it",
     p: [
       "Enquiry details are retained only as long as needed to respond to the customer and keep ordinary business records.",
+      "Aurum maintains customer records to support future enquiries and repeat orders. Individual garment measurements or patterns are not necessarily retained for every commission.",
       "Optional analytics data is retained according to the selected provider's applicable controls. Database, booking-provider and review-sync retention settings must be confirmed by the owner before they are described as a specific period.",
     ],
   },

@@ -72,6 +72,9 @@ export function GET() {
       "Private home or office appointments",
       "Trial fitting",
       "Customer-supplied fabric assessed before cutting",
+      "Personal monogram embroidery",
+      "Post-delivery alteration support",
+      "Customer records maintained for future enquiries and repeat orders",
     ],
     typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} calendar days`),
     accuracyNotice:

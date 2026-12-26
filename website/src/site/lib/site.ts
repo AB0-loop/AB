@@ -186,11 +186,11 @@ export const TIMELINE_DISCLAIMER =
 export const FABRIC_POLICY = {
   heading: "Supplied fabric and your cloth",
   intro:
-    "Aurum Bespoke considers cloth supplied by the customer. The fabric is assessed before anything is cut so that both sides know exactly what the commission involves.",
+    "Aurum Bespoke can source fabric or work with cloth supplied by the customer. The fabric is assessed before anything is cut so that both sides know exactly what the commission involves.",
   steps: [
     {
       title: "Choose or bring the fabric",
-      desc: "Bring your own cloth and share details and photographs in advance so suitability can be assessed before you travel with it.",
+      desc: "Discuss fabric sourced by Aurum or bring your own cloth and share details and photographs in advance so suitability can be assessed.",
     },
     {
       title: "We assess suitability, quantity and condition",
@@ -383,6 +383,7 @@ export const SUITS = {
     { title: "Buttonhole & cuff detailing", desc: "Buttonhole and cuff details are discussed according to the selected garment." },
     { title: "Your cloth", desc: "Bring your own fabric — the cloth is assessed for weight, weave and quantity before anything is cut." },
     { title: "Fit, your way", desc: "Slim, tailored or classic — drawn to your posture and shoulder line, never from a size chart." },
+    { title: "Personal monogram embroidery", desc: "Outfits include personalised embroidered monogram detailing." },
   ],
 };
 
@@ -465,7 +466,7 @@ export const FEATURES: Feature[] = [
   {
     icon: "refresh",
     title: "Fit at the Trial",
-    desc: "Fit and detailing are reviewed during the agreed fitting stage before the garment is completed.",
+    desc: "Post-delivery alteration support is available to help refine the final fit. Scope and charges are confirmed for the commission.",
   },
 ];
 
@@ -534,11 +535,15 @@ export const FAQ = [
   },
   {
     q: "How many visits are needed?",
-    a: "The appointment and fitting plan is confirmed for each commission.",
+    a: "Every commission includes a trial fitting. The appointment and fitting plan is confirmed for the garment, cloth and delivery requirements.",
   },
   {
     q: "Do you make wedding outfits for the full party?",
     a: "Yes. We coordinate tailoring for the groom, family and wedding party, and we’re open to collaborating with event planners and stylists to keep everything consistent.",
+  },
+  {
+    q: "Do you provide post-delivery alteration support?",
+    a: "Post-delivery alteration support is available to help refine the final fit. Scope and charges are confirmed for the commission.",
   },
   {
     q: "What if my body or fit changes later?",
