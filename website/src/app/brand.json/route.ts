@@ -70,10 +70,8 @@ export function GET() {
     serviceAreas: SERVICE_AREAS,
     differentiators: [
       "Private home or office appointments",
-      "Individual measurement and order records",
       "Trial fitting",
       "Customer-supplied fabric assessed before cutting",
-      "One complimentary post-delivery alteration per commission",
     ],
     typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} calendar days`),
     accuracyNotice:

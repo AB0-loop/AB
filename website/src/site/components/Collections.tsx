@@ -50,7 +50,7 @@ export function Collections() {
                       <Image
                         src={collection.image}
                         alt={collection.alt ?? ""}
-                        loading="lazy"
+                        priority
                         decoding="async"
                         width={800}
                         height={1000}

@@ -60,8 +60,10 @@ export function Portfolio() {
                 <Image
                   src={item.image}
                   alt={item.alt}
-                  loading="lazy"
+                  priority
                   decoding="async"
+                  width={800}
+                  height={1000}
                   className="aspect-[4/5] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent opacity-80 group-hover:opacity-100" />
@@ -107,6 +109,8 @@ export function Portfolio() {
               <Image
                 src={active.image}
                 alt={active.alt}
+                width={800}
+                height={1000}
                 className="h-full max-h-[42vh] w-full object-cover sm:max-h-[50vh] md:max-h-[86vh]"
               />
             </div>

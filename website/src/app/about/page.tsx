@@ -63,7 +63,7 @@ export default function AboutPage() {
               That setting makes the first conversation more useful. The tailor can understand work, occasion, personal taste and the wardrobe the new piece has to join. Cloth and construction can then be selected for a purpose rather than a sales display.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-mute">
-              The published service includes bespoke suits, made-to-measure garments, tuxedos, sherwanis, bundis, waistcoats, trousers, shirts, overcoats, women&apos;s bespoke formalwear and corporate wardrobes. Each commission is measured individually and includes a trial fitting. Every commission includes one complimentary post-delivery alteration to help refine the final fit; additional alteration requirements are assessed individually.
+              The published service includes bespoke suits, made-to-measure garments, tuxedos, sherwanis, bundis, waistcoats, trousers, shirts, overcoats, women&apos;s bespoke formalwear and corporate wardrobes. Commissions are measured and fitted through private appointments.
             </p>
           </div>
         </Container>
@@ -78,24 +78,21 @@ export default function AboutPage() {
               <h3 className="font-display text-2xl text-bone">{CONFIG.founder}</h3>
               <p className="mt-1 text-[12px] uppercase tracking-[0.2em] text-gold">Founder</p>
               <p className="mt-4 text-[14px] leading-relaxed text-mute">
-                Leads consultations and fittings within agreed appointment areas, and sets the
-                standard for pattern, cloth assessment and final delivery.
+                Mohammed Ghouse is listed as the founder.
               </p>
             </article>
             <article className="bg-ink p-7">
               <h3 className="font-display text-2xl text-bone">{CONFIG.coFounder}</h3>
               <p className="mt-1 text-[12px] uppercase tracking-[0.2em] text-gold">Co-founder</p>
               <p className="mt-4 text-[14px] leading-relaxed text-mute">
-                Works alongside the founder on commissions, fittings and the
-                coordination that keeps every garment on schedule.
+                Mohammed Usman e Ghani is listed as the co-founder.
               </p>
             </article>
           </div>
           <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-mute">
             The atelier warehouse is at {CONFIG.warehouse.line}, {CONFIG.warehouse.city} –{" "}
             {CONFIG.warehouse.postalCode}. Consultations remain private and
-            appointment-only — the warehouse is where garments are made, not a
-            walk-in showroom.
+            appointment-only — the warehouse is not a walk-in showroom.
           </p>
         </Container>
       </section>
