@@ -18,7 +18,7 @@ export function WhyBespoke() {
           <Image
             src="/images/canvas-front-detail.jpg"
             alt="Jacket front showing the canvas interlining and white basting stitches before finishing — licensed stock photograph"
-            loading="lazy"
+            priority
             decoding="async"
             width={1100}
             height={1650}
