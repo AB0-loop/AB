@@ -126,7 +126,7 @@ export const PRICES: PriceLine[] = [
   { key: "half-canvas-overcoat", label: "Half Canvas Overcoat", short: "Half canvas", amount: 16000, group: "overcoats" },
   { key: "basic-sherwani", label: "Basic Sherwani", short: "Basic sherwani", amount: 13000, group: "ethnic" },
   { key: "bundi", label: "Bundi", short: "Bundi", amount: 4000, group: "ethnic" },
-  { key: "waistcoat", label: "Waistcoat", short: "Waistcoat", amount: 3000, group: "ethnic" },
+  { key: "waistcoat", label: "Waistcoat", short: "Waistcoat", amount: 3500, group: "ethnic" },
   { key: "handmade-trouser", label: "Handmade Trouser", short: "Handmade", amount: 3000, group: "trousers" },
   { key: "trouser", label: "Trouser", short: "Trouser", amount: 2000, group: "trousers" },
   { key: "shirt", label: "Shirt", short: "Shirt", amount: 1500, group: "shirts" },
@@ -519,7 +519,7 @@ export const FAQ = [
   },
   {
     q: "How much does a bespoke garment cost?",
-    a: "Our stitching charges are fixed: Half Canvas Suit Jacket ₹12,500, Full Canvas Suit Jacket ₹20,000, Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000, Basic Sherwani ₹13,000, Bundi ₹4,000, Waistcoat ₹3,000, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only. Fabric is not included. Garments not listed are discussed at consultation.",
+    a: "Our stitching charges are fixed: Half Canvas Suit Jacket ₹12,500, Full Canvas Suit Jacket ₹20,000, Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000, Basic Sherwani ₹13,000, Bundi ₹4,000, Waistcoat ₹3,500, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only. Fabric is not included. Garments not listed are discussed at consultation.",
   },
   {
     q: "How long does a bespoke garment take?",
@@ -591,7 +591,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["A useful long-term wardrobe", "A commission should work with the shirts, shoes and occasions already in your life. We help decide whether a navy two-piece, charcoal business suit or separate jacket creates the most value."],
     ],
     faqs: [
-      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge: a Half Canvas Suit Jacket is ₹12,500 and a Full Canvas Suit Jacket is ₹20,000. A Trouser is ₹2,000, a Handmade Trouser ₹3,000 and a Waistcoat ₹3,000. All prices are for stitching only. Fabric is not included."],
+      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge: a Half Canvas Suit Jacket is ₹12,500 and a Full Canvas Suit Jacket is ₹20,000. A Trouser is ₹2,000, a Handmade Trouser ₹3,000 and a Waistcoat ₹3,500. All prices are for stitching only. Fabric is not included."],
       ["How long does a bespoke suit take?", "A standard suit is planned at around 15 days and a full-canvas suit at around 30 days. These timelines are agreed at consultation and are not unconditional guarantees."],
       ["How many fittings are needed?", "Most commissions involve an initial consultation and measurements followed by a trial fitting. Additional refinement is arranged when the garment or posture requires it."],
       ["Can I bring my own fabric?", "Yes. You bring or share the cloth, we assess its suitability, quantity and condition, then the design and charges are agreed. Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside our control."],

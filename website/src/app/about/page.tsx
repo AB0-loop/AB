@@ -42,15 +42,15 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="overflow-hidden border border-line">
             <Image
-              src="/images/tailoring-atelier.jpg"
+              src="/images/atelier-original.jpg"
               width={900}
               height={1125}
-              alt="Brown paper pattern pieces, tailor's chalk, a ruler and shears on black cloth — licensed stock photograph, not the Aurum Bespoke atelier"
+              alt="Aurum Bespoke tailor working with cloth and a chalk-marked pattern, hands only"
               className="h-full w-full object-cover"
               loading="lazy"
             />
             <p className="border-t border-line bg-ink-2 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-mute">
-              Licensed stock photograph — not the Aurum atelier
+              Original Aurum-supplied atelier photograph
             </p>
           </div>
           <div>

@@ -5,9 +5,10 @@ with no faces, no people wearing garments, no hangers, no shop-window displays a
 Atelier images may show hands, cloth and tools but no identifiable faces. None of the images below are
 Aurum Bespoke commissions, workshop or customers; every page that uses one says so.
 
-**Licence evidence:** all images are from Pexels and are covered by the Pexels License
+**Licence evidence:** Pexels images are covered by the Pexels License
 (https://www.pexels.com/license/ — free for commercial use, no attribution required). Evidence = the Pexels
-page URL recorded below. Aurum has no original photography yet.
+page URL recorded below. The file `atelier-original.jpg` is an original Aurum-supplied photograph.
+It is used with owner authorization and was visually checked for identifiable faces.
 
 ## Approved (in use)
 | File | Source (Pexels page) | Creator | Original res. | Delivered | Placement | Subject check |
@@ -20,8 +21,9 @@ page URL recorded below. Aurum has no original photography yet.
 | waistcoat-dress-form.jpg | https://www.pexels.com/photo/mannequin-with-cloth-near-sketches-7147460/ | Michael Burrows | 4000×6000 | 1000×1500 | Waistcoats card | Waistcoat-style vest on a dress form in an atelier with pattern sketches. Used only for the Waistcoats card, never for Bundis. |
 | jacket-basting-dress-form.jpg | https://www.pexels.com/photo/brown-blazer-on-white-mannequin-7778197/ | Ron Lach | 4185×6277 | 1000×1500 | Construction references (How a jacket is built) | Camel jacket with white basting stitches on a dress form. Construction detail; no face. |
 | hero-cloth-shears.jpg (+ -mobile) | (carried over from prior release; see docs/IMAGE-MAPPING.md) | — | 1920×1282 | 1920×1282 / 800×1100 | Homepage hero | Hands cutting black cloth along chalk lines. No face. |
-| tailoring-atelier.jpg | (carried over; IMAGE-MAPPING.md) | — | 900×1125 | 900×1125 | Atelier section, About | Pattern pieces, chalk, shears. Hand only. |
+| tailoring-atelier.jpg | (carried over; IMAGE-MAPPING.md) | — | 900×1125 | 900×1125 | Replaced by `atelier-original.jpg` | Stock pattern-piece and cutting-table photograph; no longer in active Atelier/Story placements. |
 | fabric-detail.jpg | (carried over; IMAGE-MAPPING.md) | — | 800×1200 | 800×1200 | Cloth reference | Houndstooth cuff + button. |
+| atelier-original.jpg | Original Aurum-supplied photograph | Aurum Bespoke | 1920×? | Source resolution preserved | Story / About | Hands working cloth and chalk-marked pattern. No identifiable face. |
 
 Carried-over rows: original source URLs are recorded in IMAGE-MAPPING.md; their licence evidence was not
 re-verified at the source page in this release (flagged as a remaining item).

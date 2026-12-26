@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Container, Eyebrow, Reveal, Button } from "./ui";
 
-/** Self-hosted reference photograph — not a photograph of the Aurum atelier. */
-const ATELIER_IMG = "/images/tailoring-atelier.jpg";
+/** Original Aurum-supplied atelier photograph. */
+const ATELIER_IMG = "/images/atelier-original.jpg";
 export function Story() {
   return (
       <section id="story" className="scroll-mt-24 border-t border-line bg-ink py-14 sm:py-16 md:py-20">
@@ -13,7 +13,7 @@ export function Story() {
                 <div className="overflow-hidden">
                   <Image
                     src={ATELIER_IMG}
-                    alt="Brown paper pattern pieces, tailor's chalk, a ruler and shears on black cloth — licensed stock photograph, not the Aurum Bespoke atelier"
+                    alt="Aurum Bespoke tailor working with cloth and a chalk-marked pattern, hands only"
                     loading="lazy"
                     decoding="async"
                     width={900}

@@ -19,7 +19,12 @@ const BUILD_TIME = new Date().toISOString();
 
 /** Images that render on the homepage, listed so image search can discover them. */
 const HOME_IMAGES = Array.from(
-  new Set([HERO_IMAGE.src, ...COLLECTIONS.flatMap((c) => (c.image ? [c.image] : [])), ...PORTFOLIO.map((p) => p.image)]),
+  new Set([
+    HERO_IMAGE.src,
+    ...COLLECTIONS.flatMap((c) => (c.image ? [c.image] : [])),
+    ...PORTFOLIO.map((p) => p.image),
+    "/images/atelier-original.jpg",
+  ]),
 ).map((src) => `${CONFIG.websiteUrl}${src}`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
