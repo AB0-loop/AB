@@ -376,7 +376,7 @@ export const COLLECTIONS: Collection[] = [
 /* Suits promoted as the flagship category */
 export const SUITS = {
   intro:
-    "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built on a half canvas or a full canvas — the internal structure that supports the jacket front and lets it keep its shape and settle with the wearer.",
+    "The suit is our flagship discipline. Each Aurum suit is cut to the garment and measurement requirements agreed at consultation, with half-canvas or full-canvas construction available according to the commission.",
   details: [
     { title: "Half canvas or full canvas", desc: "A canvas supports the jacket front. Full canvas runs through the chest and lapel for the cleanest roll; half canvas supports the chest. Each has its own fixed stitching price." },
     { title: "Lapel architecture", desc: "Notch, peak or shawl — the lapel line is cut to your build and to the occasion the suit is made for." },
@@ -574,7 +574,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Bespoke Suits",
     image: "/images/jacket-on-stand.jpg",
     imageAlt: "Black bespoke jacket in its basted fitting stage on a headless wooden tailor's stand",
-    short: "Individual pattern development, optional full-canvas construction and fittings refined for posture and proportion.",
+    short: "Garment-specific pattern development or adaptation, optional full-canvas construction and fittings refined for posture and proportion.",
     title: "Bespoke Suits in Bangalore",
     description: "Bespoke suits and jackets in Bangalore. Fixed stitching: half canvas ₹12,500, full canvas ₹20,000. Fabric not included. Private home or office fittings.",
     eyebrow: "The flagship discipline",
@@ -660,7 +660,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["Doorstep convenience", "Consultation, fabric assessment and measuring can happen at your home or office when the atelier confirms the appointment within the target service area."],
     ],
     faqs: [
-      ["What is the difference between bespoke and made-to-measure?", "Bespoke develops an individual pattern and uses fittings to shape the garment from that pattern. Made-to-measure adjusts a proven base pattern to your measurements and selected details."],
+      ["What is the difference between bespoke and made-to-measure?", "A bespoke or made-to-measure route is selected for the garment. Individual drafting or adaptation of a proven pattern is discussed at consultation, alongside fittings and construction."],
       ["How much do made-to-measure shirts cost?", "Shirt stitching is a fixed ₹1,500. All prices are for stitching only. Fabric is not included."],
       ["How long does a shirt take?", "A shirt is planned at around 10 days, agreed at consultation and confirmed before work begins."],
       ["Do you visit offices in Bangalore?", "Yes. Office consultations are offered by appointment when the location is within the confirmed target service area or otherwise arranged with the atelier."],
@@ -826,12 +826,12 @@ export const JOURNAL_PAGES: JournalPage[] = [
     title: "Bespoke vs Made-to-Measure: What’s the Difference?",
     metaTitle: "Bespoke vs Made-to-Measure: What Is the Difference?",
     description: "Learn the practical difference between bespoke and made-to-measure tailoring, from pattern development and fittings to choice, fit and ideal use in Bangalore.",
-    answer: "Bespoke starts with an individual pattern developed around the wearer and refined through fittings. Made-to-measure modifies an established base pattern using personal measurements. Both can outperform ready-to-wear when specified and fitted carefully.",
+    answer: "Aurum Bespoke uses individual drafting or an adapted proven pattern depending on the garment and commission. Made-to-measure generally modifies an established base pattern using personal measurements. Both routes are fitted around the wearer.",
     sections: [
       ["The starting pattern", "A bespoke cutter develops the garment around the individual. Made-to-measure begins with a house block in a nearby size and adjusts defined points. This difference affects how much control the maker has over posture and proportion."],
       ["Fittings and refinement", "Bespoke commonly uses a trial stage to inspect balance, collar, chest, sleeve pitch and trouser line before final finishing. Made-to-measure often uses fewer intermediate stages. The right route depends on the garment and degree of correction needed."],
       ["Choice is not the only distinction", "Buttons and linings are visible choices, but pattern and construction matter more. A long menu of custom options does not by itself make a garment bespoke. Ask how the pattern is created and how fit is tested."],
-      ["Which should you choose", "Choose bespoke when individual pattern control, tailoring structure and deep refinement matter most. Made-to-measure can be practical for repeat shirts and wardrobe staples. Aurum Bespoke explains the suitable route during consultation."],
+      ["Which should you choose", "Choose the route that suits the garment, fit requirements and intended use. Aurum Bespoke explains whether individual drafting or adaptation of a proven pattern is appropriate during consultation."],
     ],
     takeawayTitle: "Questions to ask before choosing",
     takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned and what construction is included.",
