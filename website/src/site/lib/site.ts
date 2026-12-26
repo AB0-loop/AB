@@ -800,6 +800,9 @@ export type JournalPage = {
   title: string;
   metaTitle: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
+  datePublished?: string;
   answer: string;
   sections: [string, string][];
   takeawayTitle: string;
@@ -867,6 +870,24 @@ export const JOURNAL_PAGES: JournalPage[] = [
     ],
     takeawayTitle: "Set the schedule from the event date",
     takeawayText: "Share every ceremony date, outfit and wearer at the first discussion. Agree on cloth selection and fitting dates early, and allow extra time for group orders and embroidered garments.",
+  },
+  {
+    slug: "choosing-your-first-bespoke-suit",
+    title: "Choosing Your First Bespoke Suit",
+    metaTitle: "Choosing Your First Bespoke Suit | Aurum Bespoke",
+    description: "A practical guide to choosing a first bespoke suit in Bangalore: cloth, construction, colour, fit and the questions worth asking before commissioning.",
+    image: "/images/jacket-on-stand.jpg",
+    imageAlt: "Black bespoke suit jacket on a headless tailoring stand",
+    datePublished: "2026-12-26",
+    answer: "Your first bespoke suit should solve a real part of your wardrobe. For most clients, that means a two-piece suit in a dependable colour, a suitable cloth for Bengaluru's climate and a construction level matched to how often it will be worn.",
+    sections: [
+      ["Start with how you will wear it", "Identify the settings the suit must handle: client meetings, formal work events, weddings or frequent travel. Frequency and season should guide the cloth and colour more strongly than novelty or a trend."],
+      ["Choose one versatile base", "A navy or medium charcoal two-piece is usually easier to repeat than a very light or strongly patterned cloth. Trousers and a jacket are priced separately, and a waistcoat is an optional third piece rather than part of every suit."],
+      ["Discuss construction honestly", "A half-canvas or full-canvas jacket is selected for the commission and reflected in the agreed stitching charge and timeline. Ask what is included, but do not choose construction from a label alone; the final decision should follow the cloth, use and budget."],
+      ["Use the fitting to check function", "The trial should test sitting, reaching, shoulder balance, sleeve position and trouser break. A garment that looks composed but restricts normal movement has not been finished around the actual wearer."],
+    ],
+    takeawayTitle: "A useful first commission",
+    takeawayText: "Bring an occasion, a clear set of work or wardrobe needs and one or two cloth preferences to the consultation. The tailor can then confirm the construction, fitting schedule and complete quotation before work begins.",
   },
 ];
 

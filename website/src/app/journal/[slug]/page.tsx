@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero, PageShell } from "@/site/components/PageShell";
@@ -29,12 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.metaTitle,
       description: post.description,
       url: `${CONFIG.websiteUrl}/journal/${post.slug}`,
-      images: [
-        {
-          url: "/brand/aurum-mark-v2.png",
-          alt: `${CONFIG.brand} — ${CONFIG.tagline}`,
-        },
-      ],
+      images: post.image
+        ? [{ url: post.image, alt: post.imageAlt ?? post.title }]
+        : [{ url: "/brand/aurum-mark-v2.png", alt: `${CONFIG.brand} — ${CONFIG.tagline}` }],
     },
   };
 }
@@ -63,6 +61,8 @@ export default async function JournalPage({ params }: Props) {
       mainEntityOfPage: url,
       author: { "@type": "Person", name: CONFIG.founder },
       publisher: { "@id": `${CONFIG.websiteUrl}/#organisation` },
+      ...(post.datePublished ? { datePublished: post.datePublished, dateModified: post.datePublished } : {}),
+      ...(post.image ? { image: `${CONFIG.websiteUrl}${post.image}` } : {}),
       about: ["Bespoke tailoring", "Made-to-measure tailoring", "Bengaluru"],
     },
   ];
@@ -74,6 +74,22 @@ export default async function JournalPage({ params }: Props) {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.6fr)]">
           <article>
+            {post.image && post.imageAlt ? (
+              <figure className="mb-10 overflow-hidden border border-line">
+                <Image
+                  src={post.image}
+                  alt={post.imageAlt}
+                  width={1000}
+                  height={1500}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/5] w-full max-w-xl object-cover"
+                />
+                <figcaption className="border-t border-line px-4 py-3 text-[12px] text-mute">
+                  Licensed style reference — not a photograph of an Aurum Bespoke commission.
+                </figcaption>
+              </figure>
+            ) : null}
             <p className="text-[12px] uppercase tracking-[0.25em] text-gold">The short answer</p>
             <p className="mt-4 max-w-2xl border-l-2 border-gold pl-5 font-display text-2xl leading-snug text-bone">
               {post.answer}
