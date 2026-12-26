@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: Props) {
         <section className="border-t border-line bg-ink py-10 sm:py-12">
           <Container>
             <figure className="overflow-hidden border border-line">
-              <img
+              <Image
                 src={item.image}
                 alt={item.imageAlt ?? item.name}
                 width={1000}

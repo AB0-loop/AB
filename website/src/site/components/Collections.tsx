@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { COLLECTIONS, priceSummary } from "../lib/site";
 import { Container, Eyebrow, Reveal } from "./ui";
 import { CommissionLink } from "./CommissionLink";
@@ -46,7 +47,7 @@ export function Collections() {
                 >
                   {collection.image ? (
                     <span className="relative block aspect-[4/5] overflow-hidden">
-                      <img
+                      <Image
                         src={collection.image}
                         alt={collection.alt ?? ""}
                         loading="lazy"

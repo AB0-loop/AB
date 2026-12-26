@@ -15,7 +15,7 @@ export function WhyBespoke() {
         />
 
         <figure className="relative mt-10 overflow-hidden border border-line sm:mt-14">
-          <img
+          <Image
             src="/images/canvas-front-detail.jpg"
             alt="Jacket front showing the canvas interlining and white basting stitches before finishing — licensed stock photograph"
             loading="lazy"
