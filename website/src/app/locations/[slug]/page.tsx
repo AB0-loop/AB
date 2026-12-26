@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: item.title,
     description: item.description,
-    alternates: { canonical: `/locations/${item.slug}` },
+    alternates: { canonical: `/locations/${item.slug}/` },
   };
 }
 
@@ -37,7 +37,7 @@ export default async function LocationPage({ params }: Props) {
   const place = getLocation((await params).slug);
   if (!place) notFound();
 
-  const url = `${CONFIG.websiteUrl}/locations/${place.slug}`;
+  const url = `${CONFIG.websiteUrl}/locations/${place.slug}/`;
   const faq: [string, string][] = [
     [
       `Does Aurum Bespoke have a walk-in shop in ${place.name}?`,

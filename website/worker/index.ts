@@ -252,11 +252,12 @@ const handler = {
     }
 
     if (url.pathname === "/robots.txt") {
-      return new Response(ROBOTS, {
+      const isPreview = url.hostname.endsWith(".workers.dev");
+      return new Response(isPreview ? "User-agent: *\nDisallow: /\n" : ROBOTS, {
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "public, max-age=300, s-maxage=3600",
-          "X-Robots-Tag": "all",
+          "X-Robots-Tag": isPreview ? "noindex, nofollow" : "all",
           ...SECURITY_HEADERS,
         },
       });
@@ -316,6 +317,9 @@ const handler = {
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+    if (url.hostname.endsWith(".workers.dev")) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
 
     if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");

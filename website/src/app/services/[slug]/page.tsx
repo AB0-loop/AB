@@ -59,11 +59,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: item.title,
     description: item.description,
-    alternates: { canonical: `/services/${item.slug}` },
+    alternates: { canonical: `/services/${item.slug}/` },
     openGraph: {
       title: item.title,
       description: item.description,
-      url: `${CONFIG.websiteUrl}/services/${item.slug}`,
+      url: `${CONFIG.websiteUrl}/services/${item.slug}/`,
       images: [
         {
           url: item.image ?? "/brand/og-image.jpg",

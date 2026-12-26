@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.metaTitle,
     description: post.description,
-    alternates: { canonical: `/journal/${post.slug}` },
+    alternates: { canonical: `/journal/${post.slug}/` },
     openGraph: {
       type: "article",
       title: post.metaTitle,
       description: post.description,
-      url: `${CONFIG.websiteUrl}/journal/${post.slug}`,
+      url: `${CONFIG.websiteUrl}/journal/${post.slug}/`,
       images: post.image
         ? [{ url: post.image, alt: post.imageAlt ?? post.title }]
         : [{ url: "/brand/aurum-mark-v2.png", alt: `${CONFIG.brand} — ${CONFIG.tagline}` }],

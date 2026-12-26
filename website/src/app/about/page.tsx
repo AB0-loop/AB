@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Bespoke Tailoring Atelier in Bangalore",
   description:
     "Meet Aurum Bespoke, an appointment-only Bangalore tailoring house founded by Mohammed Ghouse, with private fittings by confirmed appointment.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

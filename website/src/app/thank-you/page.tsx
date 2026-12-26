@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Thank you for considering Aurum Bespoke for a private tailoring consultation.",
   robots: { index: false, follow: true },
-  alternates: { canonical: "/thank-you" },
+  alternates: { canonical: "/thank-you/" },
 };
 
 const NEXT_STEPS = [

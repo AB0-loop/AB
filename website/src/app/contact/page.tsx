@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Contact a Private Tailor in Bangalore",
   description:
     "Contact Aurum Bespoke in Bangalore by phone, WhatsApp or email to arrange an appointment-only tailoring consultation within the confirmed service area.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy & Cookies",
   description:
     "How Aurum Bespoke collects, uses and protects the information you share when you request a consultation or browse this website.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy/" },
 };
 
 const SECTIONS: { h: string; p: string[] }[] = [
