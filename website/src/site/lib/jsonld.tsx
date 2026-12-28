@@ -5,6 +5,7 @@ import {
   SERVICE_AREAS,
   SOCIALS,
   TIMELINES,
+  PRICE_RANGE,
 } from "./site";
 
 const ORG_ID = `${CONFIG.websiteUrl}/#organisation`;
@@ -45,8 +46,9 @@ function graph() {
         image: `${CONFIG.websiteUrl}/brand/aurum-mark-v2.png`,
         telephone: CONFIG.phoneHref.replace("tel:", ""),
         email: CONFIG.email,
-        // Lowest to highest fixed stitching price published on the site.
-        priceRange: "₹1,500–₹25,000",
+        // Lowest to highest fixed stitching price published on the site,
+        // derived from PRICES so it cannot drift from the visible rate card.
+        priceRange: PRICE_RANGE,
         currenciesAccepted: "INR",
         founder: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
         employee: [{ "@id": `${CONFIG.websiteUrl}/#founder` }, { "@id": `${CONFIG.websiteUrl}/#cofounder` }],
@@ -82,7 +84,9 @@ function graph() {
             "@type": "Offer",
             priceCurrency: "INR",
             price: p.amount,
-            description: "Fixed stitching price. Fabric not included.",
+            // Mirrors the visible rate card exactly, including the piece count,
+            // so structured data and page content cannot disagree.
+            description: `Fixed stitching price for ${p.pieces === 1 ? "a single garment" : `${p.pieces} garments`}: includes ${p.includes.join(" + ")}. Fabric not included.${p.note ? ` ${p.note}` : ""}`,
             itemOffered: {
               "@type": "Service",
               name: p.label,

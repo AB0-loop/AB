@@ -56,7 +56,7 @@ export default function ContactPage() {
               <br />
               <strong className="text-bone">Hours:</strong> Monday–Saturday, 10:00–20:00
               <br />
-              <strong className="text-bone">Model:</strong> By appointment only; approximately 5 km target radius around Bengaluru
+              <strong className="text-bone">Model:</strong> By appointment only; private consultations arranged across Bengaluru subject to availability
             </p>
             <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-mute">
               Aurum Bespoke does not operate a walk-in showroom. This is a private consultation service, so a home or office location is agreed privately after the appointment is confirmed.

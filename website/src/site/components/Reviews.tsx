@@ -76,6 +76,13 @@ export function Reviews() {
               What clients say on Google.
             </h2>
           </Reveal>
+          {/*
+            The no-fabrication guarantee is stated ONCE, here. It previously
+            appeared a second time through REVIEWS.emptyMessage in the empty
+            state below, so a visitor with no mirrored reviews read the same
+            sentence twice in one section. The empty state now carries only the
+            current status.
+          */}
           <Reveal>
             <p className="mt-6 text-[15px] leading-relaxed text-mute sm:text-base">
               We publish review text here only when it has been pulled directly from our

@@ -103,7 +103,7 @@ export const HERO_IMAGE = {
 /* PRICING — owner-approved FIXED STITCHING prices (INR).               */
 /* ------------------------------------------------------------------ */
 
-export type PriceGroupKey = "jackets" | "overcoats" | "ethnic" | "trousers" | "shirts";
+export type PriceGroupKey = "suits" | "tuxedos" | "overcoats" | "ethnic" | "trousers" | "shirts";
 
 export type PriceLine = {
   key: string;
@@ -113,37 +113,174 @@ export type PriceLine = {
   /** Fixed stitching price in INR. Stitching only — fabric excluded. */
   amount: number;
   group: PriceGroupKey;
+  /**
+   * How many garments the charge covers. A two-piece suit is the jacket AND the
+   * trouser for one charge. This field exists so that no rate can be published
+   * anywhere on the site without stating its scope.
+   */
+  pieces: number;
+  /** Exactly what the charge buys, printed beside the figure. */
+  includes: string[];
+  /** Owner-confirmed clarification, where one is needed. */
+  note?: string;
 };
 
 /**
  * The ONLY rupee figures published anywhere on this website. Each is a fixed
  * stitching charge; fabric is not included. Do not add, round, or reinterpret.
+ *
+ * OWNER-CONFIRMED SCHEDULE. Corrections applied here:
+ *  - ₹12,500 / ₹20,000 are TWO-PIECE SUIT charges covering jacket and trouser
+ *    together. The previous labels "Half Canvas Suit Jacket" and "Full Canvas
+ *    Suit Jacket" described them as jacket-only, so a customer reading the
+ *    ledger added the separate "Trouser ₹2,000" line and arrived at ₹14,500 for
+ *    a suit that costs ₹12,500.
+ *  - Tuxedos are charged at the same rates as a two-piece suit of the same
+ *    construction, and are now published rather than withheld.
+ *  - Sherwani is ₹13,500. It was published as "Basic Sherwani ₹13,000"; the
+ *    qualifier is removed because no second sherwani grade is published.
+ *  - Kurta ₹2,500 is newly published.
+ *  - Overcoats keep their own separate rates.
+ *
+ * DELIBERATELY NOT ASSERTED (unconfirmed by the owner):
+ *  - No three-piece suit price. The waistcoat is not described as a confirmed
+ *    three-piece add-on.
+ *  - Which trouser grade the two-piece includes, and whether a handmade trouser
+ *    is a paid upgrade.
+ *  - Any inclusion for the sherwani beyond its stitching charge.
+ *  - Any price for Bandhgala/Jodhpuri or women's formalwear.
  */
 export const PRICES: PriceLine[] = [
-  { key: "full-canvas-jacket", label: "Full Canvas Suit Jacket", short: "Full canvas", amount: 20000, group: "jackets" },
-  { key: "half-canvas-jacket", label: "Half Canvas Suit Jacket", short: "Half canvas", amount: 12500, group: "jackets" },
-  { key: "full-canvas-overcoat", label: "Full Canvas Overcoat", short: "Full canvas", amount: 25000, group: "overcoats" },
-  { key: "half-canvas-overcoat", label: "Half Canvas Overcoat", short: "Half canvas", amount: 16000, group: "overcoats" },
-  { key: "basic-sherwani", label: "Basic Sherwani", short: "Basic sherwani", amount: 13000, group: "ethnic" },
-  { key: "bundi", label: "Bundi", short: "Bundi", amount: 4000, group: "ethnic" },
-  { key: "waistcoat", label: "Waistcoat", short: "Waistcoat", amount: 3500, group: "ethnic" },
-  { key: "handmade-trouser", label: "Handmade Trouser", short: "Handmade", amount: 3000, group: "trousers" },
-  { key: "trouser", label: "Trouser", short: "Trouser", amount: 2000, group: "trousers" },
-  { key: "shirt", label: "Shirt", short: "Shirt", amount: 1500, group: "shirts" },
+  {
+    key: "two-piece-suit-half-canvas",
+    label: "Two-piece Suit — Half Canvas",
+    short: "Two-piece, half canvas",
+    amount: 12500,
+    group: "suits",
+    pieces: 2,
+    includes: ["Jacket", "Trouser"],
+    note: "One charge for jacket and trouser together — not a jacket-only price.",
+  },
+  {
+    key: "two-piece-suit-full-canvas",
+    label: "Two-piece Suit — Full Canvas",
+    short: "Two-piece, full canvas",
+    amount: 20000,
+    group: "suits",
+    pieces: 2,
+    includes: ["Jacket", "Trouser"],
+    note: "One charge for jacket and trouser together — not a jacket-only price.",
+  },
+  {
+    key: "tuxedo-half-canvas",
+    label: "Tuxedo — Half Canvas",
+    short: "Tuxedo, half canvas",
+    amount: 12500,
+    group: "tuxedos",
+    pieces: 2,
+    includes: ["Jacket", "Trouser"],
+    note: "Charged at the same rate as a two-piece suit of the same construction.",
+  },
+  {
+    key: "tuxedo-full-canvas",
+    label: "Tuxedo — Full Canvas",
+    short: "Tuxedo, full canvas",
+    amount: 20000,
+    group: "tuxedos",
+    pieces: 2,
+    includes: ["Jacket", "Trouser"],
+    note: "Charged at the same rate as a two-piece suit of the same construction.",
+  },
+  {
+    key: "overcoat-half-canvas",
+    label: "Overcoat — Half Canvas",
+    short: "Half canvas",
+    amount: 16000,
+    group: "overcoats",
+    pieces: 1,
+    includes: ["Overcoat"],
+    note: "The coat alone. Priced separately from a suit.",
+  },
+  {
+    key: "overcoat-full-canvas",
+    label: "Overcoat — Full Canvas",
+    short: "Full canvas",
+    amount: 25000,
+    group: "overcoats",
+    pieces: 1,
+    includes: ["Overcoat"],
+    note: "The coat alone. Priced separately from a suit.",
+  },
+  { key: "sherwani", label: "Sherwani", short: "Sherwani", amount: 13500, group: "ethnic", pieces: 1, includes: ["Sherwani"] },
+  { key: "bundi", label: "Bundi", short: "Bundi", amount: 4000, group: "ethnic", pieces: 1, includes: ["Bundi"] },
+  {
+    key: "waistcoat",
+    label: "Waistcoat",
+    short: "Waistcoat",
+    amount: 3500,
+    group: "ethnic",
+    pieces: 1,
+    includes: ["Waistcoat"],
+    note: "Charged as its own garment. No three-piece package price is published.",
+  },
+  { key: "kurta", label: "Kurta", short: "Kurta", amount: 2500, group: "ethnic", pieces: 1, includes: ["Kurta"] },
+  {
+    key: "handmade-trouser",
+    label: "Handmade Trouser",
+    short: "Handmade trouser",
+    amount: 3000,
+    group: "trousers",
+    pieces: 1,
+    includes: ["Trouser"],
+    note: "For a trouser commissioned on its own.",
+  },
+  {
+    key: "trouser",
+    label: "Trouser",
+    short: "Trouser",
+    amount: 2000,
+    group: "trousers",
+    pieces: 1,
+    includes: ["Trouser"],
+    note: "For a trouser commissioned on its own. A two-piece suit already includes a trouser.",
+  },
+  { key: "shirt", label: "Shirt", short: "Shirt", amount: 1500, group: "shirts", pieces: 1, includes: ["Shirt"] },
 ];
 
 export const PRICE_GROUPS: { key: PriceGroupKey; title: string; blurb: string }[] = [
-  { key: "jackets", title: "Suit Jackets", blurb: "The jacket of the suit. Half canvas and full canvas, priced separately." },
-  { key: "overcoats", title: "Overcoats", blurb: "Priced separately from suit jackets. Half canvas and full canvas." },
-  { key: "ethnic", title: "Sherwani, Bundi & Waistcoat", blurb: "The bundi and the waistcoat are distinct garments, each with its own price." },
-  { key: "trousers", title: "Trousers", blurb: "Handmade trouser and trouser, priced separately." },
+  {
+    key: "suits",
+    title: "Two-piece Suits",
+    blurb:
+      "One charge covering the jacket and the trouser together. Half canvas and full canvas are priced separately. Which trouser grade is included, and whether a handmade trouser is an upgrade, are confirmed at consultation.",
+  },
+  {
+    key: "tuxedos",
+    title: "Tuxedos",
+    blurb: "Black-tie tailoring, charged at the same rate as a two-piece suit of the same construction.",
+  },
+  {
+    key: "overcoats",
+    title: "Overcoats",
+    blurb: "The coat alone — a separate garment, not a variation of a suit. Half canvas and full canvas.",
+  },
+  {
+    key: "ethnic",
+    title: "Sherwani, Bundi, Waistcoat & Kurta",
+    blurb: "Each is a distinct garment with its own charge.",
+  },
+  {
+    key: "trousers",
+    title: "Trousers",
+    blurb: "For a trouser commissioned on its own. A two-piece suit already includes one.",
+  },
   { key: "shirts", title: "Shirts", blurb: "Tailored to your measurements." },
 ];
 
 export const PRICE_HEADING = "Fixed Stitching Prices";
 export const PRICE_DISCLAIMER = "All prices are for stitching only. Fabric is not included.";
 export const PRICE_SECONDARY_NOTE =
-  "Garments not listed here — such as tuxedos, bandhgalas, kurtas and women's formalwear — are discussed and confirmed at consultation.";
+  "Garments not listed here — such as bandhgalas, jodhpuris, achkans and women's formalwear — are discussed and confirmed at consultation. No three-piece suit price is published: a waistcoat carries its own charge, and whether it forms part of a three-piece arrangement is confirmed at consultation.";
 
 export const priceOf = (key: string): PriceLine | undefined => PRICES.find((p) => p.key === key);
 
@@ -152,7 +289,37 @@ export function formatINR(amount: number): string {
   return "₹" + amount.toLocaleString("en-IN");
 }
 
-/** "Half canvas ₹12,500 · Full canvas ₹20,000" for a set of price keys. */
+/**
+ * "₹1,500–₹25,000" — the lowest and highest published stitching charge, derived
+ * from PRICES. This string was hand-typed separately into jsonld.tsx,
+ * entity.json and the location pages, so three copies had to be kept in step by
+ * hand whenever a rate moved.
+ */
+export const PRICE_RANGE: string = (() => {
+  const amounts = PRICES.map((p) => p.amount);
+  return `${formatINR(Math.min(...amounts))}–${formatINR(Math.max(...amounts))}`;
+})();
+
+/**
+ * One published rate as a self-describing line, including its scope.
+ *
+ * Used by the machine-readable feeds so an AI answer cannot repeat the defect
+ * this release corrects: quoting "₹12,500" without saying that it buys a jacket
+ * AND a trouser. A bare "label: price" line is what allowed the jacket-only
+ * misreading in the first place.
+ */
+export function priceLineText(p: PriceLine): string {
+  const scope = p.pieces === 1 ? "single garment" : `${p.pieces} garments — ${p.includes.join(" + ")}`;
+  return `- ${p.label}: ${formatINR(p.amount)} (${scope}; stitching only, fabric not included)`;
+}
+
+/** One approved timeline as text, honouring schedules confirmed at consultation. */
+export function timelineLineText(t: TimelineLine): string {
+  const when = t.days === null ? (t.note ?? "confirmed at consultation") : `${t.days} calendar days`;
+  return `- ${t.label}: ${when}`;
+}
+
+/** "Two-piece, half canvas ₹12,500 · Two-piece, full canvas ₹20,000" for a set of price keys. */
 export function priceSummary(keys: string[]): string {
   return keys
     .map((k) => priceOf(k))
@@ -165,15 +332,28 @@ export function priceSummary(keys: string[]): string {
 /* TIMELINES — business-approved, indicative, never a guarantee.        */
 /* ------------------------------------------------------------------ */
 
-export type TimelineLine = { label: string; days: number };
+/**
+ * `days: null` means the schedule is confirmed during consultation rather than
+ * published as a number — used where no figure has been approved.
+ */
+export type TimelineLine = { label: string; days: number | null; note?: string };
 
+/**
+ * OWNER-CONFIRMED. An individual wedding suit follows its normal
+ * construction-based timeline; only large or group wedding orders carry the
+ * 30-day figure. The previous table listed "Wedding group orders 30 days"
+ * beside a Wedding Suits card badged "30 days", which implied that every
+ * wedding suit takes a month.
+ */
 export const TIMELINES: TimelineLine[] = [
   { label: "Standard suit", days: 15 },
   { label: "Full-canvas suit", days: 30 },
   { label: "Tuxedo", days: 15 },
   { label: "Sherwani", days: 15 },
   { label: "Shirt", days: 10 },
-  { label: "Wedding group orders", days: 30 },
+  { label: "Individual wedding suit", days: null, note: "Follows its normal construction-based timeline" },
+  { label: "Large or group wedding orders", days: 30 },
+  { label: "Overcoat", days: null, note: "Confirmed during consultation" },
 ];
 
 export const TIMELINE_DISCLAIMER =
@@ -266,10 +446,10 @@ export const COLLECTIONS: Collection[] = [
     id: "business-suits",
     name: "Business Suits",
     tagline: "The boardroom",
-    blurb: "Two and three-piece suits in single- and double-breasted cuts, built on a half canvas or full canvas jacket.",
+    blurb: "Two-piece suits in single- or double-breasted cuts, built on a half canvas or full canvas construction. The jacket and the trouser are charged together as one commission.",
     image: "/images/jacket-on-stand.jpg",
     alt: "Black bespoke jacket in its basted fitting stage on a headless wooden tailor's stand",
-    priceKeys: ["half-canvas-jacket", "full-canvas-jacket"],
+    priceKeys: ["two-piece-suit-half-canvas", "two-piece-suit-full-canvas"],
     timelineDays: 15,
     href: "/services/bespoke-suits-bangalore/",
   },
@@ -299,15 +479,15 @@ export const COLLECTIONS: Collection[] = [
     blurb: "Ceremonial tailoring for the groom, cut for comfort, movement and the photographs that last a lifetime.",
     image: "/images/wedding-suit.jpg",
     alt: "Ivory three-piece wedding suit with peak lapels displayed on a headless tailoring form",
-    priceKeys: ["half-canvas-jacket", "full-canvas-jacket"],
-    timelineDays: 30,
+    priceKeys: ["two-piece-suit-half-canvas", "two-piece-suit-full-canvas", "sherwani"],
     href: "/services/wedding-suits-bangalore/",
   },
   {
     id: "tuxedos",
     name: "Tuxedos",
     tagline: "Black tie",
-    blurb: "Evening and black-tie tailoring, with lapel, cloth and fit chosen for your event.",
+    blurb: "Evening and black-tie tailoring, with lapel, cloth and fit chosen for your event. Charged at the same rate as a two-piece suit of the same construction.",
+    priceKeys: ["tuxedo-half-canvas", "tuxedo-full-canvas"],
     timelineDays: 15,
     href: "/services/wedding-suits-bangalore/",
   },
@@ -316,7 +496,7 @@ export const COLLECTIONS: Collection[] = [
     name: "Sherwanis",
     tagline: "The celebration",
     blurb: "Sherwanis cut for ceremony, with embroidery, buttons and dupatta styling agreed before work begins.",
-    priceKeys: ["basic-sherwani"],
+    priceKeys: ["sherwani"],
     timelineDays: 15,
     href: "/services/wedding-suits-bangalore/",
   },
@@ -333,13 +513,13 @@ export const COLLECTIONS: Collection[] = [
     name: "Bundis, Kurtas & Achkans",
     tagline: "Festive & ceremonial",
     blurb: "Bundis, kurtas and achkans measured and finished for the season and the function.",
-    priceKeys: ["bundi"],
+    priceKeys: ["bundi", "kurta"],
   },
   {
     id: "waistcoats",
     name: "Waistcoats",
-    tagline: "The third piece",
-    blurb: "Waistcoats cut to sit cleanly under the jacket, for a three-piece suit or worn on their own.",
+    tagline: "Under the jacket",
+    blurb: "Waistcoats cut to sit cleanly under a jacket, or worn on their own. Charged as their own garment; any three-piece arrangement is confirmed at consultation.",
     image: "/images/waistcoat-dress-form.jpg",
     alt: "Tailored waistcoat on a dress form beside pattern sketches in a tailoring studio",
     priceKeys: ["waistcoat"],
@@ -348,7 +528,7 @@ export const COLLECTIONS: Collection[] = [
     id: "trousers",
     name: "Trousers",
     tagline: "The foundation of the line",
-    blurb: "Trousers and handmade trousers, each priced as its own garment.",
+    blurb: "Trousers and handmade trousers, each priced as its own garment. A two-piece suit already includes a trouser.",
     priceKeys: ["handmade-trouser", "trouser"],
   },
   {
@@ -376,7 +556,7 @@ export const COLLECTIONS: Collection[] = [
 /* Suits promoted as the flagship category */
 export const SUITS = {
   intro:
-    "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built on a half canvas or a full canvas — the internal structure that supports the jacket front and lets it keep its shape and settle with the wearer.",
+    "The suit is our flagship discipline. Each Aurum suit is cut to the garment and measurement requirements agreed at consultation, with half-canvas or full-canvas construction available according to the commission.",
   details: [
     { title: "Half canvas or full canvas", desc: "A canvas supports the jacket front. Full canvas runs through the chest and lapel for the cleanest roll; half canvas supports the chest. Each has its own fixed stitching price." },
     { title: "Lapel architecture", desc: "Notch, peak or shawl — the lapel line is cut to your build and to the occasion the suit is made for." },
@@ -515,15 +695,15 @@ export const FAQ = [
   },
   {
     q: "Where do you offer consultations?",
-    a: "Aurum Bespoke is appointment-only and targets a service radius of approximately 5 km around Bengaluru. Private home and office visits outside confirmed coverage are considered only by special arrangement. A specific location must be confirmed by the atelier before an appointment.",
+    a: "Private consultations are available across Bengaluru, subject to appointment availability and confirmation. Aurum Bespoke operates by appointment only — there is no walk-in showroom — and the location of your home or office visit is confirmed by the atelier before an appointment is agreed.",
   },
   {
     q: "How much does a bespoke garment cost?",
-    a: "Our stitching charges are fixed: Half Canvas Suit Jacket ₹12,500, Full Canvas Suit Jacket ₹20,000, Half Canvas Overcoat ₹16,000, Full Canvas Overcoat ₹25,000, Basic Sherwani ₹13,000, Bundi ₹4,000, Waistcoat ₹3,500, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only. Fabric is not included. Garments not listed are discussed at consultation.",
+    a: "Our stitching charges are fixed. A two-piece suit means the jacket and the trouser together: Two-piece Suit — Half Canvas ₹12,500 and Two-piece Suit — Full Canvas ₹20,000. A Tuxedo is charged at the same rate as a two-piece suit of the same construction, ₹12,500 or ₹20,000. Overcoats are separate garments: ₹16,000 half canvas and ₹25,000 full canvas. Sherwani ₹13,500, Bundi ₹4,000, Waistcoat ₹3,500, Kurta ₹2,500, Handmade Trouser ₹3,000, Trouser ₹2,000 and Shirt ₹1,500. All prices are for stitching only; fabric is not included. Garments not listed are discussed at consultation.",
   },
   {
     q: "How long does a bespoke garment take?",
-    a: "The approved calendar-day timelines are 15 days for a standard suit, 30 days for a full-canvas suit, 15 days for a tuxedo, 15 days for a sherwani, 10 days for a shirt and approximately 30 days for wedding group orders. These are indicative timelines agreed at consultation, not unconditional guarantees.",
+    a: "The approved calendar-day timelines are 15 days for a standard suit, 30 days for a full-canvas suit, 15 days for a tuxedo, 15 days for a sherwani, 10 days for a shirt and approximately 30 days for large or group wedding orders. An individual wedding suit follows its normal construction-based timeline, and overcoat schedules are confirmed during consultation. These are the agreed production schedule communicated at consultation, not unconditional guarantees.",
   },
   {
     q: "Can I bring my own fabric?",
@@ -543,7 +723,7 @@ export const FAQ = [
   },
   {
     q: "What if my body or fit changes later?",
-    a: "Alterations are part of the service. Bring the garment back and we’ll refine the fit so it always feels made for you.",
+    a: "Every commission includes one complimentary post-delivery alteration to refine the final fit. Additional alteration requirements are assessed individually, so bring the garment back and we will tell you plainly what is involved.",
   },
 ];
 
@@ -571,7 +751,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Bespoke Suits",
     image: "/images/jacket-on-stand.jpg",
     imageAlt: "Black bespoke jacket in its basted fitting stage on a headless wooden tailor's stand",
-    short: "Individual pattern development, optional full-canvas construction and fittings refined for posture and proportion.",
+    short: "Garment-specific pattern development or adaptation, optional full-canvas construction and fittings refined for posture and proportion.",
     title: "Bespoke Suits in Bangalore",
     description: "Bespoke suits and jackets in Bangalore. Fixed stitching: half canvas ₹12,500, full canvas ₹20,000. Fabric not included. Private home or office fittings.",
     eyebrow: "The flagship discipline",
@@ -591,7 +771,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["A useful long-term wardrobe", "A commission should work with the shirts, shoes and occasions already in your life. We help decide whether a navy two-piece, charcoal business suit or separate jacket creates the most value."],
     ],
     faqs: [
-      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge: a Half Canvas Suit Jacket is ₹12,500 and a Full Canvas Suit Jacket is ₹20,000. A Trouser is ₹2,000, a Handmade Trouser ₹3,000 and a Waistcoat ₹3,500. All prices are for stitching only. Fabric is not included."],
+      ["How much does a bespoke suit cost in Bangalore?", "Stitching is a fixed charge per garment, and a two-piece suit means the jacket and the trouser together: a Two-piece Suit — Half Canvas is ₹12,500 and a Two-piece Suit — Full Canvas is ₹20,000. Those are not jacket-only prices. A separate Trouser is ₹2,000 and a Handmade Trouser ₹3,000 for a trouser commissioned on its own, and a Waistcoat is ₹3,500 as its own garment. All prices are for stitching only; fabric is not included."],
       ["How long does a bespoke suit take?", "A standard suit is planned at around 15 days and a full-canvas suit at around 30 days. These timelines are agreed at consultation and are not unconditional guarantees."],
       ["How many fittings are needed?", "Most commissions involve an initial consultation and measurements followed by a trial fitting. Additional refinement is arranged when the garment or posture requires it."],
       ["Can I bring my own fabric?", "Yes. You bring or share the cloth, we assess its suitability, quantity and condition, then the design and charges are agreed. Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside our control."],
@@ -659,7 +839,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ["Doorstep convenience", "Consultation, fabric assessment and measuring can happen at your home or office when the atelier confirms the appointment within the target service area."],
     ],
     faqs: [
-      ["What is the difference between bespoke and made-to-measure?", "Bespoke develops an individual pattern and uses fittings to shape the garment from that pattern. Made-to-measure adjusts a proven base pattern to your measurements and selected details."],
+      ["What is the difference between bespoke and made-to-measure?", "A bespoke or made-to-measure route is selected for the garment. Individual drafting or adaptation of a proven pattern is discussed at consultation, alongside fittings and construction."],
       ["How much do made-to-measure shirts cost?", "Shirt stitching is a fixed ₹1,500. All prices are for stitching only. Fabric is not included."],
       ["How long does a shirt take?", "A shirt is planned at around 10 days, agreed at consultation and confirmed before work begins."],
       ["Can you keep my measurements for later orders?", "Yes. Measurements and fit preferences can guide repeat work, with a fresh check recommended because bodies, posture and preferences change."],
@@ -694,7 +874,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       ["When should I order a wedding suit in Bangalore?", "As early as practical, especially for group orders or embroidered garments. Wedding group orders are planned at approximately 30 calendar days; we confirm a realistic fitting and delivery schedule against your event dates at consultation."],
       ["Can you tailor for the groom’s family?", "Yes. Aurum Bespoke coordinates commissions for grooms, family members and wedding parties, and can collaborate with planners and stylists."],
-      ["Do you make tuxedos and sherwanis?", "Yes. Wedding commissions can include bespoke suits, tuxedos, sherwanis, shirts and kurtas, depending on the ceremonies. A Basic Sherwani is a fixed ₹13,000 for stitching; fabric is not included. Tuxedos and other garments are discussed at consultation."],
+      ["Do you make tuxedos and sherwanis?", "Yes. Wedding commissions can include bespoke suits, tuxedos, sherwanis, shirts and kurtas, depending on the ceremonies. A Sherwani is a fixed ₹13,500 for stitching and a Kurta ₹2,500; fabric is not included. A Tuxedo is charged at the same rate as a two-piece suit of the same construction — ₹12,500 half canvas or ₹20,000 full canvas."],
     ],
   },
   {
@@ -724,7 +904,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       ["Can appointments happen at our office?", "Yes. Team and executive consultations can be arranged at an office by appointment, subject to confirmed service coverage."],
       ["Is there a minimum order?", "Order scope depends on the garment and programme. Contact the atelier with your team size, roles and timeline for a specific proposal."],
-      ["How is a corporate programme priced?", "Each programme is quoted after we understand the garments, cloth and quantities involved. Our fixed stitching prices apply per garment — for example a Half Canvas Suit Jacket is ₹12,500, a Trouser ₹2,000 and a Shirt ₹1,500 — and fabric is not included."],
+      ["How is a corporate programme priced?", "Each programme is quoted after we understand the garments, cloth and quantities involved. Our fixed stitching prices apply per garment — for example a Two-piece Suit — Half Canvas is ₹12,500 including jacket and trouser, a separate Trouser ₹2,000 and a Shirt ₹1,500 — and fabric is not included."],
     ],
   },
   {
@@ -777,21 +957,21 @@ export const LOCATION_PAGES: LocationPage[] = [
     name: "Koramangala",
     title: "Bespoke Tailor in Koramangala, Bangalore",
     description: "Enquire about a private bespoke tailoring appointment in Koramangala. Service availability and the appointment location are confirmed individually.",
-    intro: "Koramangala appointments are considered within the atelier's approximately 5 km target service area. Availability and the home or office visit must be confirmed before the appointment is agreed.",
+    intro: "Koramangala appointments are arranged across Bengaluru subject to availability. The home or office visit must be confirmed before the appointment is agreed.",
   },
   {
     slug: "indiranagar",
     name: "Indiranagar",
     title: "Bespoke Suits in Indiranagar, Bangalore",
     description: "Enquire about private bespoke suit appointments in Indiranagar. Service availability and the appointment location are confirmed individually.",
-    intro: "Indiranagar appointments are considered within the atelier's approximately 5 km target service area. Availability and the home or office visit must be confirmed before the appointment is agreed.",
+    intro: "Indiranagar appointments are arranged across Bengaluru subject to availability. The home or office visit must be confirmed before the appointment is agreed.",
   },
   {
     slug: "whitefield",
     name: "Whitefield",
     title: "Custom Suits in Whitefield, Bangalore",
     description: "Enquire about private tailoring in Whitefield. Visits outside the regular target area require special-arrangement confirmation.",
-    intro: "Whitefield is outside the atelier's established target radius and is not a standing doorstep-appointment commitment. Any visit is considered only by special arrangement and must be confirmed individually.",
+    intro: "Whitefield appointments are arranged subject to availability and are not a standing doorstep commitment. Any visit must be confirmed individually before an appointment is agreed.",
   },
 ];
 
@@ -815,7 +995,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
     title: "How Much Does a Bespoke Suit Cost in Bangalore?",
     metaTitle: "How Much Does a Bespoke Suit Cost in Bangalore? | Guide",
     description: "What bespoke suit pricing in Bangalore covers: fixed stitching charges, half canvas versus full canvas, and why fabric is separate.",
-    answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Half Canvas Suit Jacket and ₹20,000 for a Full Canvas Suit Jacket, with a Trouser at ₹2,000 and a Handmade Trouser at ₹3,000. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
+    answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Two-piece Suit — Half Canvas and ₹20,000 for a Two-piece Suit — Full Canvas, each covering the jacket and the trouser together. A separate Trouser is ₹2,000 and a Handmade Trouser ₹3,000 for a trouser commissioned on its own. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
     sections: [
       ["What changes the price", "The largest variables are cloth, internal construction and labour. A lightweight worsted and a rare luxury fibre do not carry the same material cost. Full-canvas work takes more structure and time than a standard build. Functional buttonholes, unusual design requests and the complexity of the commission also affect the brief."],
       ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, the complimentary post-delivery alteration, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
@@ -830,12 +1010,12 @@ export const JOURNAL_PAGES: JournalPage[] = [
     title: "Bespoke vs Made-to-Measure: What’s the Difference?",
     metaTitle: "Bespoke vs Made-to-Measure: What Is the Difference?",
     description: "Learn the practical difference between bespoke and made-to-measure tailoring, from pattern development and fittings to choice, fit and ideal use in Bangalore.",
-    answer: "Bespoke starts with an individual pattern developed around the wearer and refined through fittings. Made-to-measure modifies an established base pattern using personal measurements. Both can outperform ready-to-wear when specified and fitted carefully.",
+    answer: "Aurum Bespoke uses individual drafting or an adapted proven pattern depending on the garment and commission. Made-to-measure generally modifies an established base pattern using personal measurements. Both routes are fitted around the wearer.",
     sections: [
       ["The starting pattern", "A bespoke cutter develops the garment around the individual. Made-to-measure begins with a house block in a nearby size and adjusts defined points. This difference affects how much control the maker has over posture and proportion."],
       ["Fittings and refinement", "Bespoke commonly uses a trial stage to inspect balance, collar, chest, sleeve pitch and trouser line before final finishing. Made-to-measure often uses fewer intermediate stages. The right route depends on the garment and degree of correction needed."],
       ["Choice is not the only distinction", "Buttons and linings are visible choices, but pattern and construction matter more. A long menu of custom options does not by itself make a garment bespoke. Ask how the pattern is created and how fit is tested."],
-      ["Which should you choose", "Choose bespoke when individual pattern control, tailoring structure and deep refinement matter most. Made-to-measure can be practical for repeat shirts and wardrobe staples. Aurum Bespoke explains the suitable route during consultation."],
+      ["Which should you choose", "Choose the route that suits the garment, fit requirements and intended use. Aurum Bespoke explains whether individual drafting or adaptation of a proven pattern is appropriate during consultation."],
     ],
     takeawayTitle: "Questions to ask before choosing",
     takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned, what construction is included, and how one complimentary post-delivery alteration and any additional alterations are handled.",
@@ -907,7 +1087,7 @@ export const JOURNAL_PAGES: JournalPage[] = [
 export const REVIEWS = {
   googleProfileUrl: CONFIG.googleBusinessProfile,
   emptyMessage:
-    "Customer reviews are published on our Google Business Profile. We only display review text here once it has been pulled directly from that profile — we never write or paraphrase reviews ourselves.",
+    "No reviews have been mirrored from our Google Business Profile yet, so no review text is displayed. The link below goes directly to that profile, where every review is published by the reviewer.",
   linkLabel: "Read reviews on Google",
   /** Minutes to cache the public review feed at the edge. */
   cacheMinutes: 60,
@@ -937,9 +1117,9 @@ export const FOOTER_GUIDES = JOURNAL_PAGES.map((j) => ({ label: j.title, href: `
  * "confirmed at consultation" — never given an invented number.
  */
 export const SERVICE_PRICE_KEYS: Record<string, string[]> = {
-  "bespoke-suits-bangalore": ["half-canvas-jacket", "full-canvas-jacket", "waistcoat", "handmade-trouser", "trouser"],
+  "bespoke-suits-bangalore": ["two-piece-suit-half-canvas", "two-piece-suit-full-canvas", "waistcoat", "handmade-trouser", "trouser"],
   "overcoats-bangalore": ["half-canvas-overcoat", "full-canvas-overcoat"],
   "made-to-measure-bangalore": ["shirt"],
-  "wedding-suits-bangalore": ["basic-sherwani", "half-canvas-jacket", "full-canvas-jacket", "bundi", "waistcoat"],
-  "corporate-wardrobe-bangalore": ["half-canvas-jacket", "full-canvas-jacket", "trouser", "shirt"],
+  "wedding-suits-bangalore": ["sherwani", "tuxedo-half-canvas", "tuxedo-full-canvas", "two-piece-suit-half-canvas", "two-piece-suit-full-canvas", "bundi", "kurta", "waistcoat"],
+  "corporate-wardrobe-bangalore": ["two-piece-suit-half-canvas", "two-piece-suit-full-canvas", "trouser", "shirt"],
 };

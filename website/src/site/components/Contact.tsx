@@ -10,7 +10,7 @@ export function Contact() {
           align="center"
           eyebrow="Service area & partnerships"
           title="Tailoring, arranged around you."
-          intro="The established target is an approximately 5 km service radius around Bengaluru. Appointment availability outside that area is confirmed separately."
+          intro="Private consultations are available across Bengaluru, subject to appointment availability and confirmation."
         />
 
         <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-2">
@@ -21,9 +21,9 @@ export function Contact() {
                 <MapPin className="h-4 w-4" /> Where we serve
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-mute">
-                Private appointments are targeted around a 5 km radius of the Bengaluru
-                atelier. Visits farther away are possible only by special arrangement and
-                must be confirmed before an appointment is agreed.
+                Private appointments are arranged across Bengaluru at your home or office,
+                subject to availability. Aurum Bespoke is by appointment only — there is no
+                walk-in showroom — and your location is confirmed before an appointment is agreed.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {SERVICE_AREAS.map((area) => (

@@ -44,9 +44,10 @@ export function GET() {
       fixedRangesPublished: true,
       notPricedPublicly: [
         "Bandhgala, Jodhpuri and Nehru jackets",
-        "Tuxedos and kurtas",
+        "Achkans",
         "Corporate wardrobe programmes",
         "Women's bespoke formalwear",
+        "Three-piece suit packages (a waistcoat is charged as its own garment)",
       ],
     },
     timelines: {
@@ -75,7 +76,11 @@ export function GET() {
       "Customer-supplied fabric assessed before cutting",
       "One complimentary post-delivery alteration per commission",
     ],
-    typicalTurnaround: TIMELINES.map((t) => `${t.label}: ${t.days} calendar days`),
+    typicalTurnaround: TIMELINES.map((t) =>
+      t.days === null
+        ? `${t.label}: ${(t.note ?? "confirmed at consultation").toLowerCase()}`
+        : `${t.label}: ${t.days} calendar days`,
+    ),
     accuracyNotice:
       "No published awards, ratings, review counts, client count or founding year. The only street address is the atelier warehouse (workshop, not a showroom). No walk-in customers.",
   });

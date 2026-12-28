@@ -1,4 +1,4 @@
-import { CONFIG, PRICES, SOCIALS } from "@/site/lib/site";
+import { CONFIG, PRICES, PRICE_RANGE, SOCIALS } from "@/site/lib/site";
 
 export const dynamic = "force-static";
 
@@ -31,7 +31,7 @@ export function GET() {
     telephone: CONFIG.phoneDisplay,
     email: CONFIG.email,
     // Lowest to highest fixed stitching price published on the site.
-    priceRange: "₹1,500–₹25,000",
+    priceRange: PRICE_RANGE,
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",

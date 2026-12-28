@@ -29,15 +29,19 @@ function timelineFor(slug: string): string | undefined {
   const map: Record<string, string[]> = {
     "bespoke-suits-bangalore": ["Standard suit", "Full-canvas suit"],
     "made-to-measure-bangalore": ["Shirt"],
-    "wedding-suits-bangalore": ["Tuxedo", "Sherwani", "Wedding group orders"],
+    "wedding-suits-bangalore": ["Tuxedo", "Sherwani", "Individual wedding suit", "Large or group wedding orders"],
     "corporate-wardrobe-bangalore": ["Standard suit"],
   };
   const labels = map[slug];
   if (!labels) return undefined;
   return labels
     .map((label) => TIMELINES.find((t) => t.label === label))
-    .filter((t): t is { label: string; days: number } => Boolean(t))
-    .map((t) => `${t.label.toLowerCase()} ${t.days} days`)
+    .filter((t): t is (typeof TIMELINES)[number] => Boolean(t))
+    .map((t) =>
+      t.days === null
+        ? `${t.label.toLowerCase()} — ${(t.note ?? "confirmed at consultation").toLowerCase()}`
+        : `${t.label.toLowerCase()} ${t.days} days`,
+    )
     .join(" · ");
 }
 

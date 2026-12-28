@@ -68,16 +68,35 @@ export function Pricing() {
               <dl>
                 {PRICES.filter((line) => line.group === group.key).map((line) => (
                   <Reveal key={line.key}>
-                    <div className="flex items-baseline gap-3 border-b border-paper-line py-4 sm:gap-5 sm:py-5">
-                      <dt className="text-[15px] leading-snug text-paper-ink sm:text-[17px]">
-                        {line.label}
-                      </dt>
-                      <span
-                        aria-hidden
-                        className="mt-[-0.4em] hidden flex-1 self-start border-b border-dotted border-paper-line sm:block"
-                      />
-                      <dd className="ml-auto font-display text-[1.9rem] leading-none tabular-nums text-paper-ink sm:ml-0 sm:text-[2.4rem] md:text-[2.9rem]">
-                        {formatINR(line.amount)}
+                    <div className="border-b border-paper-line py-4 sm:py-5">
+                      <div className="flex items-baseline gap-3 sm:gap-5">
+                        <dt className="text-[15px] leading-snug text-paper-ink sm:text-[17px]">
+                          {line.label}
+                        </dt>
+                        <span
+                          aria-hidden
+                          className="mt-[-0.4em] hidden flex-1 self-start border-b border-dotted border-paper-line sm:block"
+                        />
+                        <dd className="ml-auto font-display text-[1.9rem] leading-none tabular-nums text-paper-ink sm:ml-0 sm:text-[2.4rem] md:text-[2.9rem]">
+                          {formatINR(line.amount)}
+                        </dd>
+                      </div>
+                      {/*
+                        The scope line — the correction this ledger was missing.
+                        It published "Half Canvas Suit Jacket ₹12,500" beside
+                        "Trouser ₹2,000" with nothing to say that the first
+                        figure already covered a jacket AND a trouser, so a
+                        customer added the two and arrived at ₹14,500 for a
+                        ₹12,500 suit. No figure is now shown without stating how
+                        many garments it buys. Rendered as a second <dd> so the
+                        dl stays valid and the price remains the accessible value.
+                      */}
+                      <dd className="mt-1.5 text-[12.5px] leading-snug text-paper-mute">
+                        <span className="font-medium text-goldink">
+                          {line.pieces === 1 ? "Single garment" : `${line.pieces} garments`} —
+                          includes {line.includes.join(" + ")}
+                        </span>
+                        {line.note ? <span> · {line.note}</span> : null}
                       </dd>
                     </div>
                   </Reveal>
@@ -117,8 +136,14 @@ export function Pricing() {
                   <dt className="text-[14px] text-body sm:text-[15px]">
                     {line.label}
                   </dt>
-                  <dd className="font-display text-xl text-gold sm:text-2xl">
-                    {line.days} calendar days
+                  <dd className="text-right font-display text-xl text-gold sm:text-2xl">
+                    {line.days === null ? (
+                      <span className="font-sans text-[13px] uppercase leading-snug tracking-[0.14em] text-mute">
+                        {line.note ?? "Confirmed at consultation"}
+                      </span>
+                    ) : (
+                      <span className="tabular-nums">{line.days} calendar days</span>
+                    )}
                   </dd>
                 </div>
               </Reveal>

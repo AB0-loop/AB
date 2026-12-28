@@ -103,7 +103,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-ink py-14 sm:py-16 md:py-20">
         <Container>
           <p className="text-[12px] uppercase tracking-[0.25em] text-gold">How a commission moves</p>
-          <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Five considered stages.</h2>
+          <h2 className="mt-4 font-display text-4xl text-bone sm:text-5xl">Eight considered stages.</h2>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
             Timing depends on the garment, cloth and detailing. The atelier confirms a realistic schedule before work begins, allowing additional time for wedding and embroidered commissions.
           </p>

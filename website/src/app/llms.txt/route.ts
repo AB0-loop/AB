@@ -5,6 +5,8 @@ import {
   SERVICE_AREAS,
   SERVICE_PAGES,
   TIMELINES,
+  priceLineText,
+  timelineLineText,
   formatINR,
 } from "@/site/lib/site";
 
@@ -25,19 +27,23 @@ ${SERVICE_PAGES.map((item) => `- [${item.name}](${CONFIG.websiteUrl}/services/${
 - Defects, shrinkage and colour variation inherent in customer-supplied fabric are outside Aurum Bespoke's control.
 
 ## Fixed stitching prices (INR)
-${PRICES.map((p) => `- ${p.label}: ${formatINR(p.amount)}`).join("\n")}
+${PRICES.map(priceLineText).join("\n")}
 - All prices are for stitching only. Fabric is not included.
-- Garments not listed (for example tuxedos, bandhgalas, kurtas and women's formalwear) are discussed at consultation. No other figure is published.
+- A two-piece suit means the jacket and the trouser together. The ₹12,500 and ₹20,000 figures are not jacket-only prices.
+- Tuxedos are charged at the same rate as a two-piece suit of the same construction.
+- It is not confirmed which trouser grade the two-piece suit includes, nor whether a handmade trouser is a paid upgrade. Do not state either.
+- No three-piece suit price is published. A waistcoat carries its own charge, and whether it forms part of a three-piece arrangement is confirmed at consultation.
+- Garments not listed (for example bandhgalas, jodhpuris, achkans and women's formalwear) are discussed at consultation. No other figure is published.
 
 ## Approved indicative timelines
-${TIMELINES.map((t) => `- ${t.label}: ${t.days} days`).join("\n")}
+${TIMELINES.map(timelineLineText).join("\n")}
 - Timelines are agreed at consultation and are not unconditional guarantees.
 
 ## Not currently offered
 - Kaketsugi (Japanese invisible fabric reweaving): not offered. No verified in-house capability or specialist partner, so no price, timeline or result is claimed.
 
 ## Service areas
-- The established target is approximately a 5 km service radius around Bengaluru. Appointment locations outside confirmed coverage require special-arrangement confirmation.
+- Private consultations are available across Bengaluru, subject to appointment availability and confirmation. Aurum Bespoke operates by appointment only; there is no walk-in showroom.
 - There is no walk-in retail showroom; the service is private and appointment-only.
 
 ## Contact

@@ -6,6 +6,7 @@ import { Button, Container } from "@/site/components/ui";
 import {
   CONFIG,
   LOCATION_PAGES,
+  PRICE_RANGE,
   PROCESS,
   SERVICE_PAGES,
   whatsappLink,
@@ -41,7 +42,7 @@ export default async function LocationPage({ params }: Props) {
   const faq: [string, string][] = [
     [
       `Does Aurum Bespoke have a walk-in shop in ${place.name}?`,
-      `No. Aurum Bespoke is appointment-only. Consultation and fitting availability in ${place.name} must be confirmed individually; the ordinary target is an approximately 5 km radius around the Bengaluru atelier.`,
+      `No. Aurum Bespoke is appointment-only and there is no walk-in showroom. Consultation and fitting availability in ${place.name} must be confirmed individually; private consultations are arranged across Bengaluru subject to availability.`,
     ],
     [
       `Which tailoring services are available in ${place.name}?`,
@@ -75,7 +76,7 @@ export default async function LocationPage({ params }: Props) {
       email: CONFIG.email,
       // Consistent with entity.json and the root JSON-LD: lowest to highest
       // fixed stitching price.
-      priceRange: "₹1,500–₹25,000",
+      priceRange: PRICE_RANGE,
       address: {
         "@type": "PostalAddress",
         addressLocality: place.name,
@@ -172,7 +173,7 @@ export default async function LocationPage({ params }: Props) {
               ))}
             </div>
 
-            <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">Five stages, one point of contact</h2>
+            <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">Eight stages, one point of contact</h2>
             <div className="mt-6 space-y-4">
               {PROCESS.map((step) => (
                 <p key={step.no} className="max-w-2xl text-[15px] leading-relaxed text-mute">

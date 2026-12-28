@@ -10,7 +10,7 @@ export function Process() {
           align="center"
           eyebrow="The Process"
           title="From conversation to delivery"
-          intro="Five considered stages, each performed by hand — and always on your schedule."
+          intro="Eight considered stages, each performed by hand — and always on your schedule."
         />
 
         <div className="relative mt-10 sm:mt-14">
@@ -20,7 +20,7 @@ export function Process() {
             className="absolute left-[10%] right-[10%] top-7 hidden h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent lg:block"
           />
 
-          <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:gap-6">
+          <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-6">
             {PROCESS.map((step, i) => {
               const Icon = PROCESS_ICONS[step.icon];
               return (
