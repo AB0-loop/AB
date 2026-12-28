@@ -24,7 +24,7 @@ const NEXT_STEPS = [
   {
     no: "03",
     title: "We deliver",
-    desc: "A trial fitting reviews balance and finish against the agreed commission.",
+    desc: "A trial fitting refines the drape, then your finished garment arrives pressed and ready.",
   },
 ];
 

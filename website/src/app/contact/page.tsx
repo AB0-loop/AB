@@ -66,7 +66,7 @@ export default function ContactPage() {
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
               Our workshop and warehouse are at {CONFIG.warehouse.line},{" "}
               {CONFIG.warehouse.city} – {CONFIG.warehouse.postalCode}. This is where
-              it is not a retail outlet, and
+              garments are cut, made and stored — it is not a retail outlet, and
               we do not take walk-in customers. Consultations, measurements and
               fittings happen at your home or office, by appointment.
             </p>

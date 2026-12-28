@@ -21,7 +21,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
     p: [
       "When you submit an enquiry, we receive the name, phone number, city or area, preferred date and garment requirement you provide, and your email address if you choose to give one.",
       "The booking form sends WhatsApp details only after you review and press send in WhatsApp. The email form sends data to the configured Web3Forms service, and the site may also record or forward the enquiry through its configured booking endpoint.",
-      "This website does not collect garment measurements or individual customer patterns through the website.",
+      "This website does not collect garment measurements or individual customer patterns through the website. Measurements and fitting records are managed as part of the private consultation and commission process.",
       "Optional analytics do not load until you allow them. If you allow analytics, providers may collect pages viewed, approximate location derived from your IP address, device and browser type, and interactions.",
     ],
   },
@@ -48,8 +48,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "How long we keep it",
     p: [
-      "Enquiry details are retained only as long as needed to respond to the customer and keep ordinary business records.",
-      "Aurum maintains customer records to support future enquiries and repeat orders. Individual garment measurements or patterns are not necessarily retained for every commission.",
+      "Enquiry details are retained only as long as needed to respond, serve you and keep ordinary business records. Measurement and pattern records are retained to support repeat commissions and individual fitting records, subject to access and deletion requests.",
       "Optional analytics data is retained according to the selected provider's applicable controls. Database, booking-provider and review-sync retention settings must be confirmed by the owner before they are described as a specific period.",
     ],
   },

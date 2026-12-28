@@ -271,6 +271,7 @@ export default async function ServicePage({ params }: Props) {
             <ul className="mt-6 space-y-3 text-[14px] text-mute">
               <li>Bengaluru doorstep service</li>
               <li>Home or office consultation</li>
+              <li>Individual measurement and order records</li>
               <li>Your fabric assessed before cutting</li>
               <li className="text-gold">
                 {priceLinesFor(item.slug).length
@@ -278,7 +279,7 @@ export default async function ServicePage({ params }: Props) {
                   : "Price confirmed at consultation"}
               </li>
               {timelineFor(item.slug) && <li>{timelineFor(item.slug)}</li>}
-              <li>Completion schedule confirmed before work begins</li>
+              <li>Delivery schedule confirmed before work begins</li>
             </ul>
             <p className="mt-6 text-[14px] text-body">
               <a href={CONFIG.phoneHref} className="text-gold hover:text-gold-2">

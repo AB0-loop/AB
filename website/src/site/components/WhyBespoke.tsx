@@ -11,14 +11,14 @@ export function WhyBespoke() {
           align="center"
           eyebrow="The Aurum standard"
           title="What we do — and what we don’t."
-          intro="Private consultations, cloth assessment and fitting appointments are confirmed with the atelier."
+          intro="Four commitments the house can keep: we come to you, we assess your cloth before we accept it, we give you estimates rather than promises, and we keep altering the garment after delivery."
         />
 
         <figure className="relative mt-10 overflow-hidden border border-line sm:mt-14">
           <Image
             src="/images/canvas-front-detail.jpg"
             alt="Jacket front showing the canvas interlining and white basting stitches before finishing — licensed stock photograph"
-            priority
+            loading="lazy"
             decoding="async"
             width={1100}
             height={1650}

@@ -56,8 +56,6 @@ Disclosure: ${FABRIC_POLICY.disclosure}
 ## Construction
 Jackets and overcoats are offered in half canvas and full canvas construction, each with its own fixed stitching price. A Handmade Trouser is offered at a fixed price; no other handmade or hand-finished claims are made.
 
-Personal monogram embroidery is included for each client's outfit. Post-delivery alteration support is available to help refine the final fit; scope and charges are confirmed for the commission. Customer records are maintained to support future enquiries and repeat orders. Individual measurements or patterns are not necessarily retained for every commission.
-
 ## Not currently offered
 - ${KAKETSUGI.name} (Japanese invisible reweaving) is not offered.
 
@@ -77,7 +75,7 @@ ${service.faqs.map(([q, a]) => `- Q: ${q}\n  A: ${a}`).join("\n")}`,
 ${PROCESS.map((step) => `${step.no}. ${step.title}: ${step.desc}`).join("\n")}
 
 ## Materials and construction
-Aurum Bespoke can source fabric or work with fabric supplied by the customer. Supplied fabric is assessed for suitability, weight, weave, quantity and condition before it is cut. Acceptance depends on that assessment.
+Aurum Bespoke can source fabric or work with fabric supplied by the customer. Customer-supplied fabric is assessed for suitability, weight, weave, quantity and condition before it is cut. Acceptance depends on that assessment. Sourcing options are considered alongside the garment, the occasion and Bengaluru's climate. Recommendations are made during consultation.
 
 ## Service areas
 The established target is approximately a 5 km service radius around Bengaluru. Home or office consultations outside confirmed coverage require special-arrangement confirmation.

@@ -9,7 +9,7 @@ export function Process() {
         <SectionHeading
           align="center"
           eyebrow="The Process"
-          title="From conversation to completion"
+          title="From conversation to delivery"
           intro="Five considered stages, each performed by hand — and always on your schedule."
         />
 

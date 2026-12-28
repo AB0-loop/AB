@@ -48,6 +48,18 @@ export function Story() {
               </Reveal>
 
               <Reveal>
+                <figure className="mt-8 border-l-2 border-gold/50 pl-5 sm:pl-6">
+                  <blockquote className="font-display text-xl italic leading-snug text-bone sm:text-2xl">
+                    “True luxury isn’t about the price tag — it’s about the precision in
+                    every stitch, and the confidence you feel in something made just for you.”
+                  </blockquote>
+                  <figcaption className="mt-4 text-[12px] uppercase tracking-[0.2em] text-gold">
+                    Mohammed Ghouse — Founder
+                  </figcaption>
+                </figure>
+              </Reveal>
+
+              <Reveal>
                 <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[12px] uppercase tracking-[0.18em] text-body">
                   <span>Private appointments</span>
                   <span className="h-3 w-px bg-line" />

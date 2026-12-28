@@ -184,13 +184,13 @@ export const TIMELINE_DISCLAIMER =
 /* ------------------------------------------------------------------ */
 
 export const FABRIC_POLICY = {
-  heading: "Supplied fabric and your cloth",
+  heading: "Fabric sourcing and your cloth",
   intro:
-    "Aurum Bespoke can source fabric or work with cloth supplied by the customer. The fabric is assessed before anything is cut so that both sides know exactly what the commission involves.",
+    "Aurum Bespoke can source fabric or work with cloth supplied by the customer. Every customer-supplied fabric is assessed before anything is cut so that both sides know exactly what the commission involves.",
   steps: [
     {
       title: "Choose or bring the fabric",
-      desc: "Discuss fabric sourced by Aurum or bring your own cloth and share details and photographs in advance so suitability can be assessed.",
+      desc: "Discuss fabric sourced by Aurum Bespoke, or bring your own cloth and share details and photographs in advance so we can advise before you travel with it.",
     },
     {
       title: "We assess suitability, quantity and condition",
@@ -366,7 +366,7 @@ export const COLLECTIONS: Collection[] = [
     id: "corporate-tailoring",
     name: "Corporate Tailoring",
     tagline: "For teams",
-    blurb: "Corporate wardrobe requirements for teams, hotels and premium establishments.",
+    blurb: "Unified wardrobes tailored for teams, hotels and premium establishments, repeatable and consistent.",
     image: "/images/atelier-studio.jpg",
     alt: "Suit jackets on wooden tailor's stands in a bright studio, with a camel overcoat at the edge of frame",
     href: "/services/corporate-wardrobe-bangalore/",
@@ -376,14 +376,14 @@ export const COLLECTIONS: Collection[] = [
 /* Suits promoted as the flagship category */
 export const SUITS = {
   intro:
-    "The suit is our flagship discipline. Each Aurum suit is cut to the garment and measurement requirements agreed at consultation, with half-canvas or full-canvas construction available according to the commission.",
+    "The suit is our flagship discipline. Every Aurum suit is cut to your measurements and built on a half canvas or a full canvas — the internal structure that supports the jacket front and lets it keep its shape and settle with the wearer.",
   details: [
     { title: "Half canvas or full canvas", desc: "A canvas supports the jacket front. Full canvas runs through the chest and lapel for the cleanest roll; half canvas supports the chest. Each has its own fixed stitching price." },
     { title: "Lapel architecture", desc: "Notch, peak or shawl — the lapel line is cut to your build and to the occasion the suit is made for." },
-    { title: "Buttonhole & cuff detailing", desc: "Buttonhole and cuff details are discussed according to the selected garment." },
-    { title: "Your cloth", desc: "Bring your own fabric — the cloth is assessed for weight, weave and quantity before anything is cut." },
+    { title: "Buttonhole & cuff detailing", desc: "Working cuffs and buttonhole placement chosen with you, so the finish matches how the suit will actually be worn." },
+    { title: "Your cloth", desc: "Bring your own fabric or discuss sourcing options — either way the cloth is assessed for weight, weave and quantity before anything is cut." },
     { title: "Fit, your way", desc: "Slim, tailored or classic — drawn to your posture and shoulder line, never from a size chart." },
-    { title: "Personal monogram embroidery", desc: "Outfits include personalised embroidered monogram detailing." },
+    { title: "Personal monogramming", desc: "Personalised monogramming is offered according to customer preference." },
   ],
 };
 
@@ -410,13 +410,13 @@ export const PROCESS: ProcessStep[] = [
   {
     no: "03",
     title: "Fabric Selection or Assessment",
-    desc: "Supplied fabric is assessed for suitability, quantity and condition.",
+    desc: "Choose cloth from Aurum's sourcing options or have supplied fabric assessed for suitability, quantity and condition.",
     icon: "fabric",
   },
   {
     no: "04",
     title: "Measurements",
-    desc: "The customer is measured and the garment requirements are agreed.",
+    desc: "The customer is measured and the measurements and order details are recorded.",
     icon: "measure",
   },
   {
@@ -428,7 +428,7 @@ export const PROCESS: ProcessStep[] = [
   {
     no: "06",
     title: "Production",
-    desc: "The garment is produced according to the agreed specification and brought to the fitting stage.",
+    desc: "The garment is cut and made in-house, with the final inspection completed before the trial.",
     icon: "trial",
   },
   {
@@ -439,8 +439,8 @@ export const PROCESS: ProcessStep[] = [
   },
   {
     no: "08",
-    title: "Completion",
-    desc: "The agreed completion and collection or delivery arrangement is confirmed for the commission.",
+    title: "Final Delivery",
+    desc: "The completed garment is delivered. Every commission includes one complimentary post-delivery alteration to help refine the final fit; additional alteration requirements are assessed individually.",
     icon: "deliver",
   },
 ];
@@ -450,13 +450,13 @@ export type Feature = { icon: string; title: string; desc: string };
 export const FEATURES: Feature[] = [
   {
     icon: "home",
-    title: "We Come to You",
-    desc: "Consultations and fittings are arranged privately at a confirmed home or office location.",
+    title: "We Come to You, Twice",
+    desc: "A consultation with cloth books on your table, then a trial fitting in your own mirror. No showroom, no waiting rooms.",
   },
   {
     icon: "ruler",
     title: "Individually Measured",
-    desc: "Measurements and garment requirements guide the agreed fitting.",
+    desc: "Your measurements and order details are recorded so the garment can be fitted and repeated work can be guided by your individual pattern.",
   },
   {
     icon: "fabric",
@@ -465,8 +465,8 @@ export const FEATURES: Feature[] = [
   },
   {
     icon: "refresh",
-    title: "Fit at the Trial",
-    desc: "Post-delivery alteration support is available to help refine the final fit. Scope and charges are confirmed for the commission.",
+    title: "After Delivery",
+    desc: "Every commission includes one complimentary post-delivery alteration to help refine the final fit. Additional alteration requirements are assessed individually.",
   },
 ];
 
@@ -535,18 +535,15 @@ export const FAQ = [
   },
   {
     q: "How many visits are needed?",
-    a: "Every commission includes a trial fitting. The appointment and fitting plan is confirmed for the garment, cloth and delivery requirements.",
+    a: "Usually two: a first appointment for consultation and measurements, and a trial to refine the fit before final detailing. We come to you each time.",
   },
   {
     q: "Do you make wedding outfits for the full party?",
     a: "Yes. We coordinate tailoring for the groom, family and wedding party, and we’re open to collaborating with event planners and stylists to keep everything consistent.",
   },
   {
-    q: "Do you provide post-delivery alteration support?",
-    a: "Post-delivery alteration support is available to help refine the final fit. Scope and charges are confirmed for the commission.",
-  },
-  {
     q: "What if my body or fit changes later?",
+    a: "Alterations are part of the service. Bring the garment back and we’ll refine the fit so it always feels made for you.",
   },
 ];
 
@@ -574,7 +571,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Bespoke Suits",
     image: "/images/jacket-on-stand.jpg",
     imageAlt: "Black bespoke jacket in its basted fitting stage on a headless wooden tailor's stand",
-    short: "Garment-specific pattern development or adaptation, optional full-canvas construction and fittings refined for posture and proportion.",
+    short: "Individual pattern development, optional full-canvas construction and fittings refined for posture and proportion.",
     title: "Bespoke Suits in Bangalore",
     description: "Bespoke suits and jackets in Bangalore. Fixed stitching: half canvas ₹12,500, full canvas ₹20,000. Fabric not included. Private home or office fittings.",
     eyebrow: "The flagship discipline",
@@ -582,9 +579,10 @@ export const SERVICE_PAGES: ServicePage[] = [
     includes: [
       "Private style consultation at your home or office",
       "Individual body and posture assessment",
-      "Your supplied fabric assessed",
+      "Your fabric assessed, or sourcing options discussed",
       "Half canvas or full canvas construction, priced separately",
       "Trial fitting and final refinement",
+      "Working cuffs and personal monogramming",
     ],
     sections: [
       ["Cut for the individual", "The pattern is developed for the wearer and adjusted for real posture. This gives the coat a cleaner chest, more natural collar and balanced skirt while allowing comfortable movement."],
@@ -622,7 +620,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     sections: [
       ["Silhouettes with intent", "A single-breasted overcoat is the quieter choice; a double-breasted cut carries more presence. A Chesterfield sits between the two — formal enough for business, relaxed enough for the evening. We recommend the direction that suits how you will actually wear it."],
       ["Collar, lapel and length", "Notch, peak or velvet collar; lapel width and button stance change the coat's character entirely. Length is planned against your build and the garments it will cover — too short reads as a jacket, too long overwhelms the frame."],
-      ["Cloth for Bengaluru winters and beyond", "Weight and weave decide warmth and drape. Camel hair, cashmere blends, melton wool and tweeds each behave differently; supplied fabric is assessed for weight, weave and quantity before anything is cut."],
+      ["Cloth for Bengaluru winters and beyond", "Weight and weave decide warmth and drape. Camel hair, cashmere blends, melton wool and tweeds each behave differently; your fabric is assessed for weight, weave and quantity before anything is cut, and sourcing options are discussed where needed."],
       ["Half canvas or full canvas", "A canvas shapes the front of the coat. A full canvas runs through the entire front for the most structured, long-wearing line; a half canvas supports the chest and keeps the coat lighter. Both are offered at fixed stitching prices — Half Canvas Overcoat ₹16,000 and Full Canvas Overcoat ₹25,000. Fabric is not included."],
       ["Fitted over your wardrobe", "An overcoat is measured over the suit or sweater it will actually cover, so the shoulder and chest have room without excess. The trial fitting checks that balance before final detailing."],
     ],
@@ -650,19 +648,21 @@ export const SERVICE_PAGES: ServicePage[] = [
       "At-home or office appointment",
       "Collar, cuff and silhouette choices",
       "Measured shirt and trouser proportions",
-      "Supplied fabric assessed",
-      "Trial fitting",
+      "Your fabric assessed, or sourcing options discussed",
+      "Trial fitting and post-delivery alteration",
+      "Repeat-order measurement record",
     ],
     sections: [
       ["Beyond a size label", "Neck, shoulder, sleeve, chest, waist and garment length are considered together. The result is designed to avoid the compromises common in standard small, medium or large sizing."],
       ["Details with a purpose", "A collar should sit correctly under a jacket; a cuff should meet the wrist at the intended point. We guide these choices around your wardrobe rather than adding decoration for its own sake."],
-      ["Built for the commission", "Collar, cuff and garment proportions are agreed for the selected shirt or trousers."],
+      ["Built for repetition", "Once fit has been refined, the same measurement logic can support future shirts and wardrobe additions. Changes in posture or body shape can be recorded at the next appointment."],
       ["Doorstep convenience", "Consultation, fabric assessment and measuring can happen at your home or office when the atelier confirms the appointment within the target service area."],
     ],
     faqs: [
-      ["What is the difference between bespoke and made-to-measure?", "A bespoke or made-to-measure route is selected for the garment. Individual drafting or adaptation of a proven pattern is discussed at consultation, alongside fittings and construction."],
+      ["What is the difference between bespoke and made-to-measure?", "Bespoke develops an individual pattern and uses fittings to shape the garment from that pattern. Made-to-measure adjusts a proven base pattern to your measurements and selected details."],
       ["How much do made-to-measure shirts cost?", "Shirt stitching is a fixed ₹1,500. All prices are for stitching only. Fabric is not included."],
       ["How long does a shirt take?", "A shirt is planned at around 10 days, agreed at consultation and confirmed before work begins."],
+      ["Can you keep my measurements for later orders?", "Yes. Measurements and fit preferences can guide repeat work, with a fresh check recommended because bodies, posture and preferences change."],
       ["Do you visit offices in Bangalore?", "Yes. Office consultations are offered by appointment when the location is within the confirmed target service area or otherwise arranged with the atelier."],
     ],
   },
@@ -683,7 +683,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Family and wedding-party planning",
       "Your fabric assessed, with accessory guidance",
       "Fitting schedule aligned to event dates",
-      "Final fitting arrangements",
+      "Final pressing and doorstep delivery",
     ],
     sections: [
       ["Begin with the setting", "Venue, time of day, dress code and ceremony format shape the right answer. A daytime garden ceremony asks something different of cloth and colour than an evening ballroom reception."],
@@ -711,12 +711,15 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Executive wardrobe consultation",
       "Role and workplace needs review",
       "Team measurement planning",
+      "Repeatable cloth and trim standards",
+      "Alteration and replacement support",
       "Doorstep office appointments",
     ],
     sections: [
       ["Wardrobes for real schedules", "Travel, long meetings, climate and frequency of wear determine useful cloth and garment combinations. The aim is fewer pieces that work harder together."],
       ["Consistency across teams", "For hospitality and service businesses, we establish a controlled visual language while making sure each garment is measured for the person wearing it."],
       ["Cloth that survives the job", "Uniform programmes need cloth that holds its appearance through repeated wear and laundering. We discuss care requirements honestly before a standard is set."],
+      ["Measured once, repeated reliably", "Individual measurements are recorded so that repeat orders and new joiners can be fitted to the same standard without starting from scratch."],
     ],
     faqs: [
       ["Can appointments happen at our office?", "Yes. Team and executive consultations can be arranged at an office by appointment, subject to confirmed service coverage."],
@@ -737,15 +740,16 @@ export const SERVICE_PAGES: ServicePage[] = [
     includes: [
       "Private consultation at your home or office",
       "Individual body and posture assessment",
-      "Your supplied fabric assessed",
+      "Your fabric assessed, or sourcing options discussed",
       "Collar, lapel, closure and lining choices",
       "Trial fitting and final refinement",
+      "Repeat-order measurement record",
     ],
     sections: [
       ["Women's bespoke suits", "A two- or three-piece suit cut to your measurements rather than graded from a block. Shoulder line, sleeve pitch, waist suppression and jacket length are all decided around your build and how you will wear it."],
       ["Tailored formal blazers", "A blazer is the hardest-working piece in a formal wardrobe. We cut it to work over shirts and knits, to sit correctly when buttoned and to keep its shape through long days — whether single-breasted, double-breasted or collarless."],
-      ["Tailored trousers and formal separates", "Trousers, waistcoats and skirts are discussed as individual formal-separate commissions. Rise, break and hem are decided with the shoes you will wear."],
-      ["Corporate and professional wear", "For client-facing roles, boardrooms and formal workplaces, tailoring requirements are agreed individually for each commission."],
+      ["Tailored trousers and formal separates", "Trousers, waistcoats and skirts cut to the same measurement record as your jackets, so separates coordinate instead of merely matching. Rise, break and hem are decided with the shoes you actually wear."],
+      ["Corporate and professional wear", "For client-facing roles, boardrooms and formal workplaces, we build wardrobes where each piece works with the others. The aim is fewer garments that carry more occasions, measured once and repeated reliably."],
       ["Occasion formal tailoring", "Receptions, engagements, formal dinners and ceremonies call for cloth and construction chosen for the event. We plan silhouette and colour around the occasion without making the garment a single-use piece."],
       ["What we confirm at consultation", "Fit, cloth, construction, detailing and the delivery schedule are all agreed with you personally. Pricing and timelines for women's commissions are confirmed at consultation — we do not publish figures we have not approved."],
     ],
@@ -814,27 +818,27 @@ export const JOURNAL_PAGES: JournalPage[] = [
     answer: "Aurum Bespoke charges fixed stitching prices: ₹12,500 for a Half Canvas Suit Jacket and ₹20,000 for a Full Canvas Suit Jacket, with a Trouser at ₹2,000 and a Handmade Trouser at ₹3,000. These prices cover stitching only; fabric is not included, so the cloth you choose or bring is the main variable in the total cost.",
     sections: [
       ["What changes the price", "The largest variables are cloth, internal construction and labour. A lightweight worsted and a rare luxury fibre do not carry the same material cost. Full-canvas work takes more structure and time than a standard build. Functional buttonholes, unusual design requests and the complexity of the commission also affect the brief."],
-      ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
+      ["Compare the full specification", "Ask whether a quote includes cloth, a trial fitting, the complimentary post-delivery alteration, canvas construction and finishing. Comparing only headline prices can place fundamentally different garments next to each other. A useful quote explains exactly what is being made."],
       ["Choose around use, not status", "The right spend depends on frequency of wear, climate, occasion and how the suit complements your wardrobe. A dependable navy business suit may create more value than a fragile statement cloth. Consultation should narrow decisions rather than push the most expensive option."],
       ["How Aurum Bespoke quotes", "After discussing use and fit, the atelier assesses your fabric or shows suitable cloth options and explains the construction choices. You receive a clear quotation before committing. For a current quote, book a private consultation at your home or office in Bengaluru."],
     ],
     takeawayTitle: "Before comparing quotes",
-    takeawayText: "Ask each tailor to state what the price includes: cloth, construction, fittings and finishing. Compare like-for-like specifications, not just the headline amount.",
+    takeawayText: "Ask each tailor to state what the price includes: cloth, construction, fittings, finishing and post-delivery alteration terms. Compare like-for-like specifications, not just the headline amount.",
   },
   {
     slug: "bespoke-vs-made-to-measure",
     title: "Bespoke vs Made-to-Measure: What’s the Difference?",
     metaTitle: "Bespoke vs Made-to-Measure: What Is the Difference?",
     description: "Learn the practical difference between bespoke and made-to-measure tailoring, from pattern development and fittings to choice, fit and ideal use in Bangalore.",
-    answer: "Aurum Bespoke uses individual drafting or an adapted proven pattern depending on the garment and commission. Made-to-measure generally modifies an established base pattern using personal measurements. Both routes are fitted around the wearer.",
+    answer: "Bespoke starts with an individual pattern developed around the wearer and refined through fittings. Made-to-measure modifies an established base pattern using personal measurements. Both can outperform ready-to-wear when specified and fitted carefully.",
     sections: [
       ["The starting pattern", "A bespoke cutter develops the garment around the individual. Made-to-measure begins with a house block in a nearby size and adjusts defined points. This difference affects how much control the maker has over posture and proportion."],
       ["Fittings and refinement", "Bespoke commonly uses a trial stage to inspect balance, collar, chest, sleeve pitch and trouser line before final finishing. Made-to-measure often uses fewer intermediate stages. The right route depends on the garment and degree of correction needed."],
       ["Choice is not the only distinction", "Buttons and linings are visible choices, but pattern and construction matter more. A long menu of custom options does not by itself make a garment bespoke. Ask how the pattern is created and how fit is tested."],
-      ["Which should you choose", "Choose the route that suits the garment, fit requirements and intended use. Aurum Bespoke explains whether individual drafting or adaptation of a proven pattern is appropriate during consultation."],
+      ["Which should you choose", "Choose bespoke when individual pattern control, tailoring structure and deep refinement matter most. Made-to-measure can be practical for repeat shirts and wardrobe staples. Aurum Bespoke explains the suitable route during consultation."],
     ],
     takeawayTitle: "Questions to ask before choosing",
-    takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned and what construction is included.",
+    takeawayText: "Ask whether your pattern is drafted individually or adapted from a house block, how many fittings are planned, what construction is included, and how one complimentary post-delivery alteration and any additional alterations are handled.",
   },
   {
     slug: "best-suit-fabrics-bangalore-weather",

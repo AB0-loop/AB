@@ -43,7 +43,7 @@ export function Hero() {
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
             Suits, tuxedos, sherwanis, shirts and women&apos;s formalwear, cut from a pattern
-            drafted for one person. Cloth and fabric options are discussed, the measurements are
+            drafted for one person. The cloth books come to your table, the measurements are
             taken at your door, and the trial happens in your own mirror — where a private appointment is confirmed.
           </p>
 

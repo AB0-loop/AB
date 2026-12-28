@@ -145,10 +145,10 @@ export default async function LocationPage({ params }: Props) {
               How doorstep tailoring works in {place.name}
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
-              At the first appointment, the conversation covers your occasion, work, style preferences and the garments already in your wardrobe. Fabric can be compared at home or at your office, where colour and texture can be considered in familiar light.
+              At the first appointment, the conversation covers your occasion, work, style preferences and the garments already in your wardrobe. Fabric can be compared at home or at your office, where colour and texture can be considered in familiar light. Your measurements and order details are recorded before the commission moves to cutting.
             </p>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute">
-              A subsequent trial checks balance, drape and proportion. This model is particularly useful for clients who prefer privacy or need to work around office hours.
+              A subsequent trial checks balance, drape and proportion. The finished garment is then pressed and delivered. This model is particularly useful for clients who prefer privacy, need to work around office hours or want family members measured together for a wedding.
             </p>
 
             <h2 className="mt-12 font-display text-3xl text-bone sm:text-4xl">
