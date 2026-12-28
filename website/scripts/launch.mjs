@@ -138,7 +138,12 @@ async function main() {
       warn("Could not upload BOOKING_WEBHOOK_URL — run `npx wrangler secret put BOOKING_WEBHOOK_URL`");
     }
   } else {
-    done("No Worker secrets required — enquiries are emailed by Web3Forms from the browser");
+    warn(
+      "BOOKING_WEBHOOK_URL is not set. Enquiries will NOT be stored server-side: the " +
+        "Worker returns 503 not_configured and the form treats that as 'skipped'. " +
+        "Delivery then depends entirely on the browser-side Web3Forms call, which " +
+        "requires a non-empty NEXT_PUBLIC_WEB3FORMS_KEY. Verify both before relying on this path.",
+    );
   }
 
   /* 3.5 Clear DNS records that would collide with the Worker custom domain. */

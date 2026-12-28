@@ -7,6 +7,39 @@ import type { NextConfig } from "next";
  */
 const isStatic = process.env.DEPLOY_TARGET === "static";
 
+/**
+ * Build-time visibility for blank public configuration.
+ *
+ * A defined-but-empty NEXT_PUBLIC_* variable silently discards the default in
+ * src/site/lib/public-config.ts (see the note on pub() there). That failure mode
+ * took analytics and the email enquiry path offline in production with no error
+ * anywhere. The values now resolve correctly regardless, but any blank variable
+ * is reported at build time so it cannot pass unnoticed again.
+ *
+ * Deliberately a warning rather than a hard failure: it must never block a
+ * legitimate deploy. Escalate to an error once the build .env no longer carries
+ * empty NEXT_PUBLIC_* lines.
+ */
+const PUBLIC_VARS = [
+  "NEXT_PUBLIC_SITE_URL",
+  "NEXT_PUBLIC_GA_ID",
+  "NEXT_PUBLIC_GTM_ID",
+  "NEXT_PUBLIC_CLARITY_ID",
+  "NEXT_PUBLIC_GSC_VERIFICATION",
+  "NEXT_PUBLIC_WEB3FORMS_KEY",
+  "NEXT_PUBLIC_INDEXNOW_KEY",
+];
+const blank = PUBLIC_VARS.filter((key) => key in process.env && !(process.env[key] ?? "").trim());
+if (blank.length > 0) {
+  console.warn(
+    "\n[next.config] WARNING: the following variables are defined but EMPTY, so their " +
+      "committed defaults are being used instead:\n  - " +
+      blank.join("\n  - ") +
+      "\nRemove the empty lines from the build .env, or set real values. " +
+      "An empty NEXT_PUBLIC_WEB3FORMS_KEY disables the email enquiry path.\n",
+  );
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
