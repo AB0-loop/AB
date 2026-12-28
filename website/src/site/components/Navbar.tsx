@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NAV, SOCIALS, CONFIG } from "../lib/site";
 import { Logo } from "./Logo";
 import { Button } from "./ui";
@@ -37,6 +38,22 @@ const DESKTOP_LINKS: { label: string; href: string }[] = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+
+  /**
+   * Section links must stay absolute when the visitor is on another route, but on
+   * the homepage a leading slash turns an in-page jump into a full document
+   * navigation: the browser re-requests and re-renders the whole page before
+   * scrolling to the anchor. Both navs emitted href="/#section" unconditionally,
+   * so every primary-nav click on the homepage cost a full reload.
+   *
+   * Impact on other routes is nil: when pathname !== "/" this returns exactly the
+   * same string as before. It also fails safe — if pathname were ever
+   * "/index.html" the output reverts to the previous absolute form.
+   */
+  const sectionHref = (href: string) =>
+    href.startsWith("#") ? (pathname === "/" ? href : `/${href}`) : href;
+
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
@@ -141,7 +158,7 @@ export function Navbar() {
               return (
                 <a
                   key={item.label}
-                  href={item.href.startsWith("#") ? `/${item.href}` : item.href}
+                  href={sectionHref(item.href)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "relative whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
@@ -207,7 +224,7 @@ export function Navbar() {
           {NAV.map((item) => (
             <a
               key={item.href}
-              href={item.href.startsWith("#") ? `/${item.href}` : item.href}
+              href={sectionHref(item.href)}
               onClick={() => setOpen(false)}
               className="border-b border-line/60 py-4 font-display text-2xl text-bone transition-colors hover:text-gold sm:text-3xl"
             >
